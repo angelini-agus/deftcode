@@ -2,23 +2,23 @@
 /**
  * Intro preloader (first visit per session) — one GSAP master timeline:
  *
- *   0.0–0.8  solid black base; the orange DEFTCODE word emerges from
+ *   0.0–0.69 solid black base; the orange DEFTCODE word emerges from
  *            darkness (opacity 0→1, blur(6px)→0, scale 1.04→1, power2.out).
- *   0.8–1.7  solid orange curtain rises from the bottom (yPercent 100→0,
+ *   0.69–1.46 solid orange curtain rises from the bottom (yPercent 100→0,
  *            power3.inOut) carrying its own screen-anchored BLACK word
  *            copy: the inner wrapper is counter-translated in lockstep
  *            inside the clipped curtain, so the curtain's top edge inverts
  *            the word orange→black in real time with no manual clip math.
- *   1.7–2.1  both word copies fade (power2.in); the curtain already covers
- *            the viewport, so the overlay is dropped at ~2.06s with no
+ *   1.46–1.8 both word copies fade (power2.in); the curtain already covers
+ *            the viewport, so the overlay is dropped at ~1.77s with no
  *            visual jump — the page behind is the orange hero.
- *   2.1      handoff: "deft:intro:hero" event + scroll lock release; the
- *            hero entrance (Hero.astro) answers the event (2.1s–3.3s).
- *   2.1–2.8  navbar groups slide down staggered (logo → menu pill → right
+ *   1.8      handoff: "deft:intro:hero" event + scroll lock release; the
+ *            hero entrance (Hero.astro) answers the event (1.8s–3.0s).
+ *   1.8–2.52 navbar groups slide down staggered (logo → menu pill → right
  *            cluster) inside this same master timeline, so every
  *            non-minimal page gets the header entrance even without a Hero.
  *
- * Total intro: 3.3s. Timeline is driven from document.fonts.ready.
+ * Total intro: 3.0s (preloader: 1.8s). Timeline is driven from document.fonts.ready.
  *
  * Guards preserved: replay policy via the head inline script (plays on
  * refresh and external arrivals, skips internal navigation and
@@ -127,10 +127,10 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
 
   /* Navbar entrance initial state, applied only while the intro actually
      runs (html.intro-nav, decided pre-paint by the BaseLayout head script).
-     The master timeline slides the three groups down at 2.1s: logo, menu
+     The master timeline slides the three groups down at 1.8s: logo, menu
      pill, right cluster. Zero hidden states on skip/reduced/no-JS. A
      dedicated gate (not .intro-run) lets the master drop the inline styles
-     at ~2.8s while the hero entrance still needs its own hidden states. */
+     at ~2.52s while the hero entrance still needs its own hidden states. */
   html.intro-nav .site-nav .navbar-brand-logo,
   html.intro-nav .site-nav nav[aria-label="Main Navigation"],
   html.intro-nav .site-nav .nav-shell > div:last-child {
@@ -171,7 +171,7 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
     gsap.set(navGroups, { clearProps: "opacity,transform" });
   };
 
-  // Intro handoff at t=2.1s: the hero entrance is signalled and the scroll
+  // Intro handoff at t=1.8s: the hero entrance is signalled and the scroll
   // lock releases. The navbar groups keep animating inside this timeline.
   const handoff = () => {
     releaseScrollLock();
@@ -232,12 +232,12 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
 
       tl = gsap.timeline();
 
-      // Phase 1 (0–0.8s): the orange word emerges from the black base.
+      // Phase 1 (0–0.69s): the orange word emerges from the black base.
       if (orangeWord) {
-        tl.to(orangeWord, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "power2.out" }, 0);
+        tl.to(orangeWord, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.69, ease: "power2.out" }, 0);
       }
 
-      // Phase 2 (0.8–1.7s): the orange curtain rises; the clipped black
+      // Phase 2 (0.69–1.46s): the orange curtain rises; the clipped black
       // word copy inverts the word color in real time. Both tweens share
       // duration + ease + start so the counter-translation stays in exact
       // lockstep (screen-anchored black word).
@@ -249,26 +249,26 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
       if (curtain && curtainInner) {
         gsap.set(curtain, { y: 0, yPercent: 100 });
         gsap.set(curtainInner, { y: 0, yPercent: -100 });
-        tl.to(curtain, { yPercent: 0, duration: 0.9, ease: "power3.inOut" }, 0.8);
-        tl.to(curtainInner, { yPercent: 0, duration: 0.9, ease: "power3.inOut" }, 0.8);
+        tl.to(curtain, { yPercent: 0, duration: 0.77, ease: "power3.inOut" }, 0.69);
+        tl.to(curtainInner, { yPercent: 0, duration: 0.77, ease: "power3.inOut" }, 0.69);
       }
 
-      // Phase 3 (1.7–2.1s): both copies fade out; the curtain already
-      // covers the viewport, so the overlay is dropped at ~2.06s with no
+      // Phase 3 (1.46–1.8s): both copies fade out; the curtain already
+      // covers the viewport, so the overlay is dropped at ~1.77s with no
       // visual jump — the page behind is the orange hero.
       const words = [orangeWord, blackWord].filter((el): el is HTMLElement => Boolean(el));
       if (words.length > 0) {
-        tl.to(words, { opacity: 0, duration: 0.3, ease: "power2.in" }, 1.7);
+        tl.to(words, { opacity: 0, duration: 0.26, ease: "power2.in" }, 1.46);
       }
-      tl.call(removeOverlay, undefined, 2.06);
+      tl.call(removeOverlay, undefined, 1.77);
 
-      // Phase 4a (2.1s–~2.8s): navbar slides down, staggered logo → pill →
+      // Phase 4a (1.8s–~2.52s): navbar slides down, staggered logo → pill →
       // right cluster. The hero elements answer the handoff event below.
       if (navGroups.length > 0) {
-        tl.to(navGroups, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.08 }, 2.1);
+        tl.to(navGroups, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.08 }, 1.8);
       }
-      tl.call(revealNav, undefined, 2.82);
-      tl.call(handoff, undefined, 2.1);
+      tl.call(revealNav, undefined, 2.52);
+      tl.call(handoff, undefined, 1.8);
     };
 
     // Fonts first: measurements are real and there is no FOUT.
