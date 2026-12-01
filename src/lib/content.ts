@@ -164,10 +164,42 @@ const esServices: ServiceItem[] = [
       "Sistemas de gestión a medida: operación en campo con GPS y QR, stock, facturación y cuentas corrientes en un solo panel. ERP de nicho sin configuraciones eternas.",
     kicker: "OPERACIÓN → FACTURACIÓN, EN UNA PANTALLA",
     intro:
-      "Los sistemas genéricos no copian tu operación. Armamos el liviano y moderno que sigue tu circuito real: personal en la calle, stock, facturación y cuentas corrientes.",
+      "Un ERP es el sistema nervioso de tu empresa: conecta lo que pasa en la calle o el depósito con el stock, la facturación y las cuentas corrientes en un solo lugar, sin planillas sueltas ni datos duplicados.",
+    explainer: {
+      eyebrow: "// ¿QUÉ ES UN ERP EN LA PRÁCTICA?",
+      heading: "UNA SOLA FUENTE DE VERDAD PARA TODA TU OPERACIÓN",
+      body: "Un ERP es el sistema nervioso de tu empresa: conecta lo que pasa en la calle o el depósito con el stock, las compras, la facturación y las cuentas corrientes en un solo lugar, sin planillas sueltas ni datos duplicados. En vez de tener turnos en WhatsApp, inventario en Excel y cobranzas por separado, todo se actualiza en tiempo real: cuando se entrega un pedido o se cubre una guardia, el stock, el remito y la cuenta corriente quedan al día solos.",
+    },
+    pathsHeading: "DOS FORMAS DE IMPLEMENTARLO",
+    paths: [
+      {
+        badge: "OPCIÓN 01 // DESDE CERO",
+        title: "ERP A MEDIDA PARA TU CIRCUITO",
+        description:
+          "Si hoy operás entre Excel, WhatsApp y papeles, armamos un sistema liviano y propio con tus reglas exactas, sin pagar licencias mensuales por usuario.",
+        bullets: [
+          "100% adaptado a cómo trabaja tu equipo desde el día uno.",
+          "Código tuyo, sin alquileres eternos ni funciones que sobran.",
+          "Entrega por etapas en semanas, con prototipo funcional antes de firmar.",
+        ],
+      },
+      {
+        badge: "OPCIÓN 02 // SOBRE TU ERP ACTUAL",
+        title: "ADAPTAMOS Y CONSTRUIMOS ENCIMA DE TU SUSCRIPCIÓN",
+        description:
+          "¿Ya pagás un ERP por suscripción pero se queda corto para tu operación? No hace falta tirarlo: construimos capas y módulos a medida conectados encima.",
+        bullets: [
+          "Apps móviles para personal en campo, remitos digitales o portales de clientes.",
+          "Integración vía API con tu ERP actual, AFIP/ARCA y WhatsApp.",
+          "Resolvés los cuellos de botella reales sin migrar toda tu contabilidad.",
+        ],
+      },
+    ],
+    modulesHeading: "QUÉ INCLUYE EL SISTEMA",
     modules: [
       {
         heading: "OPERACIÓN EN CAMPO",
+        summary: "Control en tiempo real del personal, turnos e insumos fuera de la oficina.",
         items: [
           "Fichada y asistencia con validación por GPS o QR en locación.",
           "Asignación de turnos, guardias, reemplazos y novedades del día.",
@@ -176,30 +208,71 @@ const esServices: ServiceItem[] = [
       },
       {
         heading: "GESTIÓN ADMINISTRATIVA",
+        summary: "Stock, precios, facturación y cobranzas sincronizados sin doble carga.",
         items: [
           "Control de stock con alertas de reposición y listas de precios dinámicas.",
-          "Facturación y presupuestos con exportación rápida a PDF.",
-          "Cuentas corrientes: quién te debe, a quién le debés y plazos.",
+          "Facturación y presupuestos con exportación rápida a PDF y conexión AFIP/ARCA.",
+          "Cuentas corrientes: quién te debe, a quién le debés y vencimientos claros.",
+        ],
+      },
+      {
+        heading: "COMPRAS, PROVEEDORES Y TABLEROS",
+        summary: "Abastecimiento ordenado, costos claros y números reales para decidir.",
+        items: [
+          "Órdenes de compra, recepción de mercadería y cuentas a pagar por proveedor.",
+          "Seguimiento de órdenes de trabajo o producción y consumo real de insumos.",
+          "Tableros gerenciales en vivo: márgenes por cliente u obra, caja y deuda vencida.",
         ],
       },
       {
         // Security is the differentiator vs. unsupervised home-built AI
-        // tools (§why-def tcode matrix): state it as a module, not a footnote.
+        // tools (§why-deftcode matrix): state it as a module, not a footnote.
         heading: "SEGURIDAD Y TRAZABILIDAD",
+        summary: "Cada usuario ve solo lo suyo y cada movimiento queda registrado.",
         items: [
-          "Permisos por rol: cada empleado ve solo lo que le corresponde.",
+          "Permisos por rol: cada empleado ve y edita solo lo que le corresponde.",
           "Historial inmutable de quién creó, editó o borró cada dato.",
+          "Respaldos automáticos y cumplimiento de privacidad de datos.",
         ],
       },
     ],
     clients:
-      "Empresas de limpieza y mantenimiento, constructoras, seguridad, logística, distribuidores, talleres, metalúrgicas e instaladores.",
-    value: [
-      "El circuito completo deja de vivir en planillas y chats cruzados.",
-      "Ausentismo, reemplazos y remitos bajo control trazable.",
-      "Panel configurado al circuito de tu negocio, no al revés.",
+      "Empresas con operación diaria activa que ya superaron el límite de Excel y WhatsApp, o que pagan un ERP estándar que no acompaña sus procesos.",
+    clientSectors: [
+      "Salud y clínicas",
+      "Estudios jurídicos y contables",
+      "Limpieza y mantenimiento",
+      "Constructoras y obras",
+      "Ferreterías y corralones",
+      "Distribuidores y mayoristas",
+      "Comercios y concesionarias",
+      "Logística y flotas",
+      "Talleres y metalúrgicas",
+      "Fábricas y manufactura",
+      "Seguridad privada",
+      "Agro e insumos",
+      "Gastronomía y catering",
+      "Instaladores técnicos",
+      "Servicios B2B",
     ],
-    tags: ["FIELD OPS", "STOCK", "FACTURACIÓN", "REMITOS", "CUENTAS CORRIENTES"],
+    value: [
+      "Menos horas administrativas quemadas: dejás de pagar sueldos para copiar datos a mano entre WhatsApp, Excel y el facturador.",
+      "Frenás las fugas invisibles: dejás de perder plata por remitos sin facturar, stock que desaparece, horas mal liquidadas o cobranzas vencidas que nadie reclama.",
+      "Cero alquiler eterno en dólares por usuario: si es propio, pagás una vez y es tuyo; si construimos encima de tu ERP actual, resolvés el cuello de botella sin pagar una migración millonaria.",
+      "Sabés exactamente qué cliente, obra o producto te deja margen real y cuál te está haciendo perder plata antes de fin de mes.",
+    ],
+    tags: [
+      "OPERACIÓN EN CAMPO",
+      "STOCK",
+      "COMPRAS Y PROVEEDORES",
+      "FACTURACIÓN",
+      "REMITOS",
+      "CUENTAS CORRIENTES",
+      "PRODUCCIÓN",
+      "RR.HH.",
+      "TABLEROS",
+      "TRAZABILIDAD",
+    ],
   },
   {
     id: "ventas-citas",
@@ -211,34 +284,113 @@ const esServices: ServiceItem[] = [
       "Turnos, agendas, cotizadores y portales B2B: la cadena comercial completa, de la primera consulta al pedido directo, sin trabajo manual de por medio.",
     kicker: "AGENDA Y COTIZACIÓN SIN BACHES",
     intro:
-      "Tu equipo comercial gana tiempo: agenda sin baches, cotizaciones que salen al toque y clientes que entran a su portal y piden directo.",
+      "Un sistema de gestión comercial ordena todo lo que pasa desde que un cliente consulta hasta que paga: leads, seguimiento, turnos, presupuestos y pedidos recurrentes en un solo lugar.",
+    explainer: {
+      eyebrow: "// ¿QUÉ RESUELVE UN SISTEMA DE VENTAS?",
+      heading: "DE LA PRIMERA CONSULTA AL COBRO, SIN FUGAS",
+      body: "Un sistema de gestión comercial ordena todo lo que pasa desde que un cliente consulta hasta que paga: leads, seguimiento, turnos, presupuestos y pedidos recurrentes en un solo lugar. En vez de perder consultas en WhatsApp o tardar días en armar un presupuesto en Excel, tu equipo responde al toque, cotiza sin errores y cierra más ventas sin sumar vendedores.",
+    },
+    pathsHeading: "DOS FORMAS DE IMPLEMENTARLO",
+    paths: [
+      {
+        badge: "OPCIÓN 01 // DESDE CERO",
+        title: "CRM Y GESTIÓN COMERCIAL A MEDIDA",
+        description:
+          "Si hoy llevás clientes, turnos y presupuestos entre planillas y chats sueltos, armamos tu sistema comercial con tus reglas exactas y sin licencias mensuales por vendedor.",
+        bullets: [
+          "Embudo, agenda, cotizador o portal B2B armado exactamente a tu proceso de venta.",
+          "Código tuyo, sin alquileres eternos en dólares por cada usuario nuevo.",
+          "Entrega en semanas, con prototipo funcional antes de firmar.",
+        ],
+      },
+      {
+        badge: "OPCIÓN 02 // SOBRE TU CRM ACTUAL",
+        title: "CONECTAMOS Y POTENCIAMOS TU CRM ACTUAL",
+        description:
+          "¿Ya pagás un CRM por suscripción pero se queda corto para cotizar, agendar o recibir pedidos? Construimos módulos a medida conectados encima vía API.",
+        bullets: [
+          "Cotizadores con fórmulas, márgenes y PDF formal conectados a tus oportunidades.",
+          "Portales privados para clientes recurrentes o agendas con recordatorios por WhatsApp.",
+          "Destrabás el cierre comercial sin migrar tu base histórica de clientes.",
+        ],
+      },
+    ],
+    modulesHeading: "QUÉ INCLUYE EL SISTEMA",
     modules: [
       {
-        heading: "TURNOS Y AGENDAS",
+        heading: "EMBUDO Y SEGUIMIENTO (CRM)",
+        summary: "Cada consulta con responsable, estado y próximo paso sin que se enfríe.",
         items: [
-          "Calendario semanal y mensual con asignación por profesional o sala.",
-          "Ficha digital del cliente o paciente con historial y documentos.",
-          "Recordatorios automáticos por WhatsApp o email para reducir ausencias.",
-          "Cobros o liquidación por sesión o profesional.",
+          "Captura automática de consultas desde web, formularios y WhatsApp en un solo panel.",
+          "Etapas de venta claras con alertas de seguimiento para que ningún presupuesto quede colgado.",
+          "Historial completo por cliente: notas, archivos, presupuestos y conversaciones.",
+        ],
+      },
+      {
+        heading: "TURNOS Y AGENDAS",
+        summary: "Calendario sin huecos, recordatorios automáticos y ficha digital ordenada.",
+        items: [
+          "Calendario semanal y mensual con asignación por profesional, equipo o sala.",
+          "Ficha digital del cliente o paciente con historial, evoluciones y documentos.",
+          "Recordatorios y confirmaciones automáticas por WhatsApp o email para reducir ausencias.",
         ],
       },
       {
         heading: "COTIZADORES Y PORTAL B2B",
+        summary: "Presupuestos precisos en minutos y clientes recurrentes cargando pedidos solos.",
         items: [
-          "Cotizador con medidas, materiales, costos y márgenes.",
-          "Propuestas formales en PDF listas para enviar.",
-          "Portal privado para clientes recurrentes: su catálogo, su precio y pedidos directos.",
+          "Cotizador con medidas, materiales, listas de precios, costos y márgenes controlados.",
+          "Propuestas formales en PDF listas para enviar con un clic.",
+          "Portal privado para clientes frecuentes: su catálogo, su precio y pedidos directos.",
+        ],
+      },
+      {
+        heading: "COBRANZAS, COMISIONES Y MÉTRICAS",
+        summary: "Números claros de conversión, vendedores y caja comercial en vivo.",
+        items: [
+          "Cobros, señas o liquidación automática por sesión, vendedor o profesional.",
+          "Tablero de tasa de cierre, origen de consultas y tiempo promedio de respuesta.",
+          "Permisos por rol para que cada vendedor vea su cartera y dirección vea el total.",
         ],
       },
     ],
     clients:
-      "Clínicas y consultorios, veterinarias, estéticas, estudios contables y jurídicos, imprentas, carpinterías y proveedores industriales.",
-    value: [
-      "Cotizar en minutos, no en días.",
-      "Menos ausencias de clientes con recordatorios automáticos.",
-      "El equipo comercial deja de pasar datos a mano entre sistemas.",
+      "Equipos comerciales, clínicas y empresas de servicios que pierden consultas en WhatsApp, tardan en cotizar o necesitan ordenar turnos y pedidos recurrentes.",
+    clientSectors: [
+      "Clínicas y consultorios",
+      "Veterinarias y estéticas",
+      "Concesionarias y automotores",
+      "Inmobiliarias",
+      "Estudios jurídicos y contables",
+      "Distribuidores y mayoristas",
+      "Imprentas y gráficas",
+      "Carpinterías y aberturas",
+      "Proveedores industriales",
+      "Corralones y ferreterías",
+      "Agencias y consultoras",
+      "Academias e institutos",
+      "Equipos comerciales B2B",
+      "Comercios con venta asistida",
+      "Empresas de servicios",
     ],
-    tags: ["TURNOS", "AGENDAS", "COTIZADORES", "PORTAL B2B"],
+    value: [
+      "Dejás de perder ventas por consultas que nadie respondió a tiempo o presupuestos olvidados en WhatsApp.",
+      "Cotizás en minutos y sin errores de margen: tu equipo atiende el doble de clientes sin sumar sueldos.",
+      "Bajás el ausentismo y los turnos vacíos con confirmaciones y recordatorios automáticos.",
+      "Cero alquiler eterno en dólares por cada vendedor nuevo: si es propio, es tuyo; si construimos encima de tu CRM actual, resolvés el cuello de botella sin migrar todo.",
+    ],
+    tags: [
+      "CRM",
+      "EMBUDO DE VENTAS",
+      "TURNOS",
+      "AGENDAS",
+      "COTIZADORES",
+      "PORTAL B2B",
+      "WHATSAPP",
+      "COMISIONES",
+      "SEGUIMIENTO",
+      "MÉTRICAS",
+    ],
   },
   {
     id: "landing-velocidad",
@@ -250,33 +402,113 @@ const esServices: ServiceItem[] = [
       "Landings que cargan rápido, con SEO técnico y código propio.",
     kicker: "TU PRIMER PUNTO DE VENTA DIGITAL",
     intro:
-      "Una página que carga rápido, aparece en Google y te trae consultas.",
-    modules: [
+      "Una landing page profesional no es un folleto lindo: es tu vendedor digital 24/7 que carga al instante, posiciona en Google y convierte visitas en consultas reales.",
+    explainer: {
+      eyebrow: "// ¿POR QUÉ UNA LANDING A MEDIDA?",
+      heading: "TU VENDEDOR DIGITAL 24/7, SIN PLANTILLAS LENTAS",
+      body: "Una landing page profesional no es un folleto lindo: es tu vendedor digital 24/7. Diseñamos y programamos sitios que cargan al instante, posicionan en Google desde el código y convierten visitas de anuncios o búsquedas orgánicas en consultas reales por formulario o WhatsApp, sin depender de plantillas pesadas ni suscripciones mensuales.",
+    },
+    pathsHeading: "DOS FORMAS DE IMPLEMENTARLO",
+    paths: [
       {
-        heading: "VELOCIDAD",
-        items: [
-          "Páginas estáticas: cargan rápido y sin bloqueos.",
-          "Eso también ayuda a posicionar en Google.",
-          "Diseño a medida editorial-brutalista.",
+        badge: "OPCIÓN 01 // CONVERSIÓN DIRECTA",
+        title: "LANDING DE CONVERSIÓN PARA CAMPAÑAS",
+        description:
+          "Pensada para tráfico de Google Ads, Meta Ads o un servicio puntual: mensaje directo, carga en milisegundos y un único objetivo, que el cliente consulte.",
+        bullets: [
+          "Estructura enfocada en conversión: propuesta clara, prueba social y formulario sin fricción.",
+          "Carga instantánea en celular para no desperdiciar clics pagos.",
+          "Medición lista para saber exactamente qué anuncio trae consultas reales.",
         ],
       },
       {
-        heading: "SEO TÉCNICO",
+        badge: "OPCIÓN 02 // SITIO COMPLETO",
+        title: "SITIO CORPORATIVO CON SEO TÉCNICO",
+        description:
+          "Para empresas que necesitan presencia digital sólida y escalable: páginas por servicio, casos de éxito reales y arquitectura preparada para rankear en Google.",
+        bullets: [
+          "Páginas dedicadas por servicio, rubro o ciudad para captar búsqueda orgánica.",
+          "Versión bilingüe (ES/EN) si atendés clientes de afuera.",
+          "Código 100% tuyo, sin alquileres mensuales en Wix, Webflow ni WordPress lento.",
+        ],
+      },
+    ],
+    modulesHeading: "QUÉ INCLUYE EL SISTEMA",
+    modules: [
+      {
+        heading: "VELOCIDAD Y RENDIMIENTO",
+        summary: "Carga instantánea en celular y escritorio para no perder visitas antes de empezar.",
         items: [
-          "Datos estructurados para Google, sitemap dinámico y etiquetas sociales completas.",
-          "Meta tags completos y tipografías precargadas.",
-          "Estructura íntegra en móviles.",
+          "Arquitectura estática moderna: abre sin bloqueos ni spinners eternos.",
+          "Imágenes optimizadas, tipografías precargadas y puntaje alto en Core Web Vitals.",
+          "Diseño a medida pensado para diferenciarte de las plantillas genéricas del rubro.",
+        ],
+      },
+      {
+        heading: "SEO TÉCNICO DESDE EL CÓDIGO",
+        summary: "Base técnica limpia para que Google entienda qué vendés y te posicione mejor.",
+        items: [
+          "Jerarquía semántica real (H1, H2, meta tags, canonicals y sitemap automático).",
+          "Datos estructurados (Schema.org) y etiquetas Open Graph para compartir en redes y WhatsApp.",
+          "Diseño mobile-first que cumple con todos los estándares de indexación.",
+        ],
+      },
+      {
+        heading: "COPY Y CONVERSIÓN",
+        summary: "Mensaje claro orientado a negocio para transformar visitas en consultas concretas.",
+        items: [
+          "Estructura pensada para responder objeciones reales y mostrar resultados concretos.",
+          "Llamados a la acción claros hacia formulario corto, agenda o WhatsApp directo.",
+          "Sin ruido ni relleno: cada sección empuja al visitante a dar el siguiente paso.",
+        ],
+      },
+      {
+        heading: "MEDICIÓN E INTEGRACIONES",
+        summary: "Cada consulta llega donde la atendés y sabés exactamente de dónde vino.",
+        items: [
+          "Formularios conectados a tu email, WhatsApp o CRM sin intermediarios.",
+          "Eventos y analítica configurados para medir clics, envíos y campañas.",
+          "Dominio, hosting y código 100% bajo tu control, sin ataduras.",
         ],
       },
     ],
     clients:
-      "Estudios, pymes, emprendimientos y profesionales que venden servicios o quieren reforzar su presencia comercial.",
-    value: [
-      "Consultas que llegan de la búsqueda orgánica.",
-      "Una página que carga antes de que el cliente piense en volver atrás.",
-      "Código 100% propio, sin plataformas genéricas detrás.",
+      "Pymes, estudios y empresas de servicios que invierten en anuncios o quieren captar clientes por Google con una web rápida y propia.",
+    clientSectors: [
+      "Pymes y empresas B2B",
+      "Estudios jurídicos y contables",
+      "Clínicas y centros médicos",
+      "Constructoras y arquitectos",
+      "Concesionarias y automotores",
+      "Inmobiliarias y desarrolladoras",
+      "Empresas de servicios",
+      "Industrias y proveedores",
+      "Logística y transporte",
+      "Agencias y consultoras",
+      "Escuelas y academias",
+      "Gastronomía y eventos",
+      "Profesionales independientes",
+      "Emprendimientos en crecimiento",
+      "Empresas exportadoras",
     ],
-    tags: ["CARGA RÁPIDA", "SEO TÉCNICO", "GOOGLE", "CONSULTAS"],
+    value: [
+      "Bajás tu costo por consulta en Google Ads y Meta Ads: una página rápida y clara convierte más con el mismo presupuesto.",
+      "Captás consultas orgánicas en Google sin pagar por cada clic gracias a una base de SEO técnico real.",
+      "Dejás de pagar alquileres mensuales en dólares a Wix, Webflow o plataformas cerradas: el código es 100% tuyo.",
+      "Dejás de perder clientes en celular por sitios lentos que tardan 5 segundos en abrir y regalan visitas a tu competencia.",
+    ],
+    tags: [
+      "CARGA RÁPIDA",
+      "SEO TÉCNICO",
+      "GOOGLE ADS",
+      "META ADS",
+      "CONVERSIÓN",
+      "MOBILE FIRST",
+      "ANALYTICS",
+      "WHATSAPP",
+      "MULTI-IDIOMA",
+      "CÓDIGO PROPIO",
+    ],
   },
   {
     id: "automatizacion-ia",
@@ -288,34 +520,113 @@ const esServices: ServiceItem[] = [
       "Integraciones a medida y automatizaciones con IA: que tu eCommerce, el ERP, el CRM y WhatsApp hablen entre sí, solos.",
     kicker: "SISTEMAS QUE HABLAN ENTRE SÍ",
     intro:
-      "Tu operación ya vive en tus herramientas, pero no se hablan entre sí. Las conectamos y la IA absorbe lo repetitivo.",
-    modules: [
+      "Hoy tu empresa ya usa buenas herramientas, pero tu equipo pierde horas haciendo de puente humano entre ellas. Las conectamos y la IA absorbe lo repetitivo.",
+    explainer: {
+      eyebrow: "// ¿QUÉ AUTOMATIZAMOS EN LA PRÁCTICA?",
+      heading: "TUS SISTEMAS TRABAJANDO SOLOS, SIN PUENTES HUMANOS",
+      body: "Hoy tu empresa ya usa buenas herramientas (eCommerce, ERP, CRM, Excel, WhatsApp, facturador), pero tu equipo pierde horas todos los días haciendo de puente humano entre ellas. Conectamos tus sistemas por API y sumamos inteligencia artificial controlada sobre tus datos reales para que el trabajo repetitivo corra solo, 24/7 y sin errores de carga.",
+    },
+    pathsHeading: "DOS FORMAS DE IMPLEMENTARLO",
+    paths: [
       {
-        heading: "INTEGRACIONES A MEDIDA",
-        items: [
-          "Sincronización de stock y precios entre la tienda y el depósito.",
-          "Facturación electrónica con AFIP/ARCA.",
-          "WhatsApp Business para estados de pedidos y cobranzas.",
+        badge: "OPCIÓN 01 // INTEGRACIONES",
+        title: "CONECTAMOS TUS HERRAMIENTAS ACTUALES",
+        description:
+          "Unimos vía API lo que ya pagás (tienda online, ERP, CRM, AFIP/ARCA, WhatsApp o planillas) para que los datos fluyan solos sin pasar nada a mano.",
+        bullets: [
+          "Sincronización automática de stock, precios, pedidos y facturación.",
+          "Eliminás la doble carga y los errores de tipeo entre áreas.",
+          "Aprovechás los sistemas que ya tenés sin migraciones ni licencias nuevas.",
         ],
       },
       {
-        heading: "IA APLICADA",
+        badge: "OPCIÓN 02 // IA APLICADA",
+        title: "AGENTES Y FLUJOS CON IA CONTROLADA",
+        description:
+          "Automatizamos atención inicial, lectura de documentos y reportes diarios usando IA entrenada con reglas estrictas sobre tus datos reales.",
+        bullets: [
+          "Clasificación de consultas, respuestas 24/7 por WhatsApp y derivación inteligente.",
+          "Lectura automática de facturas, remitos, presupuestos y PDFs directo a tu sistema.",
+          "Guardrails y fuentes verificadas: nunca inventa precios ni expone datos sensibles.",
+        ],
+      },
+    ],
+    modulesHeading: "QUÉ INCLUYE EL SISTEMA",
+    modules: [
+      {
+        heading: "INTEGRACIONES POR API",
+        summary: "Tus herramientas actuales hablando entre sí en tiempo real sin pasos manuales.",
         items: [
-          "Clasificación y respuestas automáticas con IA.",
-          "Flujos sin pasos manuales entre sistemas.",
-          "Alertas y resúmenes diarios generados por tu proceso.",
-          "IA con guardrails y fuentes verificadas: trabaja sobre tus datos reales sin inventar ni exponer información confidencial.",
+          "Sincronización de stock y precios entre tienda online, depósito y ERP.",
+          "Facturación electrónica automática con AFIP/ARCA al confirmar pedidos o pagos.",
+          "Conexión directa entre formularios, CRM, planillas y sistemas internos.",
+        ],
+      },
+      {
+        heading: "WHATSAPP Y ATENCIÓN AUTOMÁTICA",
+        summary: "Respuestas instantáneas, seguimiento de pedidos y recordatorios sin saturar al equipo.",
+        items: [
+          "WhatsApp Business conectado para avisos de estado de pedido, envíos y cobranzas.",
+          "Calificación automática de consultas entrantes y derivación al vendedor correcto.",
+          "Respuestas 24/7 a preguntas frecuentes usando tu catálogo y reglas reales.",
+        ],
+      },
+      {
+        heading: "DOCUMENTOS Y PROCESOS CON IA",
+        summary: "Menos carga manual de papeles, PDFs y resúmenes operativos todos los días.",
+        items: [
+          "Extracción automática de datos de facturas, remitos, órdenes de compra y comprobantes.",
+          "Clasificación de emails, reclamos o tickets por prioridad y área.",
+          "Resúmenes diarios por WhatsApp o mail con ventas, alertas y pendientes clave.",
+        ],
+      },
+      {
+        heading: "CONTROL, GUARDRAILS Y ALERTAS",
+        summary: "Automatización auditable y segura: siempre sabés qué hizo el sistema y por qué.",
+        items: [
+          "IA con guardrails y fuentes verificadas: trabaja sobre tus datos sin inventar ni filtrar información.",
+          "Registro completo (logs) de cada ejecución, envío y sincronización.",
+          "Alertas inmediatas y escalado a una persona cuando un caso sale de las reglas.",
         ],
       },
     ],
     clients:
-      "Comercios y pymes con herramientas que no se comunican: eCommerce con ERP, CRM con WhatsApp, cotizador con facturación.",
-    value: [
-      "El trabajo manual de pasar datos de un sistema a otro desaparece.",
-      "Respuestas más rápidas al cliente, todos los días.",
-      "Un trabajo puntual, sin levantar un sistema nuevo.",
+      "Comercios y pymes que ya tienen herramientas funcionando pero queman horas copiando datos entre sistemas o respondiendo siempre lo mismo.",
+    clientSectors: [
+      "Comercios con eCommerce",
+      "Distribuidores y mayoristas",
+      "Estudios contables y jurídicos",
+      "Clínicas y laboratorios",
+      "Concesionarias y automotores",
+      "Inmobiliarias",
+      "Empresas de logística",
+      "Constructoras y corralones",
+      "Industrias y fábricas",
+      "Empresas de limpieza y servicios",
+      "Agencias y consultoras",
+      "Equipos de soporte y ventas",
+      "Administraciones de consorcios",
+      "Importadores",
+      "Pymes con alto volumen de consultas",
     ],
-    tags: ["INTEGRACIONES", "WHATSAPP", "AFIP / ARCA", "IA"],
+    value: [
+      "Eliminás horas de carga manual todos los días: tu equipo deja de copiar pedidos, facturas y stock de un sistema a otro.",
+      "Respondés consultas en segundos incluso fuera de horario: dejás de regalar clientes a la competencia por tardar en contestar.",
+      "Cero errores costosos de tipeo: se terminan los precios desactualizados en la tienda, las facturas duplicadas y los pedidos perdidos.",
+      "Sacás el jugo al software que ya pagás con un proyecto puntual, sin levantar un sistema nuevo ni pagar migraciones.",
+    ],
+    tags: [
+      "INTEGRACIONES API",
+      "WHATSAPP BUSINESS",
+      "AFIP / ARCA",
+      "ECOMMERCE + ERP",
+      "IA APLICADA",
+      "AGENTES IA",
+      "LECTURA DE PDF",
+      "ALERTAS",
+      "GUARDRAILS",
+      "SIN DOBLE CARGA",
+    ],
   },
 ];
 
@@ -869,37 +1180,37 @@ const esManifesto: ManifestoItem[] = [
   },
 ];
 
-// Home: why-def tcode comparison (§regla 8 differentiation): kills both
-// 2026 objections (slow agencies, unsupervised home-built AI) right before
-// the qualification filter and the pricing/FAQ block.
+// Home: why-deftcode comparison (§regla 8 differentiation): kills both
+// common objections (the AI DIY/relative myth, generic subscription apps)
+// right before the qualification filter and the pricing/FAQ block.
 const esComparison: ComparisonContent = {
   eyebrow: "// ¿POR QUÉ DEFTCODE®?",
-  title: "NI MESES DE BUROCRACIA, NI PARCHES GENERADOS CON IA.",
+  title: "NI PARCHES CON IA, NI APPS GENÉRICAS QUE TE ATAN DE POR VIDA.",
   intro:
-    "Hoy tenés dos extremos que te hacen perder plata: consultoras que tardan 6 meses y apps hechas con IA sin supervisión que se rompen con el primer cliente real.",
+    "Hoy tenés dos atajos que salen caros: apps hechas con IA sin supervisión que se rompen con el primer cliente real, o suscripciones genéricas a las que tu negocio se tiene que amoldar.",
   axes: ["ARRANQUE Y PLAZO", "QUIÉN CONSTRUYE", "SEGURIDAD Y ESCALA", "PRECIO Y RIESGO"],
   switchLabel: "COMPARAR CONTRA:",
   columns: [
     {
       type: "competitor-ai",
-      title: "HACERLO VOS CON IA / NO-CODE",
-      subtitle: "Rápido el día 1, un dolor de cabeza el día 30",
+      title: "EL MITO DE LA IA",
+      subtitle: "Encargárselo a un pariente o hacerlo vos con IA: rápido el día 1, un dolor de cabeza el día 30",
       points: [
-        "Prototipo lindo en 2 días, pero sin base sólida para pasar a producción real.",
-        "Prompts sin criterio técnico: nadie diseña la arquitectura cuando el negocio crece.",
+        "Prototipo lindo en 2 días con IA, pero sin base sólida para pasar a producción real.",
+        "Un pariente o vos tirando prompts sin criterio técnico: nadie diseña la arquitectura cuando el negocio crece.",
         "Datos de clientes y precios expuestos, sin control de roles; al conectar AFIP/ARCA o WhatsApp, se rompe.",
-        "Terminás pagando el doble para que un ingeniero lo reescriba de cero.",
+        "Parece gratis al principio, pero terminás pagando el doble para que un ingeniero lo reescriba de cero.",
       ],
     },
     {
-      type: "competitor-slow",
-      title: "SOFTWARE FACTORY TRADICIONAL",
-      subtitle: "Lenta, cara y llena de intermediarios",
+      type: "competitor-saas",
+      title: "APP DE SUSCRIPCIÓN GENÉRICA",
+      subtitle: "Pagás todos los meses por una herramienta estándar y tu negocio se tiene que adaptar a ella",
       points: [
-        "3 a 6 meses de reuniones y documentos antes de ver una pantalla funcionando.",
-        "Hablás con vendedores y project managers, nunca con quien programa.",
-        "Procesos pesados donde cada ajuste menor demora semanas en salir.",
-        "Presupuestos abiertos que se inflan con cada cambio; si se atrasan, pagás vos la espera.",
+        "La activás hoy, pero pasás semanas armando parches en Excel porque no cubre cómo trabaja tu empresa.",
+        "Nadie diseña para tu operación: si necesitás una función clave, quedás esperando en una cola de soporte.",
+        "Tus datos viven en su plataforma cerrada; integrar AFIP/ARCA, WhatsApp o reglas propias es limitado o imposible.",
+        "Alquiler eterno en dólares por cada usuario nuevo; si dejás de pagar o suben el plan, perdés el control.",
       ],
     },
     {
@@ -1008,14 +1319,14 @@ const esTeam: TeamMember[] = [
   {
     name: "AGUSTÍN ANGELINI",
     role: "DESARROLLADOR FULL STACK",
-    bio: "Desarrollador full stack. Frontend e integraciones con IA. Me gusta que el software sea rápido, simple y fácil de usar.",
+    bio: "Desarrollador full stack con foco en frontend e integraciones con IA. Me gusta que el software sea rápido, simple y fácil de usar.",
     github: "https://github.com/angelini-agus",
     linkedin: "https://www.linkedin.com/in/agustin-angelini/",
   },
   {
     name: "FRANCO CUSCIANNA",
     role: "DESARROLLADOR FULL STACK",
-    bio: "Desarrollador full stack. Backend y arquitectura de sistemas. Me gusta que el software sea claro, seguro y fácil de mantener.",
+    bio: "Desarrollador full stack con foco en backend y arquitectura de sistemas. Me gusta que el software sea claro, seguro y fácil de mantener.",
     github: "https://github.com/francocus",
     linkedin: "https://www.linkedin.com/in/francocus/",
   },
@@ -1454,10 +1765,42 @@ const enServices: ServiceItem[] = [
       "Custom management systems: field operation with GPS and QR check-ins, stock, invoicing and receivables in one lean panel. Niche ERP without the setup marathon.",
     kicker: "OPERATION → INVOICING, ONE SCREEN",
     intro:
-      "Generic systems never match how you operate. We build the lean, modern panel that follows your real circuit: crews on the street, stock, invoicing and receivables.",
+      "An ERP is your company's central nervous system: it connects what happens in the field or warehouse with stock, invoicing, and receivables in one place, without scattered spreadsheets or double entry.",
+    explainer: {
+      eyebrow: "// WHAT AN ERP ACTUALLY DOES",
+      heading: "ONE SOURCE OF TRUTH FOR YOUR ENTIRE OPERATION",
+      body: "An ERP is your company's central nervous system: it connects what happens in the field or warehouse with stock, purchasing, invoicing, and receivables in one place, without scattered spreadsheets or duplicate data. Instead of keeping shifts in WhatsApp, inventory in Excel, and billing somewhere else, everything syncs in real time: when a job finishes or an order ships, stock, delivery notes, and balances update automatically.",
+    },
+    pathsHeading: "TWO WAYS TO BUILD IT",
+    paths: [
+      {
+        badge: "OPTION 01 // FROM SCRATCH",
+        title: "CUSTOM ERP BUILT FOR YOUR WORKFLOW",
+        description:
+          "If your operation still runs on spreadsheets and chats, we build a lean system tailored to your exact rules, with no per-seat subscription fees.",
+        bullets: [
+          "100% aligned with how your team actually works from day one.",
+          "You own the code, with no endless software rent or bloated menus.",
+          "Shipped in weeks, with a working prototype before you sign.",
+        ],
+      },
+      {
+        badge: "OPTION 02 // ON TOP OF YOUR CURRENT ERP",
+        title: "EXTEND AND ADAPT YOUR EXISTING SUBSCRIPTION",
+        description:
+          "Already paying for an ERP subscription that falls short on your daily processes? No need to rip it out: we build custom modules and layers right on top of it.",
+        bullets: [
+          "Field apps, digital delivery notes, approval flows, or client portals.",
+          "Direct API integration with your current ERP, invoicing, and WhatsApp.",
+          "Fix the real operational bottlenecks without migrating your accounting.",
+        ],
+      },
+    ],
+    modulesHeading: "CORE CAPABILITIES",
     modules: [
       {
         heading: "FIELD OPERATIONS",
+        summary: "Real-time control over crews, shifts, and supplies outside the office.",
         items: [
           "Clock-in and attendance validated by GPS or QR on location.",
           "Shift assignment, on-call crews, last-minute replacements and daily updates.",
@@ -1466,29 +1809,70 @@ const enServices: ServiceItem[] = [
       },
       {
         heading: "ADMINISTRATIVE MANAGEMENT",
+        summary: "Inventory, pricing, invoicing, and receivables synced with zero double entry.",
         items: [
           "Stock control with reorder alerts and dynamic price lists.",
-          "Invoicing and quotes with fast PDF export.",
-          "Receivables and payables with owed amounts and terms.",
+          "Invoicing and quotes with fast PDF export and tax integration.",
+          "Receivables and payables with owed amounts and due dates.",
+        ],
+      },
+      {
+        heading: "PURCHASING, SUPPLIERS & DASHBOARDS",
+        summary: "Ordered procurement, clear costs, and live numbers to make decisions.",
+        items: [
+          "Purchase orders, goods receiving, and supplier payables in one flow.",
+          "Work orders or production tracking with real material consumption.",
+          "Live management dashboards: margins per client or job, cash flow, and overdue balances.",
         ],
       },
       {
         // Security mirror of the ES erp-ops module.
         heading: "SECURITY AND TRACEABILITY",
+        summary: "Every user sees only what they should, and every action leaves a trail.",
         items: [
-          "Role-based permissions: every employee sees only what belongs to them.",
+          "Role-based permissions: every employee sees and edits only what belongs to them.",
           "Immutable history of who created, edited or deleted each record.",
+          "Automated backups and data privacy compliance.",
         ],
       },
     ],
     clients:
-      "Cleaning and maintenance companies, construction firms, security, logistics, distributors, workshops, small factories and installers.",
-    value: [
-      "The whole circuit stops living in spreadsheets and cross chats.",
-      "Absenteeism, replacements and delivery notes under traceable control.",
-      "A lean panel configured to your circuit, not the other way around.",
+      "Operations-heavy companies that outgrew Excel and WhatsApp, or already pay for a standard ERP that doesn't fit how they work.",
+    clientSectors: [
+      "Healthcare & clinics",
+      "Law & accounting firms",
+      "Cleaning & maintenance",
+      "Construction firms",
+      "Hardware & building supply",
+      "Distributors & wholesalers",
+      "Retail & dealerships",
+      "Logistics & fleets",
+      "Workshops & metalworking",
+      "Manufacturing",
+      "Private security",
+      "Agribusiness",
+      "Food service & catering",
+      "Technical installers",
+      "B2B services",
     ],
-    tags: ["FIELD OPS", "STOCK", "INVOICING", "DELIVERY NOTES", "RECEIVABLES"],
+    value: [
+      "Fewer admin hours burned: stop paying payroll for people to copy-paste data between WhatsApp, spreadsheets, and billing.",
+      "Stop silent revenue leaks: no more unbilled delivery notes, missing stock, miscalculated hours, or overdue invoices slipping through the cracks.",
+      "No endless per-user software rent: if built from scratch, you own it; if built on top of your current ERP, you fix the bottleneck without paying for a massive migration.",
+      "Know which client, job, or product actually makes money, and which one is bleeding margin, before month-end.",
+    ],
+    tags: [
+      "FIELD OPS",
+      "STOCK",
+      "PURCHASING & SUPPLIERS",
+      "INVOICING",
+      "DELIVERY NOTES",
+      "RECEIVABLES",
+      "PRODUCTION",
+      "HR",
+      "DASHBOARDS",
+      "TRACEABILITY",
+    ],
   },
   {
     id: "ventas-citas",
@@ -1500,34 +1884,113 @@ const enServices: ServiceItem[] = [
       "Bookings, scheduling, quote engines and B2B portals: the full commercial chain from the first inquiry to direct ordering, with no manual work in between.",
     kicker: "AGENDA AND QUOTES WITH NO DEAD TIME",
     intro:
-      "Your sales team wins time: schedules without gaps, quotes that go out on the spot and clients entering their own portal to order directly.",
-    modules: [
+      "A sales management system organizes everything from the first inquiry to payment: leads, follow-ups, bookings, quotes, and repeat orders in one place.",
+    explainer: {
+      eyebrow: "// WHAT A SALES SYSTEM SOLVES",
+      heading: "FROM FIRST INQUIRY TO PAYMENT, WITH ZERO LEAKS",
+      body: "A sales management system organizes everything from the first inquiry to payment: leads, follow-ups, bookings, quotes, and repeat orders in one place. Instead of losing inquiries in WhatsApp or spending days building quotes in Excel, your team replies fast, quotes without margin errors, and closes more deals without adding headcount.",
+    },
+    pathsHeading: "TWO WAYS TO BUILD IT",
+    paths: [
       {
-        heading: "BOOKINGS AND AGENDAS",
-        items: [
-          "Weekly and monthly calendar assigned per professional or room.",
-          "Digital client or patient record with history and attachments.",
-          "Automatic WhatsApp or email reminders to cut no-shows.",
-          "Charges or payout per session or professional.",
+        badge: "OPTION 01 // FROM SCRATCH",
+        title: "CUSTOM CRM & SALES WORKFLOW",
+        description:
+          "If your team tracks clients, bookings, and quotes across spreadsheets and scattered chats, we build a commercial system tailored to your exact rules, with no per-seat rent.",
+        bullets: [
+          "Pipeline, scheduling, quote engine, or B2B portal built around how you actually sell.",
+          "You own the code, with no endless monthly fees per sales rep.",
+          "Delivered in weeks, with a working prototype before you sign.",
         ],
       },
       {
-        heading: "QUOTE ENGINES AND B2B PORTAL",
+        badge: "OPTION 02 // ON TOP OF YOUR CRM",
+        title: "EXTEND AND SUPERCHARGE YOUR CURRENT CRM",
+        description:
+          "Already paying for a CRM subscription that falls short on quoting, bookings, or repeat orders? We build custom modules connected right on top via API.",
+        bullets: [
+          "Formula-based quote engines with margin controls and one-click PDF proposals.",
+          "Private B2B portals for repeat buyers or scheduling with WhatsApp reminders.",
+          "Remove closing bottlenecks without migrating your historical client base.",
+        ],
+      },
+    ],
+    modulesHeading: "CORE CAPABILITIES",
+    modules: [
+      {
+        heading: "PIPELINE & FOLLOW-UP (CRM)",
+        summary: "Every inquiry has an owner, a stage, and a next step so leads never go cold.",
         items: [
-          "Quoting with dimensions, materials, costs and margins.",
-          "Formal proposals in PDF ready to send.",
+          "Automatic lead capture from web forms and WhatsApp into a single panel.",
+          "Clear sales stages with follow-up alerts so quotes never slip through the cracks.",
+          "Full client history: notes, files, proposals, and past interactions.",
+        ],
+      },
+      {
+        heading: "BOOKINGS & AGENDAS",
+        summary: "Gap-free calendars, automatic reminders, and clean digital client records.",
+        items: [
+          "Weekly and monthly calendar assigned per professional, team, or room.",
+          "Digital client or patient record with history, notes, and attachments.",
+          "Automatic WhatsApp or email reminders and confirmations to cut no-shows.",
+        ],
+      },
+      {
+        heading: "QUOTE ENGINES & B2B PORTAL",
+        summary: "Accurate proposals in minutes and repeat clients placing their own orders.",
+        items: [
+          "Quote engine with dimensions, materials, price lists, costs, and controlled margins.",
+          "Formal PDF proposals ready to send in one click.",
           "Private portal for recurring clients: their catalog, their pricing, direct orders.",
+        ],
+      },
+      {
+        heading: "BILLING, COMMISSIONS & METRICS",
+        summary: "Live visibility into conversion rates, sales reps, and commercial cash flow.",
+        items: [
+          "Deposits, charges, or automatic payout calculation per session or rep.",
+          "Dashboards for close rate, lead source, and average response time.",
+          "Role-based permissions so each rep sees their portfolio and leadership sees it all.",
         ],
       },
     ],
     clients:
-      "Clinics and practices, veterinary offices, beauty studios, accounting and law firms, print shops, custom carpentry shops and industrial suppliers.",
-    value: [
-      "Quote in minutes, not days.",
-      "Fewer missed appointments with automatic reminders.",
-      "The sales team stops passing data between systems by hand.",
+      "Sales teams, clinics, and service businesses losing inquiries in WhatsApp, taking too long to quote, or needing structured bookings and repeat orders.",
+    clientSectors: [
+      "Clinics & practices",
+      "Vet & beauty studios",
+      "Auto dealerships",
+      "Real estate agencies",
+      "Law & accounting firms",
+      "Distributors & wholesalers",
+      "Print & sign shops",
+      "Carpentry & custom fittings",
+      "Industrial suppliers",
+      "Hardware & building supply",
+      "Agencies & consultancies",
+      "Academies & institutes",
+      "B2B sales teams",
+      "Assisted retail",
+      "Service companies",
     ],
-    tags: ["BOOKINGS", "AGENDAS", "QUOTE ENGINES", "B2B PORTAL"],
+    value: [
+      "Stop losing deals to slow replies or quotes buried in WhatsApp chats.",
+      "Quote in minutes with zero margin mistakes: your team handles twice the volume without adding payroll.",
+      "Cut no-shows and empty slots with automatic confirmations and reminders.",
+      "No endless per-rep software rent: own it from scratch or extend your current CRM without a costly migration.",
+    ],
+    tags: [
+      "CRM",
+      "SALES PIPELINE",
+      "BOOKINGS",
+      "AGENDAS",
+      "QUOTE ENGINES",
+      "B2B PORTAL",
+      "WHATSAPP",
+      "COMMISSIONS",
+      "FOLLOW-UP",
+      "METRICS",
+    ],
   },
   {
     id: "landing-velocidad",
@@ -1539,33 +2002,113 @@ const enServices: ServiceItem[] = [
       "Fast landing pages with technical SEO and your own code.",
     kicker: "YOUR FIRST DIGITAL POINT OF SALE",
     intro:
-      "A page that loads fast, shows up in Google and brings in inquiries.",
-    modules: [
+      "A professional landing page is not a pretty brochure: it's your 24/7 digital salesperson that loads instantly, ranks on Google, and turns visits into real inquiries.",
+    explainer: {
+      eyebrow: "// WHY A CUSTOM LANDING PAGE",
+      heading: "YOUR 24/7 DIGITAL SALESPERSON, WITHOUT SLOW TEMPLATES",
+      body: "A professional landing page is not a pretty brochure: it's your 24/7 digital salesperson. We design and engineer sites that load instantly, rank on Google from the ground up, and convert paid or organic traffic into real inquiries via form or WhatsApp, with zero heavy templates or monthly platform rent.",
+    },
+    pathsHeading: "TWO WAYS TO BUILD IT",
+    paths: [
       {
-        heading: "VELOCITY",
-        items: [
-          "Pre-rendered pages: fast, no waiting.",
-          "Fast load times help SEO too.",
-          "Custom editorial-brutalist design.",
+        badge: "OPTION 01 // DIRECT CONVERSION",
+        title: "CONVERSION LANDING FOR AD CAMPAIGNS",
+        description:
+          "Built for Google Ads, Meta Ads, or a single flagship offer: sharp messaging, millisecond load times, and one clear goal: getting the visitor to reach out.",
+        bullets: [
+          "Conversion-first layout: clear value prop, real proof, and frictionless inquiry form.",
+          "Instant mobile load so you never burn paid clicks on slow pages.",
+          "Tracking ready so you know which campaigns actually bring qualified leads.",
         ],
       },
       {
-        heading: "TECHNICAL SEO",
+        badge: "OPTION 02 // FULL SITE",
+        title: "CORPORATE SITE WITH TECHNICAL SEO",
+        description:
+          "For companies that need a solid, scalable digital presence: dedicated service pages, real case studies, and an architecture built to rank on Google.",
+        bullets: [
+          "Dedicated pages per service, industry, or location to capture organic search.",
+          "Bilingual support (EN/ES) when selling across regions.",
+          "100% your own code, with no monthly Wix, Webflow, or bloated WordPress subscriptions.",
+        ],
+      },
+    ],
+    modulesHeading: "CORE CAPABILITIES",
+    modules: [
+      {
+        heading: "SPEED & PERFORMANCE",
+        summary: "Instant load on mobile and desktop so visitors never bounce before reading.",
         items: [
-          "Structured data for Google, dynamic sitemap and complete social tags.",
-          "Complete meta tags and preloaded typography.",
-          "Mobile-safe structure.",
+          "Modern static architecture: opens cleanly with zero blocking scripts or spinners.",
+          "Optimized images, preloaded fonts, and top Core Web Vitals scores.",
+          "Custom editorial design that stands out from generic industry templates.",
+        ],
+      },
+      {
+        heading: "TECHNICAL SEO FROM THE CODE",
+        summary: "Clean technical foundation so Google understands what you sell and ranks you higher.",
+        items: [
+          "Proper semantic hierarchy (H1, H2, meta tags, canonicals, and dynamic sitemap).",
+          "Structured data (Schema.org) and Open Graph tags for rich previews on WhatsApp and LinkedIn.",
+          "Mobile-first structure meeting every modern indexing standard.",
+        ],
+      },
+      {
+        heading: "COPY & CONVERSION",
+        summary: "Business-first messaging designed to turn visitors into real conversations.",
+        items: [
+          "Page flow built to answer real buyer objections and show concrete proof.",
+          "Clear calls to action wired to short forms, booking links, or WhatsApp.",
+          "Zero fluff: every section guides the visitor toward the next step.",
+        ],
+      },
+      {
+        heading: "TRACKING & INTEGRATIONS",
+        summary: "Every inquiry lands where your team answers, with clear attribution.",
+        items: [
+          "Forms connected directly to your email, WhatsApp, or CRM.",
+          "Analytics and conversion events configured to measure real performance.",
+          "Domain, hosting, and codebase 100% under your ownership.",
         ],
       },
     ],
     clients:
-      "Studios, SMBs, ventures and professionals who sell services or want to strengthen their commercial presence.",
-    value: [
-      "Inquiries coming from organic search.",
-      "A page that loads before visitors think about going back.",
-      "100% your own code, no generic platforms behind it.",
+      "SMBs, studios, and service businesses investing in ads or looking to capture organic Google leads with a fast site they actually own.",
+    clientSectors: [
+      "SMBs & B2B companies",
+      "Law & accounting firms",
+      "Clinics & medical centers",
+      "Construction & architecture",
+      "Auto dealerships",
+      "Real estate developers",
+      "Service companies",
+      "Industrial suppliers",
+      "Logistics & transport",
+      "Agencies & consultancies",
+      "Schools & academies",
+      "Hospitality & events",
+      "Independent professionals",
+      "Growing startups",
+      "Export businesses",
     ],
-    tags: ["FAST LOAD", "TECHNICAL SEO", "GOOGLE", "INQUIRIES"],
+    value: [
+      "Lower your cost per lead on Google Ads and Meta Ads: a fast, focused page converts more from the same ad spend.",
+      "Win organic inquiries on Google without paying per click thanks to real technical SEO.",
+      "Stop paying monthly platform rent to Wix, Webflow, or closed builders: you own 100% of the code.",
+      "Stop losing mobile visitors to slow 5-second sites that hand ready buyers to your competitors.",
+    ],
+    tags: [
+      "FAST LOAD",
+      "TECHNICAL SEO",
+      "GOOGLE ADS",
+      "META ADS",
+      "CONVERSION",
+      "MOBILE FIRST",
+      "ANALYTICS",
+      "WHATSAPP",
+      "MULTI-LANGUAGE",
+      "OWN CODE",
+    ],
   },
   {
     id: "automatizacion-ia",
@@ -1577,34 +2120,113 @@ const enServices: ServiceItem[] = [
       "Custom integrations and AI automation: your storefront, ERP, CRM and WhatsApp talking to each other on their own.",
     kicker: "SYSTEMS THAT TALK TO EACH OTHER",
     intro:
-      "Your operation already lives in your tools, they just don't talk to each other. We wire them together and AI absorbs the repetitive work.",
-    modules: [
+      "Your company already uses solid tools, yet your team burns hours every day acting as the human bridge between them. We connect them and let AI absorb the repetitive work.",
+    explainer: {
+      eyebrow: "// WHAT WE AUTOMATE IN PRACTICE",
+      heading: "YOUR TOOLS WORKING TOGETHER, ZERO HUMAN BRIDGES",
+      body: "Your company already uses solid tools (storefront, ERP, CRM, spreadsheets, WhatsApp, billing), yet your team burns hours every day acting as the human bridge between them. We wire your systems together via API and add controlled AI grounded in your real data so repetitive work runs on its own, 24/7, with zero entry errors.",
+    },
+    pathsHeading: "TWO WAYS TO BUILD IT",
+    paths: [
       {
-        heading: "CUSTOM INTEGRATIONS",
-        items: [
-          "Stock and price sync between the online store and the warehouse.",
-          "Electronic invoicing with AFIP/ARCA.",
-          "WhatsApp Business for order-status and collections notices.",
+        badge: "OPTION 01 // INTEGRATIONS",
+        title: "CONNECT YOUR EXISTING TOOLS",
+        description:
+          "We link the software you already pay for (storefront, ERP, CRM, invoicing, WhatsApp, or sheets) so data syncs automatically with zero manual copy-paste.",
+        bullets: [
+          "Automatic sync for stock, pricing, orders, and electronic invoicing.",
+          "Eliminate double entry and costly typing mistakes across departments.",
+          "Get more out of your current stack with no migrations or extra licenses.",
         ],
       },
       {
-        heading: "APPLIED AI",
+        badge: "OPTION 02 // APPLIED AI",
+        title: "CONTROLLED AI AGENTS & WORKFLOWS",
+        description:
+          "We automate first-line replies, document reading, and daily summaries using AI bound by strict rules over your real operational data.",
+        bullets: [
+          "Inquiry classification, 24/7 WhatsApp triage, and smart routing to your team.",
+          "Automatic extraction from invoices, delivery notes, quotes, and PDFs into your system.",
+          "Strict guardrails and verified sources: never hallucinates prices or leaks sensitive data.",
+        ],
+      },
+    ],
+    modulesHeading: "CORE CAPABILITIES",
+    modules: [
+      {
+        heading: "API INTEGRATIONS",
+        summary: "Your current tools talking to each other in real time with zero manual steps.",
         items: [
-          "Automatic classification and replies with AI.",
-          "Flows with no manual steps between systems.",
-          "Alerts and daily digests generated by your process.",
-          "AI with guardrails and verified sources: it works on your real data without inventing or exposing confidential information.",
+          "Stock and price sync between your online store, warehouse, and ERP.",
+          "Automated electronic invoicing triggered when orders or payments clear.",
+          "Direct wiring between web forms, CRM, spreadsheets, and internal systems.",
+        ],
+      },
+      {
+        heading: "WHATSAPP & AUTOMATED SUPPORT",
+        summary: "Instant replies, order updates, and payment reminders without overloading your team.",
+        items: [
+          "WhatsApp Business connected for order-status, delivery, and collections notices.",
+          "Automatic lead qualification and routing to the right salesperson.",
+          "24/7 answers to frequent questions grounded in your real catalog and rules.",
+        ],
+      },
+      {
+        heading: "AI DOCUMENT & WORKFLOW PROCESSING",
+        summary: "Less manual data entry from PDFs, invoices, and daily operational summaries.",
+        items: [
+          "Automatic data extraction from invoices, delivery notes, POs, and receipts.",
+          "Email, claim, and ticket triage sorted by priority and department.",
+          "Daily digests sent via WhatsApp or email with sales, alerts, and open items.",
+        ],
+      },
+      {
+        heading: "CONTROL, GUARDRAILS & ALERTS",
+        summary: "Auditable, safe automation so you always know what ran and why.",
+        items: [
+          "AI with guardrails and verified sources: works on your real data without inventing or leaking info.",
+          "Full execution logs for every sync, message, and automated action.",
+          "Instant alerts and human handoff whenever a case falls outside defined rules.",
         ],
       },
     ],
     clients:
-      "Retailers and SMBs whose tools don't talk to each other: eCommerce with ERP, CRM with WhatsApp, quoting with invoicing.",
-    value: [
-      "The manual work of moving data between systems disappears.",
-      "Faster replies to clients, every day.",
-      "One focused fix, no new system to maintain.",
+      "Retailers and SMBs that already have working tools but burn hours copying data between systems or answering the same questions over and over.",
+    clientSectors: [
+      "eCommerce retailers",
+      "Distributors & wholesalers",
+      "Accounting & law firms",
+      "Clinics & labs",
+      "Auto dealerships",
+      "Real estate agencies",
+      "Logistics companies",
+      "Construction & supply",
+      "Factories & workshops",
+      "Cleaning & field services",
+      "Agencies & consultancies",
+      "Sales & support teams",
+      "Property management",
+      "Importers",
+      "High-inquiry SMBs",
     ],
-    tags: ["INTEGRATIONS", "WHATSAPP", "AFIP / ARCA", "AI"],
+    value: [
+      "Cut hours of manual entry every day: your team stops copying orders, invoices, and stock between systems.",
+      "Reply to inquiries in seconds even after hours: stop losing buyers to faster competitors.",
+      "Zero costly typos: outdated storefront prices, duplicate invoices, and lost orders stop happening.",
+      "Unlock the software you already pay for with a focused project, with no new system or migration needed.",
+    ],
+    tags: [
+      "API INTEGRATIONS",
+      "WHATSAPP BUSINESS",
+      "E-INVOICING",
+      "ECOMMERCE + ERP",
+      "APPLIED AI",
+      "AI AGENTS",
+      "PDF PARSING",
+      "ALERTS",
+      "GUARDRAILS",
+      "ZERO DOUBLE ENTRY",
+    ],
   },
 ];
 
@@ -2157,35 +2779,35 @@ const enManifesto: ManifestoItem[] = [
   },
 ];
 
-// EN home: why-def tcode comparison (mirror of the ES matrix).
+// EN home: why-deftcode comparison (mirror of the ES matrix).
 const enComparison: ComparisonContent = {
   eyebrow: "// WHY DEFTCODE®?",
-  title: "NO MONTHS OF BUREAUCRACY, NO AI-GENERATED PATCHES.",
+  title: "NO AI-GENERATED PATCHES, NO GENERIC SUBSCRIPTION APPS.",
   intro:
-    "Today you have two extremes that cost you money: consultancies that take 6 months and unsupervised AI-built apps that break with the first real client.",
+    "Today you have two expensive shortcuts: unsupervised AI-built apps that break with the first real client, or generic subscription tools that force your business to bend around them.",
   axes: ["KICKOFF & TIMELINE", "WHO BUILDS", "SECURITY & SCALE", "PRICE & RISK"],
   switchLabel: "COMPARE AGAINST:",
   columns: [
     {
       type: "competitor-ai",
-      title: "BUILD IT YOURSELF WITH AI / NO-CODE",
-      subtitle: "Fast on day 1, a headache by day 30",
+      title: "THE AI MYTH",
+      subtitle: "Asking a relative or building it yourself with AI: fast on day 1, a headache by day 30",
       points: [
-        "A nice prototype in 2 days, but without a solid foundation to hold up in real production.",
-        "Prompts without engineering judgment: nobody designs the architecture as your business grows.",
-        "Client data and prices exposed with no role control; the moment you connect AFIP, WhatsApp or real rules, it breaks.",
-        "You end up paying double for an engineer to rewrite it from scratch.",
+        "A nice prototype in 2 days with AI, but without a solid foundation to hold up in real production.",
+        "A relative or you writing prompts without engineering judgment: nobody designs the architecture as your business grows.",
+        "Client data and prices exposed with no role control; the moment you connect invoicing, WhatsApp, or real rules, it breaks.",
+        "It looks free at first, but you end up paying double for an engineer to rewrite it from scratch.",
       ],
     },
     {
-      type: "competitor-slow",
-      title: "TRADITIONAL SOFTWARE FACTORY",
-      subtitle: "Slow, expensive, full of middlemen",
+      type: "competitor-saas",
+      title: "GENERIC SUBSCRIPTION APP",
+      subtitle: "You pay every month for a standard tool and your business has to adapt to it",
       points: [
-        "3 to 6 months of meetings and documents before you ever see a working screen.",
-        "You talk to salespeople and project managers, never to whoever writes the code.",
-        "Heavy processes where every small adjustment takes weeks to ship.",
-        "Open-ended quotes that inflate with every change; if they run late, you pay for the wait.",
+        "You sign up today, then spend weeks building Excel workarounds because it doesn't fit how your company works.",
+        "Nobody builds for your operation: if you need a key feature, you're stuck waiting in a support ticket queue.",
+        "Your data lives inside their closed platform; integrating invoicing, WhatsApp, or custom rules is limited or impossible.",
+        "Endless monthly rent per user; if you stop paying or they raise the tier, you lose control.",
       ],
     },
     {
@@ -2294,14 +2916,14 @@ const enTeam: TeamMember[] = [
   {
     name: "AGUSTÍN ANGELINI",
     role: "FULL-STACK DEVELOPER",
-    bio: "Frontend and AI integrations focus. I like software that is fast, simple, and easy to use.",
+    bio: "Full-stack developer with a focus on frontend and AI integrations. I like software that is fast, simple, and easy to use.",
     github: "https://github.com/angelini-agus",
     linkedin: "https://www.linkedin.com/in/agustin-angelini/",
   },
   {
     name: "FRANCO CUSCIANNA",
     role: "FULL-STACK DEVELOPER",
-    bio: "Backend and systems architecture focus. I like software that is clear, secure and easy to maintain.",
+    bio: "Full-stack developer with a focus on backend and systems architecture. I like software that is clear, secure, and easy to maintain.",
     github: "https://github.com/francocus",
     linkedin: "https://www.linkedin.com/in/francocus/",
   },

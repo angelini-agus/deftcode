@@ -19,12 +19,10 @@ const tablistAriaLabel =
     : "Elegir alternativa para comparar contra DEFTCODE";
 
 const shortRivalName = (type: string, fallback: string) => {
-  if (type === "competitor-ai") return lang === "en" ? "DIY WITH AI" : "HACERLO CON IA";
-  if (type === "competitor-slow") return lang === "en" ? "SOFTWARE FACTORY" : "SOFTWARE FACTORY";
+  if (type === "competitor-ai") return lang === "en" ? "THE AI MYTH" : "EL MITO DE LA IA";
+  if (type === "competitor-saas") return lang === "en" ? "SUBSCRIPTION APP" : "APP DE SUSCRIPCIÓN";
   return fallback;
 };
-
-const roundPrefix = lang === "en" ? "AXIS" : "EJE";
 
 const deftcodeHighlights =
   lang === "en"
@@ -67,7 +65,7 @@ const splitHighlight = (text: string, phrase: string | undefined) => {
       >
         <span
           data-vs-challenger
-          class="why-vs-challenger justify-self-end text-right text-[clamp(0.8rem,3.1cqw,2.75rem)] text-black/75 whitespace-nowrap"
+          class="why-vs-challenger justify-self-end text-right text-[clamp(0.8rem,3.1cqw,2.75rem)] text-black whitespace-nowrap"
         >
           {alternatives[0] ? shortRivalName(alternatives[0].type, alternatives[0].title) : ""}
         </span>
@@ -76,7 +74,7 @@ const splitHighlight = (text: string, phrase: string | undefined) => {
           data-vs-stamp
           class="why-vs-stamp inline-flex items-center justify-center bg-black px-[clamp(0.65rem,1.9cqw,1.75rem)] py-[clamp(0.2rem,0.6cqw,0.6rem)] shadow-[6px_6px_0_rgba(0,0,0,0.28)] select-none shrink-0"
         >
-          <span class="why-vs-letters font-display text-[clamp(1.35rem,5.4cqw,4.5rem)] leading-none text-[#FF2424] tracking-[-0.06em]">
+          <span class="why-vs-letters font-display text-[clamp(1.35rem,5.4cqw,4.5rem)] leading-none text-brand-orange tracking-[-0.06em]">
             VS
           </span>
         </span>
@@ -107,7 +105,7 @@ const splitHighlight = (text: string, phrase: string | undefined) => {
                 data-rival-sub={competitor.subtitle}
                 class="why-duel-tab px-4 sm:px-5 py-2.5 text-center font-mono-meta text-xs uppercase tracking-wider cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
               >
-                <span class="opacity-70 mr-1.5">[{String(index + 1).padStart(2, "0")}]</span>
+                <span class="mr-1.5">[{String(index + 1).padStart(2, "0")}]</span>
                 <span>{competitor.title}</span>
               </button>
             ))
@@ -139,11 +137,11 @@ const splitHighlight = (text: string, phrase: string | undefined) => {
         >
           {comparison.axes.map((axis, rowIndex) => (
             <div class="reveal">
-              <article class="why-round-card bg-black text-white border-2 border-black shadow-[8px_8px_0_#000000]">
+              <article class="why-round-card bg-black text-white border-2 border-black shadow-[8px_8px_0_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform">
                 <!-- Round top bar -->
                 <div class="flex items-center justify-between gap-4 border-b border-white/15 px-5 sm:px-7 py-3">
-                  <span class="font-mono-meta text-[11px] font-bold uppercase tracking-widest text-brand-orange">
-                    {roundPrefix} {String(rowIndex + 1).padStart(2, "0")} // {axis}
+                  <span class="font-display text-sm sm:text-base uppercase tracking-wide text-brand-orange">
+                    {axis}
                   </span>
                   <div class="hidden md:flex items-center gap-3 font-mono-meta text-[10px] uppercase tracking-widest">
                     <span data-row-rival-label class="text-white/55">
@@ -220,20 +218,20 @@ const splitHighlight = (text: string, phrase: string | undefined) => {
     }
 
     <!-- Compact Disqualification Footer directly on orange canvas -->
-    <div class="reveal mt-12 pt-8 border-t-2 border-black">
-      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-        <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-[-0.03em] leading-tight text-black m-0">
+    <div class="reveal mt-14 pt-10 border-t-2 border-black">
+      <div class="flex flex-col items-center text-center gap-3">
+        <span class="inline-block bg-black text-brand-orange font-mono-meta text-[11px] uppercase tracking-widest font-bold px-3 py-1">
+          {forWho.title}
+        </span>
+        <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-[-0.03em] leading-none text-black m-0">
           {forWho.noLabel}
         </h3>
-        <p class="font-mono-meta text-xs text-black/80 uppercase tracking-widest font-bold m-0">
-          {forWho.title}
-        </p>
       </div>
 
-      <ul class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 m-0 p-0 list-none">
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8 m-0 p-0 list-none">
         {
           forWho.noItems.map((item) => (
-            <li class="flex items-start gap-3">
+            <li class="flex items-start gap-3 border-t-2 border-black/25 pt-4">
               <span
                 class="w-5 h-5 shrink-0 bg-black text-brand-orange inline-flex items-center justify-center font-mono-meta text-xs font-bold mt-0.5"
                 aria-hidden="true"
@@ -282,7 +280,6 @@ const splitHighlight = (text: string, phrase: string | undefined) => {
   .why-vs-letters {
     display: inline-block;
     font-style: italic;
-    text-shadow: 3px 3px 0 rgba(255, 77, 0, 0.35);
   }
 
   @keyframes why-vs-kick {
@@ -314,17 +311,6 @@ const splitHighlight = (text: string, phrase: string | undefined) => {
   .why-duel-tab[aria-selected="true"] {
     background-color: #000000;
     color: var(--color-brand-orange);
-  }
-
-  .why-round-card {
-    transition:
-      transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
-      box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .why-round-card:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 11px 11px 0 #000000;
   }
 
   .why-mark {
@@ -406,7 +392,6 @@ const splitHighlight = (text: string, phrase: string | undefined) => {
 
     .why-round-card:hover {
       transform: none;
-      box-shadow: 8px 8px 0 #000000;
     }
   }
 </style>

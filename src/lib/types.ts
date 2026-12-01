@@ -18,7 +18,21 @@ export interface NavLink {
 
 export interface ServiceModuleGroup {
   heading: string;
+  summary?: string;
   items: string[];
+}
+
+export interface ServiceExplainer {
+  eyebrow: string;
+  heading: string;
+  body: string;
+}
+
+export interface ServicePathOption {
+  badge: string;
+  title: string;
+  description: string;
+  bullets: string[];
 }
 
 export interface ServiceItem {
@@ -31,8 +45,13 @@ export interface ServiceItem {
   description: string;
   kicker: string;
   intro: string;
+  explainer?: ServiceExplainer;
+  pathsHeading?: string;
+  paths?: ServicePathOption[];
+  modulesHeading?: string;
   modules: ServiceModuleGroup[];
   clients: string;
+  clientSectors?: string[];
   value: string[];
   tags: string[];
 }
@@ -247,7 +266,7 @@ export interface ManifestoItem {
 }
 
 export interface ComparisonColumn {
-  /** "competitor-slow" | "competitor-ai" | "deftcode" — drives the styling. */
+  /** "competitor-saas" | "competitor-ai" | "deftcode" — drives the styling. */
   type: string;
   title: string;
   subtitle: string;

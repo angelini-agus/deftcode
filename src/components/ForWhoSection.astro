@@ -94,12 +94,12 @@ const problems = content.problems;
           ></span>
           <a
             href={problems.ctaHref}
-            class="sm:ml-auto group inline-flex items-center gap-3 bg-brand-orange text-black font-mono-meta text-xs font-bold uppercase px-5 py-3 rounded-full border-2 border-black hover:scale-105 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            class="sm:ml-auto shrink-0 group inline-flex items-center gap-3 bg-brand-orange text-black font-mono-meta text-xs font-bold uppercase px-5 py-3 rounded-full border-2 border-black hover:scale-105 transition-transform duration-200 will-change-transform motion-reduce:transition-none motion-reduce:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>{problems.ctaLabel}</span>
             <svg
               viewBox="0 0 24 24"
-              class="w-4 h-4 problem-cta-check transition-transform duration-200 group-hover:translate-x-1.5"
+              class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
               fill="none"
               stroke="currentColor"
               stroke-width="3.5"
@@ -252,24 +252,6 @@ const problems = content.problems;
   }
   #problem-counter.counter-pop {
     animation: counter-pop 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  /* The closer CTA wears a check instead of an arrow: it redraws itself
-     on hover (site-wide rule: CTAs keep their face color, feedback is
-     motion, not color). */
-  .problem-cta-check path {
-    stroke-dasharray: 24;
-    stroke-dashoffset: 0;
-  }
-  a:hover .problem-cta-check path {
-    animation: problem-check-draw 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  @keyframes problem-check-draw {
-    from {
-      stroke-dashoffset: 24;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
   }
 </style>
 
