@@ -22,7 +22,7 @@ const { heroContent } = getContent(lang);
     <section
       id="top"
       data-page-banner-hero
-      class="page-banner-hero relative bg-[#FF4D00] text-black flex flex-col justify-between pt-20 md:pt-24 pb-0 px-4 md:px-12"
+      class="page-banner-hero relative bg-brand-orange text-black flex flex-col justify-between pt-20 md:pt-24 pb-0 px-4 md:px-12"
     >
       <!-- Top Utility Tag (mirrors Hero.astro, aligned to the shared max-w-7xl column) -->
       <div class="w-full max-w-7xl mx-auto flex items-center justify-between pb-4">
@@ -31,7 +31,7 @@ const { heroContent } = getContent(lang);
           data-hero-scramble
           class="hidden sm:block font-mono-meta text-xs font-bold uppercase tracking-wider text-black"
         >
-          {lang === "en" ? "EST. 2026 // AGILE DEV" : "EST. 2026 // DESARROLLO ÁGIL"}
+          {lang === "en" ? "EST. 2026 // CUSTOM SOFTWARE" : "EST. 2026 // SOFTWARE A MEDIDA"}
         </div>
       </div>
 
@@ -89,7 +89,7 @@ const { heroContent } = getContent(lang);
   ) : (
     <header
       class={`page-banner relative flex flex-col justify-center px-4 md:px-12 ${
-        dark ? "bg-black text-white" : "bg-[#FF4D00] text-black"
+        dark ? "bg-black text-white" : "bg-brand-orange text-black"
       }`}
     >
       <div class="page-banner__inner mx-auto">
@@ -100,7 +100,7 @@ const { heroContent } = getContent(lang);
           eyebrow && (
             <div
               class={`page-banner__eyebrow reveal font-mono-meta text-xs uppercase font-bold tracking-widest ${
-                dark ? "text-[#FF4D00]" : "text-black"
+                dark ? "text-brand-orange" : "text-black"
               }`}
             >
               // {eyebrow}
@@ -138,7 +138,7 @@ const { heroContent } = getContent(lang);
                 href={ctaHref}
                 class={`group reveal inline-flex items-center gap-3 font-mono-meta text-xs sm:text-sm font-bold uppercase px-6 py-4 rounded-full border-2 border-black transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 ${
                   dark
-                    ? "bg-[#FF4D00] text-black focus-visible:ring-[#FF4D00]"
+                    ? "bg-brand-orange text-black focus-visible:ring-brand-orange"
                     : "bg-black text-white shadow-[0_10px_28px_rgba(0,0,0,0.35)] focus-visible:ring-black"
                 }`}
               >

@@ -2,9 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Hero from "../../components/Hero.astro";
 import SkewedMarquee from "../../components/SkewedMarquee.astro";
-import ServicesList from "../../components/ServicesList.astro";
-import WhyDeftcodeSection from "../../components/WhyDeftcodeSection.astro";
 import ForWhoSection from "../../components/ForWhoSection.astro";
+import ServicesList from "../../components/ServicesList.astro";
+import HowWeWorkSection from "../../components/HowWeWorkSection.astro";
+import WhyDeftcodeSection from "../../components/WhyDeftcodeSection.astro";
 import TeamTeaser from "../../components/TeamTeaser.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import CtaSection from "../../components/CtaSection.astro";
@@ -16,10 +17,11 @@ const { pages } = getContent("en");
 <BaseLayout lang="en" title={pages.home.title} description={pages.home.description}>
   <Hero lang="en" />
   <SkewedMarquee lang="en" />
+  <ForWhoSection lang="en" variant="problems" />
   <ServicesList lang="en" />
+  <HowWeWorkSection lang="en" />
   <WhyDeftcodeSection lang="en" />
-  <ForWhoSection lang="en" />
   <TeamTeaser lang="en" />
   <FaqSection lang="en" />
-  <CtaSection lang="en" />
+  <CtaSection lang="en" withForm />
 </BaseLayout>

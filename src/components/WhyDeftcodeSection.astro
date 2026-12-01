@@ -7,70 +7,255 @@ interface Props {
 }
 
 const { lang = "es" } = Astro.props;
-const { comparison } = getContent(lang);
+const { comparison, forWho } = getContent(lang);
 
 const sectionId = lang === "en" ? "why-deftcode" : "porque-deftcode";
-// Column styling: the two alternatives read muted against the orange
-// background; the Deftcode column is the only one in full contrast
-// (black card with hard shadow), so the eye lands there once.
+const alternatives = comparison.columns.filter((column) => column.type !== "deftcode");
+const deftcode = comparison.columns.find((column) => column.type === "deftcode");
+
+const tablistAriaLabel =
+  lang === "en"
+    ? "Select alternative to compare against DEFTCODE"
+    : "Elegir alternativa para comparar contra DEFTCODE";
+
+const shortRivalName = (type: string, fallback: string) => {
+  if (type === "competitor-ai") return lang === "en" ? "DIY WITH AI" : "HACERLO CON IA";
+  if (type === "competitor-slow") return lang === "en" ? "SOFTWARE FACTORY" : "SOFTWARE FACTORY";
+  return fallback;
+};
+
+const roundPrefix = lang === "en" ? "AXIS" : "EJE";
+
+const deftcodeHighlights =
+  lang === "en"
+    ? [
+        "free working prototype",
+        "engineers design the architecture",
+        "role-based permissions, change history",
+        "Closed price and a signed launch date",
+      ]
+    : [
+        "prototipo funcional gratis",
+        "la arquitectura y el código los diseñan ingenieros",
+        "permisos por rol, historial de cambios",
+        "Precio cerrado y fecha de lanzamiento",
+      ];
+
+const splitHighlight = (text: string, phrase: string | undefined) => {
+  if (!phrase) return { before: text, match: "", after: "" };
+  const idx = text.indexOf(phrase);
+  if (idx === -1) return { before: text, match: "", after: "" };
+  return {
+    before: text.slice(0, idx),
+    match: phrase,
+    after: text.slice(idx + phrase.length),
+  };
+};
 ---
 
-<section id={sectionId} class="relative bg-[#FF4D00] text-black py-16 md:py-20 px-4 md:px-12">
+<section
+  id={sectionId}
+  data-why-duel
+  class="relative bg-brand-orange text-black py-20 md:py-24 px-4 md:px-12"
+>
   <div class="max-w-7xl mx-auto">
-    <div class="border-b-2 border-black pb-8">
-      <span class="reveal font-mono-meta text-xs uppercase text-black font-bold tracking-widest block mb-2">
-        {comparison.eyebrow}
-      </span>
+    <!-- Heroic Fight-Poster VS Headline -->
+    <div class="text-center @container">
       <h2
-        data-fit-title
-        class="reveal font-display text-3xl sm:text-5xl text-black uppercase tracking-[-0.04em] leading-[0.9]"
+        data-decode-skip
+        class="reveal grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-[clamp(0.65rem,2cqw,1.75rem)] font-display uppercase leading-[0.9] tracking-[-0.04em] m-0"
       >
-        {comparison.title}
-      </h2>
-    </div>
+        <span
+          data-vs-challenger
+          class="why-vs-challenger justify-self-end text-right text-[clamp(0.8rem,3.1cqw,2.75rem)] text-black/75 whitespace-nowrap"
+        >
+          {alternatives[0] ? shortRivalName(alternatives[0].type, alternatives[0].title) : ""}
+        </span>
 
-    <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6" data-stagger="90">
+        <span
+          data-vs-stamp
+          class="why-vs-stamp inline-flex items-center justify-center bg-black px-[clamp(0.65rem,1.9cqw,1.75rem)] py-[clamp(0.2rem,0.6cqw,0.6rem)] shadow-[6px_6px_0_rgba(0,0,0,0.28)] select-none shrink-0"
+        >
+          <span class="why-vs-letters font-display text-[clamp(1.35rem,5.4cqw,4.5rem)] leading-none text-[#FF2424] tracking-[-0.06em]">
+            VS
+          </span>
+        </span>
+
+        <span class="justify-self-start text-left text-[clamp(0.95rem,4cqw,3.6rem)] text-black whitespace-nowrap">
+          DEFTCODE®
+        </span>
+      </h2>
+
+      <!-- Rival switcher directly underneath the VS poster -->
+      <div class="reveal mt-7 flex justify-center">
+        <div
+          role="tablist"
+          aria-label={tablistAriaLabel}
+          class="inline-flex flex-col sm:flex-row w-full sm:w-auto border-2 border-black bg-brand-orange p-1 gap-1 shadow-[6px_6px_0_#000000]"
+        >
+          {
+            alternatives.map((competitor, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`${sectionId}-tab-${index}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-controls={`${sectionId}-board`}
+                tabindex={index === 0 ? 0 : -1}
+                data-duel-tab={index}
+                data-rival-short={shortRivalName(competitor.type, competitor.title)}
+                data-rival-sub={competitor.subtitle}
+                class="why-duel-tab px-4 sm:px-5 py-2.5 text-center font-mono-meta text-xs uppercase tracking-wider cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
+              >
+                <span class="opacity-70 mr-1.5">[{String(index + 1).padStart(2, "0")}]</span>
+                <span>{competitor.title}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
       {
-        comparison.columns.map((column) => (
-          <div
-            class="reveal flex flex-col p-6 sm:p-8 border-2 border-black bg-black text-white shadow-[12px_12px_0_#000000]"
+        alternatives[0] && (
+          <p
+            data-vs-subtitle
+            class="reveal font-mono-meta text-xs uppercase font-bold tracking-wider text-black/80 mt-4 mb-0"
           >
-            <p
-              class={`font-mono-meta text-[11px] uppercase font-bold tracking-wider m-0 ${
-                column.type === "deftcode" ? "text-[#FF4D00]" : "text-white/50"
-              }`}
-            >
-              {column.subtitle}
-            </p>
-            <h3 class="font-display text-xl sm:text-2xl uppercase tracking-[-0.02em] leading-tight mt-3 mb-5 m-0">
-              {column.title}
-            </h3>
-            <ul class="flex flex-col gap-3 m-0 p-0 list-none">
-              {column.points.map((point) => (
-                <li class="font-mono-meta text-xs uppercase tracking-wide leading-relaxed flex gap-2">
-                  <span
-                    class={`shrink-0 ${column.type === "deftcode" ? "text-[#FF4D00]" : "text-white/40"}`}
-                    aria-hidden="true"
-                  >
-                    {column.type === "deftcode" ? "✓" : "✗"}
-                  </span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
+            {alternatives[0].subtitle}
+          </p>
+        )
       }
     </div>
 
-    <div class="mt-10 flex justify-center">
+    <!-- Unified 4-row head-to-head black comparison cards on orange canvas -->
+    {
+      deftcode && (
+        <div
+          id={`${sectionId}-board`}
+          role="tabpanel"
+          aria-labelledby={`${sectionId}-tab-0`}
+          class="mt-10 flex flex-col gap-4"
+          data-stagger="70"
+        >
+          {comparison.axes.map((axis, rowIndex) => (
+            <div class="reveal">
+              <article class="why-round-card bg-black text-white border-2 border-black shadow-[8px_8px_0_#000000]">
+                <!-- Round top bar -->
+                <div class="flex items-center justify-between gap-4 border-b border-white/15 px-5 sm:px-7 py-3">
+                  <span class="font-mono-meta text-[11px] font-bold uppercase tracking-widest text-brand-orange">
+                    {roundPrefix} {String(rowIndex + 1).padStart(2, "0")} // {axis}
+                  </span>
+                  <div class="hidden md:flex items-center gap-3 font-mono-meta text-[10px] uppercase tracking-widest">
+                    <span data-row-rival-label class="text-white/55">
+                      {alternatives[0] ? shortRivalName(alternatives[0].type, alternatives[0].title) : ""}
+                    </span>
+                    <span class="text-[#FF2424] font-bold" aria-hidden="true">VS</span>
+                    <span class="text-white font-bold">DEFTCODE®</span>
+                  </div>
+                </div>
+
+                <!-- 50 / 50 split inside the same black card -->
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                  <!-- Left half: active rival -->
+                  <div class="p-5 sm:p-7 flex flex-col justify-center">
+                    {alternatives.map((competitor, compIndex) => (
+                      <div
+                        data-duel-cell={compIndex}
+                        hidden={compIndex !== 0}
+                        class="why-cell-panel"
+                      >
+                        <span class="md:hidden block font-mono-meta text-[10px] uppercase tracking-widest text-white/55 mb-2">
+                          {shortRivalName(competitor.type, competitor.title)}
+                        </span>
+                        <div class="flex items-start gap-3">
+                          <span
+                            class="w-5 h-5 shrink-0 border border-[#FF2424]/70 text-[#FF2424] inline-flex items-center justify-center font-mono-meta text-xs font-bold mt-0.5"
+                            aria-hidden="true"
+                          >
+                            ✗
+                          </span>
+                          <p class="font-sans text-sm text-white/70 leading-relaxed m-0">
+                            {competitor.points[rowIndex]}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <!-- Right half: DEFTCODE® winning answer (pure black + animated orange mark) -->
+                  <div class="p-5 sm:p-7 border-t md:border-t-0 md:border-l border-white/15 flex flex-col justify-center">
+                    <span class="md:hidden block font-mono-meta text-[10px] font-bold uppercase tracking-widest text-brand-orange mb-2">
+                      DEFTCODE®
+                    </span>
+                    {(() => {
+                      const parts = splitHighlight(
+                        deftcode.points[rowIndex] ?? "",
+                        deftcodeHighlights[rowIndex],
+                      );
+                      return (
+                        <div class="flex items-start gap-3.5">
+                          <span
+                            class="w-5 h-5 shrink-0 bg-brand-orange text-black inline-flex items-center justify-center font-mono-meta text-xs font-bold mt-0.5"
+                            aria-hidden="true"
+                          >
+                            ✓
+                          </span>
+                          <p class="font-sans text-sm sm:text-[15px] font-semibold text-white leading-relaxed m-0">
+                            {parts.before}
+                            {parts.match && (
+                              <mark class="why-mark font-bold">{parts.match}</mark>
+                            )}
+                            {parts.after}
+                          </p>
+                        </div>
+                      );
+                    })()}
+                  </div>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    <!-- Compact Disqualification Footer directly on orange canvas -->
+    <div class="reveal mt-12 pt-8 border-t-2 border-black">
+      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+        <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-[-0.03em] leading-tight text-black m-0">
+          {forWho.noLabel}
+        </h3>
+        <p class="font-mono-meta text-xs text-black/80 uppercase tracking-widest font-bold m-0">
+          {forWho.title}
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 m-0 p-0 list-none">
+        {
+          forWho.noItems.map((item) => (
+            <li class="flex items-start gap-3">
+              <span
+                class="w-5 h-5 shrink-0 bg-black text-brand-orange inline-flex items-center justify-center font-mono-meta text-xs font-bold mt-0.5"
+                aria-hidden="true"
+              >
+                ✗
+              </span>
+              <span class="font-sans text-sm font-semibold text-black leading-relaxed">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Centered black pill CTA (no color swap on hover) -->
+    <div class="mt-12 flex justify-center">
       <a
         href={comparison.ctaHref}
-        class="group inline-flex items-center gap-3 bg-black text-white font-mono-meta text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-full border-2 border-black shadow-[0_10px_26px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        class="group inline-flex items-center gap-3 bg-black text-white font-mono-meta text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-full border-2 border-black shadow-[0_10px_26px_rgba(0,0,0,0.35)] transition-transform duration-200 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black"
       >
         <span>{comparison.ctaLabel}</span>
         <svg
-          class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1.5"
+          class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -83,3 +268,239 @@ const sectionId = lang === "en" ? "why-deftcode" : "porque-deftcode";
     </div>
   </div>
 </section>
+
+<style>
+  .why-vs-stamp {
+    transform: rotate(-5deg) skewX(-8deg);
+    transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .why-vs-stamp.is-kicking {
+    animation: why-vs-kick 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .why-vs-letters {
+    display: inline-block;
+    font-style: italic;
+    text-shadow: 3px 3px 0 rgba(255, 77, 0, 0.35);
+  }
+
+  @keyframes why-vs-kick {
+    0% {
+      transform: rotate(-5deg) skewX(-8deg) scale(1);
+    }
+    45% {
+      transform: rotate(-9deg) skewX(-10deg) scale(1.14);
+    }
+    100% {
+      transform: rotate(-5deg) skewX(-8deg) scale(1);
+    }
+  }
+
+  .why-duel-tab {
+    color: #000000;
+    background-color: transparent;
+    font-weight: 700;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .why-duel-tab:hover:not([aria-selected="true"]) {
+    transform: translateY(-1px);
+  }
+
+  .why-duel-tab[aria-selected="true"] {
+    background-color: #000000;
+    color: var(--color-brand-orange);
+  }
+
+  .why-round-card {
+    transition:
+      transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .why-round-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 11px 11px 0 #000000;
+  }
+
+  .why-mark {
+    background-color: transparent;
+    background-image: linear-gradient(var(--color-brand-orange), var(--color-brand-orange));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+    color: #ffffff;
+    padding: 0.04em 0.3em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition:
+      background-size 520ms cubic-bezier(0.23, 1, 0.32, 1) 160ms,
+      color 260ms ease 240ms;
+  }
+
+  .reveal.is-revealed .why-mark,
+  html:not(.js) .why-mark {
+    background-size: 100% 100%;
+    color: #000000;
+  }
+
+  .why-mark.is-replaying {
+    animation: why-mark-sweep 480ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes why-mark-sweep {
+    0% {
+      background-size: 0% 100%;
+      color: #ffffff;
+    }
+    45% {
+      color: #000000;
+    }
+    100% {
+      background-size: 100% 100%;
+      color: #000000;
+    }
+  }
+
+  .why-cell-panel.is-entering {
+    animation: why-cell-in 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes why-cell-in {
+    from {
+      opacity: 0;
+      transform: translateX(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .why-vs-stamp,
+    .why-duel-tab,
+    .why-round-card,
+    .why-mark {
+      transition: none;
+    }
+
+    .why-mark {
+      background-size: 100% 100%;
+      color: #000000;
+    }
+
+    .why-vs-stamp.is-kicking,
+    .why-cell-panel.is-entering,
+    .why-mark.is-replaying {
+      animation: none;
+    }
+
+    .why-duel-tab:hover:not([aria-selected="true"]) {
+      transform: none;
+    }
+
+    .why-round-card:hover {
+      transform: none;
+      box-shadow: 8px 8px 0 #000000;
+    }
+  }
+</style>
+
+<script>
+  const sections = document.querySelectorAll<HTMLElement>("[data-why-duel]");
+
+  sections.forEach((section) => {
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>("[data-duel-tab]"));
+    const cells = Array.from(section.querySelectorAll<HTMLElement>("[data-duel-cell]"));
+    const board = section.querySelector<HTMLElement>("[role='tabpanel']");
+    const challengerEl = section.querySelector<HTMLElement>("[data-vs-challenger]");
+    const subtitleEl = section.querySelector<HTMLElement>("[data-vs-subtitle]");
+    const stampEl = section.querySelector<HTMLElement>("[data-vs-stamp]");
+    const rowLabels = Array.from(section.querySelectorAll<HTMLElement>("[data-row-rival-label]"));
+    const marks = Array.from(section.querySelectorAll<HTMLElement>(".why-mark"));
+
+    const activateTab = (nextIndex: number, moveFocus: boolean) => {
+      const activeTab = tabs[nextIndex];
+      if (!activeTab) return;
+
+      tabs.forEach((tab, idx) => {
+        const isActive = idx === nextIndex;
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        tab.tabIndex = isActive ? 0 : -1;
+        if (isActive && moveFocus) {
+          tab.focus();
+        }
+      });
+
+      if (board) {
+        board.setAttribute("aria-labelledby", activeTab.id);
+      }
+
+      const nextName = activeTab.dataset.rivalShort ?? "";
+      const nextSub = activeTab.dataset.rivalSub ?? "";
+
+      if (challengerEl && nextName) {
+        challengerEl.textContent = nextName;
+      }
+      if (subtitleEl && nextSub) {
+        subtitleEl.textContent = nextSub;
+      }
+      rowLabels.forEach((label) => {
+        if (nextName) label.textContent = nextName;
+      });
+
+      if (stampEl) {
+        stampEl.classList.remove("is-kicking");
+        void stampEl.offsetWidth;
+        stampEl.classList.add("is-kicking");
+      }
+
+      cells.forEach((cell) => {
+        const isActive = Number(cell.dataset.duelCell) === nextIndex;
+        cell.hidden = !isActive;
+        cell.classList.remove("is-entering");
+        if (isActive) {
+          void cell.offsetWidth;
+          cell.classList.add("is-entering");
+        }
+      });
+
+      marks.forEach((mark, idx) => {
+        mark.classList.remove("is-replaying");
+        mark.style.animationDelay = `${idx * 45}ms`;
+        void mark.offsetWidth;
+        mark.classList.add("is-replaying");
+      });
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => {
+        if (tab.getAttribute("aria-selected") === "true") return;
+        activateTab(idx, false);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        let targetIdx: number | null = null;
+        if (event.key === "ArrowRight") {
+          targetIdx = (idx + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft") {
+          targetIdx = (idx - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          targetIdx = 0;
+        } else if (event.key === "End") {
+          targetIdx = tabs.length - 1;
+        }
+
+        if (targetIdx !== null) {
+          event.preventDefault();
+          activateTab(targetIdx, true);
+        }
+      });
+    });
+  });
+</script>

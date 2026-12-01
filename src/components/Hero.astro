@@ -12,11 +12,13 @@ const { heroContent } = getContent(lang);
 const servicesHref = lang === "en" ? "#services" : "#servicios";
 const scrollAriaLabel = lang === "en" ? "Scroll to services" : "Desplazarse a servicios";
 const originLabel = lang === "en" ? "ORIGIN // COVERAGE" : "ORIGEN // COBERTURA";
+const roleParts = heroContent.roleText.split(" // ");
+const scrollTracking = lang === "en" ? "0.24em" : "0.19em";
 ---
 
 <section
   id="top"
-  class="relative bg-[#FF4D00] text-black flex flex-col justify-between min-h-screen pt-20 md:pt-24 pb-8 sm:pb-12 px-4 md:px-12"
+  class="relative bg-brand-orange text-black flex flex-col justify-between min-h-screen pt-20 md:pt-24 pb-8 sm:pb-12 px-4 md:px-12"
 >
   <!-- Top Utility Tag -->
   <div class="flex items-center justify-between pb-4">
@@ -25,7 +27,7 @@ const originLabel = lang === "en" ? "ORIGIN // COVERAGE" : "ORIGEN // COBERTURA"
       data-hero-scramble
       class="hidden sm:block font-mono-meta text-xs font-bold uppercase tracking-wider text-black ml-[var(--hero-indent,0px)]"
     >
-      {lang === "en" ? "EST. 2026 // AGILE DEV" : "EST. 2026 // DESARROLLO ÁGIL"}
+      {lang === "en" ? "EST. 2026 // CUSTOM SOFTWARE" : "EST. 2026 // SOFTWARE A MEDIDA"}
     </div>
   </div>
 
@@ -76,13 +78,13 @@ const originLabel = lang === "en" ? "ORIGIN // COVERAGE" : "ORIGEN // COBERTURA"
     <!-- Horizontal Border Divider (2px solid #000000) -->
     <div class="w-full h-[2px] bg-black mb-6 hero-divider"></div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-6 md:gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-4">
       <!-- Left: Location -->
       <div
         data-hero-origen
-        class="font-mono-meta text-xs md:text-sm font-bold uppercase tracking-[-0.02em] text-black"
+        class="font-mono-meta text-[11px] font-bold uppercase tracking-[-0.02em] text-black"
       >
-        <span data-hero-scramble class="block text-[11px] opacity-75 font-normal">{originLabel}</span>
+        <span data-hero-scramble class="block text-[10px] opacity-75 font-normal">{originLabel}</span>
         <span data-hero-scramble class="block">{heroContent.locationText}</span>
       </div>
 
@@ -106,18 +108,18 @@ const originLabel = lang === "en" ? "ORIGIN // COVERAGE" : "ORIGEN // COBERTURA"
               />
             </defs>
             <text
-              class="font-mono-meta text-[9px] font-bold fill-black uppercase"
-              letter-spacing="0.18em"
+              class="font-mono-meta text-[8.5px] font-bold fill-black uppercase"
+              style={`letter-spacing: ${scrollTracking};`}
             >
               <textPath href="#circlePath" startOffset="0%">
-                {heroContent.scrollText} {heroContent.scrollText}
+                {heroContent.scrollText}
               </textPath>
             </text>
           </svg>
 
           <!-- Static Center Circle & Dynamic Rotating Arrow Icon -->
           <div
-            class="w-12 h-12 rounded-full bg-black text-[#FF4D00] flex items-center justify-center border-2 border-black transition-transform duration-300 group-hover:scale-110 shadow-md"
+            class="w-12 h-12 rounded-full bg-black text-brand-orange flex items-center justify-center border-2 border-black transition-transform duration-300 group-hover:scale-110 shadow-md"
           >
             <svg
               data-hero-arrow
@@ -136,10 +138,16 @@ const originLabel = lang === "en" ? "ORIGIN // COVERAGE" : "ORIGEN // COBERTURA"
       <!-- Right: Role / Title description -->
       <div
         data-hero-role
-        data-hero-scramble
-        class="font-mono-meta text-xs md:text-sm font-bold uppercase tracking-[-0.02em] text-black md:text-right"
+        class="flex flex-wrap lg:flex-nowrap md:justify-end items-center gap-x-1 gap-y-1 font-mono-meta text-[11px] font-bold uppercase tracking-[-0.02em] text-black md:text-right"
       >
-        {heroContent.roleText}
+        {
+          roleParts.map((part, i) => (
+            <span class="inline-flex items-center gap-1 whitespace-nowrap">
+              {i > 0 && <span aria-hidden="true">//</span>}
+              <span data-hero-scramble>{part}</span>
+            </span>
+          ))
+        }
       </div>
     </div>
   </div>
@@ -261,6 +269,22 @@ const originLabel = lang === "en" ? "ORIGIN // COVERAGE" : "ORIGEN // COBERTURA"
     if (!arrow) return;
     heroArrowInit = true;
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (link) {
+      link.addEventListener("click", (e) => {
+        const scrollY = window.scrollY;
+        const maxScroll = Math.max(350, window.innerHeight * 0.8);
+        const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+        if (progress > 0.6) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        }
+      });
+    }
+
+    if (reduceMotion) return;
+
     let targetRotation = 0;
     let currentRotation = 0;
     let rafId: number | null = null;
@@ -297,18 +321,6 @@ const originLabel = lang === "en" ? "ORIGIN // COVERAGE" : "ORIGEN // COBERTURA"
       targetRotation = progress * 180;
       requestTick();
     };
-
-    if (link) {
-      link.addEventListener("click", (e) => {
-        const scrollY = window.scrollY;
-        const maxScroll = Math.max(350, window.innerHeight * 0.8);
-        const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
-        if (progress > 0.6) {
-          e.preventDefault();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      });
-    }
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
@@ -420,6 +432,9 @@ const originLabel = lang === "en" ? "ORIGIN // COVERAGE" : "ORIGEN // COBERTURA"
     const origenLines = origen
       ? Array.from(origen.querySelectorAll<HTMLElement>("[data-hero-scramble]"))
       : [];
+    const roleLines = role
+      ? Array.from(role.querySelectorAll<HTMLElement>("[data-hero-scramble]"))
+      : [];
 
     // Per-letter decode: each character is an inline-block span that
     // GROWS from small (scale 0.25) to full size while its glyph cycles
@@ -476,7 +491,7 @@ const originLabel = lang === "en" ? "ORIGIN // COVERAGE" : "ORIGEN // COBERTURA"
     }
     if (role) {
       tl.to(role, { x: 0, opacity: 1, duration: 0.4 }, 0.14);
-      enqueueDecode(role, 0.14);
+      roleLines.forEach((line, i) => enqueueDecode(line, 0.14 + i * 0.03));
     }
     // Divider: scaleX 0→1 from the center.
     if (divider) {
