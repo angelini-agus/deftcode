@@ -35,13 +35,13 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
 >
   <!-- Top bar: counter + project + close -->
   <div class="absolute top-0 left-0 right-0 z-10 flex items-center justify-between gap-4 px-4 md:px-10 py-4 bg-gradient-to-b from-black via-black/80 to-transparent">
-    <span data-lb-counter class="font-mono-meta text-xs font-bold uppercase tracking-widest text-[#FF4D00]">01 / 01</span>
+    <span data-lb-counter class="font-mono-meta text-xs font-bold uppercase tracking-widest text-brand-orange">01 / 01</span>
     <span data-lb-title class="font-mono-meta text-xs uppercase tracking-widest text-white/70 truncate max-w-[50%]"></span>
     <button
       type="button"
       data-lb-close
       aria-label={closeLabel}
-      class="w-10 h-10 shrink-0 rounded-full border-2 border-white/20 flex items-center justify-center text-white hover:border-[#FF4D00] hover:text-[#FF4D00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      class="w-10 h-10 shrink-0 rounded-full border-2 border-white/20 flex items-center justify-center text-white hover:border-brand-orange hover:text-brand-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
         <path stroke-linecap="square" stroke-linejoin="miter" d="M6 6l12 12M18 6L6 18"></path>
@@ -62,7 +62,7 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
     type="button"
     data-lb-prev
     aria-label={prevLabel}
-    class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-black/70 border-2 border-white/20 flex items-center justify-center text-white hover:border-[#FF4D00] hover:text-[#FF4D00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+    class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-black/70 border-2 border-white/20 flex items-center justify-center text-white hover:border-brand-orange hover:text-brand-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
   >
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
       <path stroke-linecap="square" stroke-linejoin="miter" d="M15 5l-7 7 7 7"></path>
@@ -72,7 +72,7 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
     type="button"
     data-lb-next
     aria-label={nextLabel}
-    class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-black/70 border-2 border-white/20 flex items-center justify-center text-white hover:border-[#FF4D00] hover:text-[#FF4D00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+    class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-black/70 border-2 border-white/20 flex items-center justify-center text-white hover:border-brand-orange hover:text-brand-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
   >
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
       <path stroke-linecap="square" stroke-linejoin="miter" d="M9 5l7 7-7 7"></path>
@@ -107,9 +107,9 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
 
     if (track && counter && titleEl && closeBtn && prevBtn && nextBtn) {
       let isOpen = false;
-      let currentKey = "";
       let currentIndex = 0;
       let lastTrigger: HTMLElement | null = null;
+      const focusableControls: HTMLElement[] = [closeBtn, prevBtn, nextBtn];
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const slideCount = () => track.children.length;
@@ -154,15 +154,14 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
             const caption = document.createElement("figcaption");
             caption.className =
               "font-mono-meta text-[11px] md:text-xs uppercase tracking-wider text-white/70 text-center max-w-2xl";
-            caption.textContent = `${pad(i + 1)} — ${item.caption}`;
+            caption.textContent = `${pad(i + 1)} // ${item.caption}`;
             figure.append(img, caption);
             track.append(figure);
           });
           track.dataset.builtKey = key;
-          currentKey = key;
         }
 
-        lastTrigger = trigger;
+        lastTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : trigger;
         titleEl.textContent = gallery.title;
         root.classList.remove("hidden");
         root.classList.add("flex");
@@ -216,7 +215,22 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
 
       document.addEventListener("keydown", (event) => {
         if (!isOpen) return;
-        if (event.key === "Escape") {
+        if (event.key === "Tab") {
+          const first = focusableControls[0];
+          const last = focusableControls[focusableControls.length - 1];
+          const active = document.activeElement as HTMLElement | null;
+          if (event.shiftKey) {
+            if (!active || active === first || !root.contains(active)) {
+              event.preventDefault();
+              last.focus();
+            }
+          } else {
+            if (!active || active === last || !root.contains(active)) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        } else if (event.key === "Escape") {
           event.preventDefault();
           close();
         } else if (event.key === "ArrowRight") {

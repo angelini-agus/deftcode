@@ -4,59 +4,40 @@ import type { Lang } from "../lib/types";
 
 interface Props {
   lang?: Lang;
-  /** "home": 3-step diagnostic (§3.6, with CTA). "nosotros": 4-step process
-   *  (§6). "guarantees": written guarantees list (§6, dark section). */
-  variant?: "home" | "nosotros" | "guarantees";
 }
 
-const { lang = "es", variant = "home" } = Astro.props;
-const content = getContent(lang);
-const process =
-  variant === "home"
-    ? content.howWeWork
-    : variant === "nosotros"
-      ? content.howWeWorkNosotros
-      : content.guarantees;
-
-const dark = false;
-const colsClass =
-  variant === "nosotros" ? "lg:grid-cols-4" : "lg:grid-cols-3";
+const { lang = "es" } = Astro.props;
+const { howWeWork: process } = getContent(lang);
 ---
 
-<section class={`relative ${dark ? "bg-black text-white" : "bg-[#FF4D00] text-black"} py-20 px-4 md:px-12`}>
+<section class="relative bg-brand-orange text-black py-20 px-4 md:px-12">
   <div class="max-w-7xl mx-auto">
-    <div class={`border-b-2 ${dark ? "border-white/20" : "border-black"} pb-8 mb-12`}>
-      <span class={`reveal font-mono-meta text-xs uppercase font-bold tracking-widest block mb-2 ${dark ? "text-[#FF4D00]" : "text-black"}`}>
+    <div class="border-b-2 border-black pb-8 mb-12">
+      <span class="reveal font-mono-meta text-xs uppercase font-bold tracking-widest block mb-2 text-black">
         {process.eyebrow}
       </span>
-      <h2 data-fit-title class={`reveal font-display text-4xl sm:text-5xl uppercase tracking-[-0.04em] leading-[0.9] ${dark ? "text-white" : "text-black"}`}>
+      <h2 data-fit-title class="reveal font-display text-4xl sm:text-5xl uppercase tracking-[-0.04em] leading-[0.9] text-black">
         {process.title}
       </h2>
     </div>
 
     <!-- Steps Grid -->
-    <div class={`grid grid-cols-1 sm:grid-cols-2 ${colsClass} gap-6`} data-stagger="90">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-stagger="90">
       {
         process.steps.map((step) => (
-          <article
-            class={`reveal p-6 md:p-8 border-2 flex flex-col justify-between ${
-              dark
-                ? "bg-white/[0.02] border-white/20 hover:border-[#FF4D00] transition-colors"
-                : "bg-black text-white border-black shadow-[8px_8px_0_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform"
-            }`}
-          >
+          <article class="reveal p-6 md:p-8 border-2 flex flex-col justify-between bg-black text-white border-black shadow-[8px_8px_0_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform">
             <div>
-              <div class={`flex items-center justify-between border-b pb-3 mb-6 ${dark ? "border-white/10" : "border-white/20"}`}>
-                <span class="font-mono-meta text-2xl font-bold text-[#FF4D00]">
+              <div class="flex items-center justify-between border-b border-white/20 pb-3 mb-6">
+                <span class="font-mono-meta text-2xl font-bold text-brand-orange">
                   [{step.step}]
                 </span>
-                <span class="w-2 h-2 bg-[#FF4D00]"></span>
+                <span class="w-2 h-2 bg-brand-orange"></span>
               </div>
-              <h3 class={`font-display text-xl md:text-2xl uppercase tracking-[-0.03em] leading-tight mb-3 ${dark ? "text-white" : "text-white"}`}>
+              <h3 class="font-display text-xl md:text-2xl uppercase tracking-[-0.03em] leading-tight mb-3 text-white">
                 {step.title}
               </h3>
             </div>
-            <p class={`font-sans text-xs sm:text-sm leading-relaxed mt-4 ${dark ? "text-white/70" : "text-white/70"}`}>
+            <p class="font-sans text-xs sm:text-sm leading-relaxed mt-4 text-white/75">
               {step.description}
             </p>
           </article>

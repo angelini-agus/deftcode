@@ -16,20 +16,8 @@ export interface NavLink {
   href: string;
 }
 
-export interface NavCtaContent {
-  label: string;
-  href: string;
-}
-
-export interface FooterContent {
-  offerLine: string;
-  locationLine: string;
-}
-
 export interface ServiceModuleGroup {
   heading: string;
-  /** Pre-split heading lines for the fit-to-width CTA heading. */
-  headingLines?: [string, string];
   items: string[];
 }
 
@@ -146,20 +134,10 @@ export interface FeaturedCaseContent {
   caseCtaLabel: string;
 }
 
-export interface MoreSoftwareContent {
-  eyebrow: string;
-  title: string;
-  intro: string;
-  viewCaseLabel: string;
-  bandLabel: string;
-  bandHref: string;
-}
-
 export interface TeamMember {
   name: string;
   role: string;
   bio: string;
-  tags: string[];
   github?: string;
   linkedin?: string;
 }
@@ -170,8 +148,7 @@ export interface WorkStep {
   description: string;
 }
 
-/** Shared shape for the home 3-step diagnostic (§3.6), the /nosotros
- *  4-step process and the written guarantees list (§6). */
+/** Home 3-step diagnostic (§3.6). */
 export interface ProcessContent {
   eyebrow: string;
   title: string;
@@ -179,6 +156,24 @@ export interface ProcessContent {
   steps: WorkStep[];
   ctaLabel?: string;
   ctaHref?: string;
+}
+
+export interface StageFanItem {
+  badge: string;
+  title: string;
+  description: string;
+}
+
+export interface StageFanContent {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  ctaLabel: string;
+  ctaHref: string;
+  sectionAriaLabel: string;
+  prevAriaLabel: string;
+  nextAriaLabel: string;
+  stages: StageFanItem[];
 }
 
 export interface PricingRow {
@@ -263,6 +258,8 @@ export interface ComparisonContent {
   eyebrow: string;
   title: string;
   intro: string;
+  axes: string[];
+  switchLabel?: string;
   columns: ComparisonColumn[];
   ctaLabel: string;
   ctaHref: string;

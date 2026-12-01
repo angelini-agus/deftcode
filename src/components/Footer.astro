@@ -20,11 +20,11 @@ const topLabel = lang === "en" ? "TOP" : "ARRIBA";
   <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
     <!-- Left: Brand / Copyright -->
     <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-      <span class="font-display text-xl text-[#FF4D00] uppercase tracking-tight">
+      <span class="font-display text-xl text-brand-orange uppercase tracking-tight">
         DEFTCODE®
       </span>
-      <span class="hidden sm:inline text-white/40">//</span>
-      <p class="font-mono-meta text-[12px] text-white/70 uppercase tracking-tight m-0">
+      <span class="hidden sm:inline text-white/40" aria-hidden="true">//</span>
+      <p class="font-mono-meta text-[12px] text-white/75 uppercase tracking-tight m-0">
         © {currentYear} DEFTCODE®. {rightsText}
       </p>
     </div>
@@ -37,7 +37,7 @@ const topLabel = lang === "en" ? "TOP" : "ARRIBA";
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-mono-meta text-[12px] uppercase font-bold text-white/80 hover:text-[#FF4D00] transition-colors py-1"
+            class="font-mono-meta text-[12px] uppercase font-bold text-white/80 hover:text-brand-orange transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-sm"
           >
             {link.label}
           </a>
@@ -45,7 +45,7 @@ const topLabel = lang === "en" ? "TOP" : "ARRIBA";
       }
       <a
         href={privacyHref}
-        class="font-mono-meta text-[12px] uppercase font-bold text-white/60 hover:text-[#FF4D00] transition-colors py-1"
+        class="font-mono-meta text-[12px] uppercase font-bold text-white/75 hover:text-brand-orange transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-sm"
       >
         {privacyLabel}
       </a>
@@ -55,10 +55,10 @@ const topLabel = lang === "en" ? "TOP" : "ARRIBA";
     <div>
       <a
         href="#top"
-        class="font-mono-meta text-[12px] uppercase font-bold text-[#FF4D00] hover:text-white transition-colors flex items-center gap-2"
+        class="font-mono-meta text-[12px] uppercase font-bold text-brand-orange hover:text-white transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-sm"
       >
         <span>{topLabel}</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
           <path stroke-linecap="square" stroke-linejoin="miter" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
         </svg>
       </a>

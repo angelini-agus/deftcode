@@ -30,7 +30,7 @@ const faqTitle = lang === "en" ? "FREQUENTLY ASKED QUESTIONS" : "PREGUNTAS FRECU
      before the FAQ by this component (home, /contacto and EN mirrors).
      Unresolved figures stay as [COMPLETAR] literals per the placeholder
      discipline. -->
-<section id="precios" class="relative bg-[#FF4D00] text-black py-20 px-4 md:px-12">
+<section id="precios" class="relative bg-brand-orange text-black py-20 px-4 md:px-12">
   <div class="max-w-7xl mx-auto">
     <div class="border-b-2 border-black pb-8 mb-12">
       <h2 data-fit-title class="reveal font-display text-4xl sm:text-5xl text-black uppercase tracking-[-0.04em] leading-[0.9]">
@@ -42,13 +42,13 @@ const faqTitle = lang === "en" ? "FREQUENTLY ASKED QUESTIONS" : "PREGUNTAS FRECU
       <table class="w-full table-fixed text-left border-collapse">
         <thead>
           <tr class="border-b-2 border-white/20">
-            <th scope="col" class="font-mono-meta text-[10px] sm:text-[11px] uppercase text-[#FF4D00] font-bold tracking-widest px-3 sm:px-6 py-4 w-[32%] sm:w-auto">
+            <th scope="col" class="font-mono-meta text-[10px] sm:text-[11px] uppercase text-brand-orange font-bold tracking-widest px-3 sm:px-6 py-4 w-[32%] sm:w-auto">
               {pricing.whatHeading}
             </th>
-            <th scope="col" class="font-mono-meta text-[10px] sm:text-[11px] uppercase text-[#FF4D00] font-bold tracking-widest px-3 sm:px-6 py-4 w-[38%] sm:w-auto">
+            <th scope="col" class="font-mono-meta text-[10px] sm:text-[11px] uppercase text-brand-orange font-bold tracking-widest px-3 sm:px-6 py-4 w-[38%] sm:w-auto">
               {pricing.priceHeading}
             </th>
-            <th scope="col" class="font-mono-meta text-[10px] sm:text-[11px] uppercase text-[#FF4D00] font-bold tracking-widest px-3 sm:px-6 py-4 w-[30%] sm:w-auto">
+            <th scope="col" class="font-mono-meta text-[10px] sm:text-[11px] uppercase text-brand-orange font-bold tracking-widest px-3 sm:px-6 py-4 w-[30%] sm:w-auto">
               {pricing.timeframeHeading}
             </th>
           </tr>
@@ -58,7 +58,7 @@ const faqTitle = lang === "en" ? "FREQUENTLY ASKED QUESTIONS" : "PREGUNTAS FRECU
             pricing.rows.map((row) => (
               <tr class="border-b border-white/10 last:border-b-0">
                 <td class="font-sans text-xs sm:text-base font-bold px-3 sm:px-6 py-4 wrap-anywhere">{row.what}</td>
-                <td class="font-mono-meta text-[11px] sm:text-sm text-[#FF4D00] font-bold px-3 sm:px-6 py-4 wrap-anywhere">{row.price}</td>
+                <td class="font-mono-meta text-[11px] sm:text-sm text-brand-orange font-bold px-3 sm:px-6 py-4 wrap-anywhere">{row.price}</td>
                 <td class="font-mono-meta text-[10px] sm:text-xs text-white/80 uppercase px-3 sm:px-6 py-4 wrap-anywhere">{row.timeframe}</td>
               </tr>
             ))
@@ -67,7 +67,7 @@ const faqTitle = lang === "en" ? "FREQUENTLY ASKED QUESTIONS" : "PREGUNTAS FRECU
       </table>
     </div>
 
-    <p class="font-mono-meta text-[11px] text-black/70 uppercase tracking-wide mt-6 mb-0 text-center">
+    <p class="font-mono-meta text-[11px] text-black/75 uppercase tracking-wide mt-6 mb-0 text-center">
       {pricing.footnote}
     </p>
   </div>
@@ -91,14 +91,14 @@ const faqTitle = lang === "en" ? "FREQUENTLY ASKED QUESTIONS" : "PREGUNTAS FRECU
       {
         faqList.map((item, index) => (
           <details class="reveal group py-6 cursor-pointer">
-            <summary class="list-none flex items-center justify-between gap-4 font-display text-xl sm:text-2xl text-white uppercase tracking-tight hover:text-[#FF4D00] transition-colors focus-visible:outline-none">
+            <summary class="list-none flex items-center justify-between gap-4 font-display text-xl sm:text-2xl text-white uppercase tracking-tight hover:text-brand-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black rounded-sm">
               <span class="flex items-center gap-4">
-                <span class="font-mono-meta text-sm text-[#FF4D00] font-bold">
+                <span class="font-mono-meta text-sm text-brand-orange font-bold">
                   [{String(index + 1).padStart(2, "0")}]
                 </span>
                 {item.question}
               </span>
-              <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-[#FF4D00] group-open:rotate-45 group-open:bg-[#FF4D00] group-open:text-black transition-all duration-200 shrink-0">
+              <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-brand-orange group-open:rotate-45 group-open:bg-brand-orange group-open:text-black transition-all duration-200 shrink-0" aria-hidden="true">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                   <path stroke-linecap="square" stroke-linejoin="miter" d="M12 4v16m8-8H4"></path>
                 </svg>

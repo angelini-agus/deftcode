@@ -23,7 +23,7 @@ const { projects } = content;
   <PageBanner lang="en" heroLike
     title={page.h1}
     intro={page.intro}
-    ctaLabel="Get my free audit"
+    ctaLabel="Get my free diagnosis"
     ctaHref="/en/contact/#formulario"
   />
 
@@ -51,13 +51,13 @@ const { projects } = content;
           projects.map((item, index) => (
             <a
               href={`/en/projects/${item.slug}/`}
-              class="reveal group border-2 border-white/20 bg-white/[0.02] flex flex-col justify-between hover:border-[#FF4D00] transition-all duration-300 hover:translate-y-[-4px] overflow-hidden"
+              class="reveal group border-2 border-white/20 bg-white/[0.02] flex flex-col justify-between hover:border-brand-orange transition-all duration-300 hover:translate-y-[-4px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
             >
               <!-- Card Top: Screenshot Thumbnail Frame -->
               <div>
-                <div class="flex justify-between items-center text-[11px] font-mono-meta text-white/70 px-4 py-2 bg-black border-b border-white/20">
-                  <span class="font-bold text-[#FF4D00]">[{String(index + 1).padStart(2, "0")}] {item.category}</span>
-                  <span class="text-white/50">{item.year}</span>
+                <div class="flex justify-between items-center text-[11px] font-mono-meta text-white/75 px-4 py-2 bg-black border-b border-white/20">
+                  <span class="font-bold text-brand-orange">[{String(index + 1).padStart(2, "0")}] {item.category}</span>
+                  <span class="text-white/75">{item.year}</span>
                 </div>
 
                 {item.imageKey && projectAssets[item.imageKey] && (
@@ -74,21 +74,21 @@ const { projects } = content;
 
                 <div class="p-6">
                   {item.client && (
-                    <span class="font-mono-meta text-[11px] uppercase text-[#FF4D00] font-semibold block mb-2 tracking-wide">
+                    <span class="font-mono-meta text-[11px] uppercase text-brand-orange font-semibold block mb-2 tracking-wide">
                       // {item.client}
                     </span>
                   )}
-                  <h3 class="font-display text-xl sm:text-2xl text-white uppercase tracking-tight leading-tight mb-3 group-hover:text-[#FF4D00] transition-colors">
+                  <h3 class="font-display text-xl sm:text-2xl text-white uppercase tracking-tight leading-tight mb-3 group-hover:text-brand-orange transition-colors">
                     {item.title}
                   </h3>
-                  <p class="font-sans text-xs sm:text-sm text-white/70 leading-relaxed line-clamp-3 mb-6">
+                  <p class="font-sans text-xs sm:text-sm text-white/75 leading-relaxed line-clamp-3 mb-6">
                     {item.description}
                   </p>
 
                   <!-- Metric Pills -->
                   <div class="flex flex-wrap gap-1.5 mb-2">
                     {item.metrics.slice(0, 2).map((metric) => (
-                      <span class="bg-[#FF4D00] text-black font-mono-meta text-[10px] font-bold px-2 py-0.5 uppercase tracking-tight">
+                      <span class="bg-brand-orange text-black font-mono-meta text-[10px] font-bold px-2 py-0.5 uppercase tracking-tight">
                         {metric}
                       </span>
                     ))}
@@ -97,9 +97,9 @@ const { projects } = content;
               </div>
 
               <!-- Card Action Footer -->
-              <div class="border-t border-white/10 px-6 py-4 flex items-center justify-between font-mono-meta text-xs uppercase font-bold text-white group-hover:text-[#FF4D00] bg-black/40">
+              <div class="border-t border-white/10 px-6 py-4 flex items-center justify-between font-mono-meta text-xs uppercase font-bold text-white group-hover:text-brand-orange bg-black/40">
                 <span>VIEW CASE STUDY</span>
-                <span class="transform group-hover:translate-x-1.5 transition-transform duration-300">&rarr;</span>
+                <span class="transform group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden="true">&rarr;</span>
               </div>
             </a>
           ))

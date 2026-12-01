@@ -28,10 +28,10 @@ const title = lang === "en" ? "THE DEFT MANIFESTO" : "EL MANIFIESTO DEFT";
             <div class="manifesto-card relative overflow-hidden w-full border-2 border-white/20 p-8 flex flex-col justify-between bg-white/[0.02]">
               <div>
                 <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-                  <span class="font-mono-meta text-2xl font-bold text-[#FF4D00]">
+                  <span class="font-mono-meta text-2xl font-bold text-brand-orange">
                     [{item.number}]
                   </span>
-                  <span class="manifesto-card__dot w-2.5 h-2.5 bg-[#FF4D00]"></span>
+                  <span class="manifesto-card__dot w-2.5 h-2.5 bg-brand-orange"></span>
                 </div>
                 <h3 class="manifesto-card__title font-display text-2xl sm:text-3xl text-white uppercase tracking-[-0.03em] leading-tight mb-4">
                   {item.title}
@@ -78,7 +78,7 @@ const title = lang === "en" ? "THE DEFT MANIFESTO" : "EL MANIFIESTO DEFT";
     .manifesto-card:hover {
       opacity: 1;
       transform: translateY(-4px);
-      border-color: #FF4D00;
+      border-color: var(--color-brand-orange);
       background-color: rgba(255, 255, 255, 0.05);
     }
 

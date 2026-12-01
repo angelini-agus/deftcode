@@ -2,14 +2,12 @@ import type {
   Lang,
   SiteMeta,
   NavLink,
-  NavCtaContent,
-  FooterContent,
   ServiceItem,
   ServicesHomeContent,
   ProjectItem,
   TeamMember,
-  WorkStep,
   ProcessContent,
+  StageFanContent,
   PricingContent,
   FaqItem,
   SocialLink,
@@ -20,7 +18,6 @@ import type {
   ProblemsContent,
   ComparisonContent,
   FeaturedCaseContent,
-  MoreSoftwareContent,
   ContactFormContent,
   DiagnosticoLandingContent,
 } from "./types";
@@ -30,7 +27,7 @@ import type {
 // ==========================================
 
 const esSiteMeta: SiteMeta = {
-  title: "Inicio // DEFTCODE®",
+  title: "Software a medida // DEFTCODE®",
   description:
     "Sistemas, CRM y ERP a medida en 3 a 6 semanas y a precio cerrado. Pedí tu diagnóstico gratis y mirá tu prototipo antes de firmar.",
   siteUrl: "https://deftcode.com.ar",
@@ -51,7 +48,7 @@ const esNavLinks: NavLink[] = [
 
 const esPages: Record<string, PageContent> = {
   home: {
-    title: "Inicio // DEFTCODE®",
+    title: "Software a medida // DEFTCODE®",
     description:
       "Sistemas, CRM y ERP a medida en 3 a 6 semanas y a precio cerrado. Pedí tu diagnóstico gratis y mirá tu prototipo antes de firmar.",
     eyebrow: "ROSARIO, ARGENTINA",
@@ -116,7 +113,7 @@ const esHeroContent: HeroContent = {
   // the dream outcome (out of spreadsheet chaos), the sub sells production
   // speed with a closed price. Short h1 keeps the one-line fit at ~15vw.
   headlineMain: "SALÍ DEL EXCEL.",
-  headlineSub: "TU SISTEMA EN PRODUCCIÓN EN 4 A 6 SEMANAS. DESARROLLO A MEDIDA.",
+  headlineSub: "TU SISTEMA EN PRODUCCIÓN EN 3 A 6 SEMANAS. DESARROLLO A MEDIDA.",
   subtitle:
     "Auditamos tu operación gratis y te mostramos un prototipo funcionando con tus datos antes de que pagues un peso. Así una empresa de Rosario ahorra $2.8M ARS por mes en sueldos.",
   kicker: "EN SEMANAS. PRECIO CERRADO. EL CÓDIGO ES TUYO.",
@@ -134,7 +131,7 @@ const esHeroContent: HeroContent = {
   ctaSecondaryLabel: "Ver caso real (-$2.8M/mes)",
   ctaSecondaryHref: "/proyectos/empresa-limpieza-rosario/",
   microcopy: "Entrevista de 1 h • Informe en 48 h • Prototipo gratis antes de firmar.",
-  scrollText: "DESLIZAR HACIA ABAJO • VELOCIDAD Y PRECISIÓN • ",
+  scrollText: "DESLIZAR • DIAGNÓSTICO GRATIS • PRECIO CERRADO • ",
 };
 
 const esMarqueeItems = {
@@ -880,27 +877,29 @@ const esComparison: ComparisonContent = {
   title: "NI MESES DE BUROCRACIA, NI PARCHES GENERADOS CON IA.",
   intro:
     "Hoy tenés dos extremos que te hacen perder plata: consultoras que tardan 6 meses y apps hechas con IA sin supervisión que se rompen con el primer cliente real.",
+  axes: ["ARRANQUE Y PLAZO", "QUIÉN CONSTRUYE", "SEGURIDAD Y ESCALA", "PRECIO Y RIESGO"],
+  switchLabel: "COMPARAR CONTRA:",
   columns: [
-    {
-      type: "competitor-slow",
-      title: "SOFTWARE FACTORY TRADICIONAL",
-      subtitle: "Lenta, cara y llena de intermediarios",
-      points: [
-        "3 a 6 meses de reuniones y documentos antes de ver una pantalla.",
-        "Hablás con vendedores y Project Managers, nunca con quien programa.",
-        "Presupuestos abiertos que se inflan con cada cambio.",
-        "Si se atrasan, pagás vos el costo de esperar.",
-      ],
-    },
     {
       type: "competitor-ai",
       title: "HACERLO VOS CON IA / NO-CODE",
       subtitle: "Rápido el día 1, un dolor de cabeza el día 30",
       points: [
-        "Prototipo lindo en 2 días, pero sin seguridad ni control de roles.",
-        "Datos de clientes y precios expuestos: nadie audita qué ve cada empleado.",
-        "Cuando querés conectar AFIP/ARCA, WhatsApp o reglas reales, se rompe.",
+        "Prototipo lindo en 2 días, pero sin base sólida para pasar a producción real.",
+        "Prompts sin criterio técnico: nadie diseña la arquitectura cuando el negocio crece.",
+        "Datos de clientes y precios expuestos, sin control de roles; al conectar AFIP/ARCA o WhatsApp, se rompe.",
         "Terminás pagando el doble para que un ingeniero lo reescriba de cero.",
+      ],
+    },
+    {
+      type: "competitor-slow",
+      title: "SOFTWARE FACTORY TRADICIONAL",
+      subtitle: "Lenta, cara y llena de intermediarios",
+      points: [
+        "3 a 6 meses de reuniones y documentos antes de ver una pantalla funcionando.",
+        "Hablás con vendedores y project managers, nunca con quien programa.",
+        "Procesos pesados donde cada ajuste menor demora semanas en salir.",
+        "Presupuestos abiertos que se inflan con cada cambio; si se atrasan, pagás vos la espera.",
       ],
     },
     {
@@ -908,10 +907,10 @@ const esComparison: ComparisonContent = {
       title: "MÉTODO DEFTCODE®",
       subtitle: "Entregas en semanas, con permisos e historial de cambios.",
       points: [
-        "Diagnóstico en 48 h y prototipo funcional gratis antes de firmar.",
-        "Usamos IA para acelerar, pero la arquitectura la diseñan ingenieros.",
-        "Seguridad real: permisos por rol, historial de cambios y Ley 25.326 de datos personales.",
-        "Entrega en 3 a 6 semanas a precio cerrado y fecha en contrato.",
+        "Diagnóstico en 48 h, prototipo funcional gratis antes de firmar y entrega en 3 a 6 semanas.",
+        "Usamos IA para acelerar, pero la arquitectura y el código los diseñan ingenieros directo con vos.",
+        "Seguridad real: permisos por rol, historial de cambios, Ley 25.326 e integraciones con tu operación.",
+        "Precio cerrado y fecha de lanzamiento firmados en contrato antes de arrancar.",
       ],
     },
   ],
@@ -948,67 +947,59 @@ const esHowWeWork: ProcessContent = {
   ctaHref: "/contacto/#formulario",
 };
 
-// /nosotros: full 4-step process (§6).
-const esHowWeWorkNosotros: ProcessContent = {
-  eyebrow: "// CÓMO TRABAJAMOS",
-  title: "DE LA PRIMERA CHARLA A TU SISTEMA FUNCIONANDO, EN 4 PASOS",
-  intro: "Diagnóstico, prototipo y entrega con fecha en el contrato.",
-  steps: [
+// /nosotros: interactive guarantees & stage support fan.
+const esStageFan: StageFanContent = {
+  eyebrow: "// GARANTÍAS Y ACOMPAÑAMIENTO",
+  title: "TE ACOMPAÑAMOS EN CADA ETAPA, CON GARANTÍAS POR ESCRITO.",
+  intro:
+    "No desaparecemos después de la entrega: el mismo equipo que escribe el código te acompaña en cada etapa con cada garantía firmada en el contrato.",
+  ctaLabel: "QUIERO MI DIAGNÓSTICO",
+  ctaHref: "/contacto/#formulario",
+  sectionAriaLabel: "Garantías y acompañamiento en cada etapa del proyecto",
+  prevAriaLabel: "Etapas anteriores",
+  nextAriaLabel: "Siguientes etapas",
+  stages: [
     {
-      step: "01",
-      title: "DIAGNÓSTICO GRATIS",
+      badge: "PASO 01",
+      title: "DIAGNÓSTICO",
       description:
         "Entrevista de 1 hora + informe en 48 h. Entendemos tu negocio y te decimos dónde se te va la plata.",
     },
     {
-      step: "02",
+      badge: "PASO 02",
       title: "PROTOTIPO GRATIS",
-      description: "Ves una maqueta funcional de tu sistema antes de firmar.",
-    },
-    {
-      step: "03",
-      title: "DESARROLLO EN SEMANAS",
-      description: "Avances semanales visibles en un entorno de prueba. Vos opinás mientras se construye.",
-    },
-    {
-      step: "04",
-      title: "LANZAMIENTO Y SOPORTE",
       description:
-        "Salimos a producción con documentación. Después, mantenimiento mensual con horas de desarrollo para los cambios.",
-    },
-  ],
-};
-
-// /nosotros: written guarantees (§6).
-const esGuarantees: ProcessContent = {
-  eyebrow: "// GARANTÍAS",
-  title: "LO QUE TE GARANTIZAMOS, POR ESCRITO",
-  intro: "Cada punto queda en el contrato.",
-  steps: [
-    {
-      step: "01",
-      title: "FECHA DE ENTREGA EN EL CONTRATO",
-      description: "Nunca incumplimos un plazo. Cada semana ves el avance real.",
+        "Ves una maqueta funcional con tus datos antes de firmar. Si no te convence, no pagás.",
     },
     {
-      step: "02",
-      title: "PROTOTIPO GRATIS ANTES DE FIRMAR",
-      description: "Lo ves funcionando con tus datos. Si no te convence, no pagás.",
-    },
-    {
-      step: "03",
+      badge: "GARANTÍA",
       title: "PRECIO CERRADO",
-      description: "Un anticipo al iniciar y el saldo contra entrega validada en producción.",
+      description:
+        "Presupuesto fijo desde el día uno: un anticipo al iniciar y el saldo contra entrega validada en producción.",
     },
     {
-      step: "04",
-      title: "ERRORES ARREGLADOS GRATIS",
-      description: "Si encontrás un error después del lanzamiento, lo arreglamos sin cargo.",
+      badge: "PASO 03",
+      title: "DESARROLLO",
+      description:
+        "Avances semanales visibles en un entorno de prueba. Vos opinás mientras se construye.",
     },
     {
-      step: "05",
-      title: "CÓDIGO 100% TUYO",
-      description: "Lo mantenemos nosotros o capacitamos a tu equipo.",
+      badge: "PASO 04",
+      title: "LANZAMIENTO",
+      description:
+        "Salimos a producción en la fecha firmada por contrato, con documentación y capacitación para tu equipo.",
+    },
+    {
+      badge: "GARANTÍA",
+      title: "ERRORES SIN CARGO",
+      description:
+        "Si encontrás un error después del lanzamiento, lo arreglamos gratis. Además el código es 100% tuyo.",
+    },
+    {
+      badge: "PASO 05",
+      title: "SOPORTE",
+      description:
+        "Mantenimiento mensual con horas de desarrollo para los cambios que vengan después.",
     },
   ],
 };
@@ -1018,7 +1009,6 @@ const esTeam: TeamMember[] = [
     name: "AGUSTÍN ANGELINI",
     role: "DESARROLLADOR FULL STACK",
     bio: "Desarrollador full stack. Frontend e integraciones con IA. Me gusta que el software sea rápido, simple y fácil de usar.",
-    tags: ["ASTRO", "TYPESCRIPT", "REACT", "TAILWIND", "SISTEMAS DISTRIBUIDOS"],
     github: "https://github.com/angelini-agus",
     linkedin: "https://www.linkedin.com/in/agustin-angelini/",
   },
@@ -1026,7 +1016,6 @@ const esTeam: TeamMember[] = [
     name: "FRANCO CUSCIANNA",
     role: "DESARROLLADOR FULL STACK",
     bio: "Desarrollador full stack. Backend y arquitectura de sistemas. Me gusta que el software sea claro, seguro y fácil de mantener.",
-    tags: ["BACKEND", "ARQUITECTURA DE SISTEMAS", "SEGURIDAD", "CÓDIGO LIMPIO"],
     github: "https://github.com/francocus",
     linkedin: "https://www.linkedin.com/in/francocus/",
   },
@@ -1090,7 +1079,7 @@ const esFaqList: FaqItem[] = [
 // misura-web. La cita se mantiene en su idioma original en ambas locales:
 // traducir la voz de una clienta seria inventarla.
 const esClientQuote = {
-  eyebrow: "TESTIMONIO",
+  eyebrow: "// TESTIMONIO",
   text: "Antes perdíamos horas llenando planillas a mano para saber quién había trabajado qué día en cada edificio, y encima las quejas por inasistencias eran un dolor de cabeza semana a semana. Con DEFTCODE® ahora todo se carga solo, y una tarea que antes le consumía gran parte de su jornada a un empleado, hoy se resuelve de forma automática. Para mí fue de las mejores decisiones que tomé en la empresa, ya que dejé de lidiar con problemas cotidianos y puse mi foco en hacer crecer el negocio.",
   author: "PAOLA ZORILA",
   source: "AZ SERVICIOS DE LIMPIEZA, ROSARIO",
@@ -1135,7 +1124,7 @@ const esForWho = {
 // ==========================================
 
 const esProblems: ProblemsContent = {
-  eyebrow: "MARCÁ LO QUE TE SUENE FAMILIAR",
+  eyebrow: "// MARCÁ LO QUE TE SUENE FAMILIAR",
   title: "¿TE PASA ALGO DE ESTO?",
   intro: "Si marcaste una, el diagnóstico es para vos.",
   cards: [
@@ -1195,15 +1184,6 @@ const esFeaturedCase: FeaturedCaseContent = {
   // TODO: lead magnet calculator pending (ESTRATEGIA-COPY.md §8). Keep the placeholder href.
   calcCtaHref: "#",
   caseCtaLabel: "Ver el caso completo",
-};
-
-const esMoreSoftware: MoreSoftwareContent = {
-  eyebrow: "// MÁS SOFTWARE FUNCIONANDO",
-  title: "MÁS SISTEMAS FUNCIONANDO HOY",
-  intro: "Distintos rubros, el mismo método: diagnóstico, prototipo y entrega con fecha en el contrato.",
-  viewCaseLabel: "Ver el caso",
-  bandLabel: "Ver los 6 casos",
-  bandHref: "/proyectos/",
 };
 
 // ==========================================
@@ -1278,15 +1258,6 @@ const esPricing: PricingContent = {
 };
 
 // ==========================================
-// GLOBAL CHROME (§2)
-// ==========================================
-
-const esNavCta: NavCtaContent = {
-  label: "Quiero mi diagnóstico gratis",
-  href: "/contacto/#formulario",
-};
-
-// ==========================================
 // 4-FIELD DIAGNOSTIC FORM (§7)
 // ==========================================
 
@@ -1348,7 +1319,7 @@ const esDiagnosticoLanding: DiagnosticoLandingContent = {
 // ==========================================
 
 const enSiteMeta: SiteMeta = {
-  title: "Home // DEFTCODE®",
+  title: "Custom software // DEFTCODE®",
   description:
     "Custom systems, CRM and ERP in 3 to 6 weeks at a closed price. Book your free diagnosis and see your prototype before you sign.",
   siteUrl: "https://deftcode.com.ar",
@@ -1369,7 +1340,7 @@ const enNavLinks: NavLink[] = [
 
 const enPages: Record<string, PageContent> = {
   home: {
-    title: "Home // DEFTCODE®",
+    title: "Custom software // DEFTCODE®",
     description:
       "Custom systems, CRM and ERP in 3 to 6 weeks at a closed price. Book your free diagnosis and see your prototype before you sign.",
     eyebrow: "ROSARIO, ARGENTINA",
@@ -1432,7 +1403,7 @@ const enPages: Record<string, PageContent> = {
 const enHeroContent: HeroContent = {
   // Macro speed mirror of the ES hero: dream outcome + production speed.
   headlineMain: "DITCH EXCEL.",
-  headlineSub: "YOUR SYSTEM IN PRODUCTION IN 4 TO 6 WEEKS. CUSTOM DEVELOPMENT.",
+  headlineSub: "YOUR SYSTEM IN PRODUCTION IN 3 TO 6 WEEKS. CUSTOM DEVELOPMENT.",
   subtitle:
     "We audit your operation for free and show you a working prototype with your data before you pay a cent. That's how a company in Rosario saves $2.8M ARS per month in payroll.",
   kicker: "BUILT IN WEEKS. FIXED PRICE. YOUR CODE.",
@@ -1450,7 +1421,7 @@ const enHeroContent: HeroContent = {
   ctaSecondaryLabel: "See the real case (-$2.8M/mo)",
   ctaSecondaryHref: "/en/projects/empresa-limpieza-rosario/",
   microcopy: "1-hour interview • Report in 48 h • Free prototype before signing.",
-  scrollText: "SCROLL DOWN • SPEED AND PRECISION • ",
+  scrollText: "SCROLL DOWN • FREE DIAGNOSIS • CLOSED PRICE • ",
 };
 
 const enMarqueeItems = {
@@ -1677,27 +1648,27 @@ const enProjects: ProjectItem[] = [
       "Web platform where staff log shifts validated via on-device QR scanning and GPS coordinates, slashing payroll calculations to minutes and highlighting anomalies on a live supervisor map.",
     solutionFeatures: [
       {
-        title: "GPS Geolocation & QR Attendance",
+        title: "GPS geolocation and QR attendance",
         description:
           "Field staff clock in and out from their own phones, validated by GPS and on-site QR codes. No paper, no loose ends.",
       },
       {
-        title: "Automated Payroll & Overtime Engine",
+        title: "Automated payroll and overtime engine",
         description:
           "Verified hours, overtime, weekend shifts, and tardiness are automatically calculated under union labor standards. Month-end closing now takes minutes instead of days.",
       },
       {
-        title: "Building-Specific Stock Inventory",
+        title: "Building-specific stock inventory",
         description:
           "Each facility maintains an isolated supply inventory. Supervisors log product consumption from mobile devices, triggering automatic reorder alerts before stockouts.",
       },
       {
-        title: "Live Supervisor Map & Alerts",
+        title: "Live supervisor map and alerts",
         description:
           "Supervisors view real-time operations on an interactive map showing active staff, shift durations, and automated early absence warnings.",
       },
     ],
-    resultsTitle: "Quantifiable Operational Impact",
+    resultsTitle: "Quantifiable operational impact",
     resultsMetrics: [
       {
         value: "-$2.8M",
@@ -1760,27 +1731,27 @@ const enProjects: ProjectItem[] = [
       "Unified cloud repository with automatic procedural statute-of-limitations alerts, multi-currency billing, and a custom AI engine with strict official source citations.",
     solutionFeatures: [
       {
-        title: "Comprehensive Client Profiles",
+        title: "Comprehensive client profiles",
         description:
           "Consolidated client dossier including identity records, contacts, power-of-attorney documents, and linked judicial and out-of-court matters.",
       },
       {
-        title: "Judicial & Corporate Case Tracking",
+        title: "Judicial and corporate case tracking",
         description:
           "Track court filings, judge assignments, procedural stages, attached pleadings, and privileged internal notes with role-based confidentiality tiers.",
       },
       {
-        title: "AI Jurisprudence & Gazette Engine",
+        title: "AI jurisprudence and gazette engine",
         description:
           "Automated auditing that validates active statutes against official gazettes (Infoleg for Argentina, CSJ-IIJ for Paraguay), alerting lawyers whenever precedents are superseded.",
       },
       {
-        title: "Court Calendar & Multi-Currency Billing",
+        title: "Court calendar and multi-currency billing",
         description:
           "Statutory deadline reminders, retainer tracking, tax obligations, and court fee ledger in both Argentine Pesos and US Dollars.",
       },
     ],
-    resultsTitle: "Production Operational Capabilities",
+    resultsTitle: "Production operational capabilities",
     resultsMetrics: [
       {
         value: "2",
@@ -1843,7 +1814,7 @@ const enProjects: ProjectItem[] = [
       "System with fast patient lookup, growth charts and signed PDF orders.",
     solutionFeatures: [
       {
-        title: "Statutory EHR Compliance",
+        title: "Statutory EHR compliance",
         description:
           "Immutable audit logs record every read and write. No medical entry is physically destroyed, ensuring rigorous clinical liability adherence.",
       },
@@ -1858,12 +1829,12 @@ const enProjects: ProjectItem[] = [
           "Three purpose-built interfaces powered by one API: physician examination room, reception desk management, and self-service family portal.",
       },
       {
-        title: "Digital PDF Prescriptions & Orders",
+        title: "Digital PDF prescriptions and orders",
         description:
           "Prescriptions and orders generated as signed PDFs and sent by email or WhatsApp.",
       },
     ],
-    resultsTitle: "Delivered Clinical Benchmark",
+    resultsTitle: "Delivered clinical benchmark",
     resultsMetrics: [
       {
         value: "3",
@@ -1931,22 +1902,22 @@ const enProjects: ProjectItem[] = [
           "Automatic webhook ingestion from WhatsApp, Meta ads (Instagram/Facebook), and Mercado Libre into a unified real-time pipeline.",
       },
       {
-        title: "Instant Vehicle & Lead Search",
+        title: "Instant vehicle and lead search",
         description:
           "High-performance indexed filtering by make, vehicle trim, financing interest, or customer phone for immediate outbound calling.",
       },
       {
-        title: "Accountable Sales Rep Routing",
+        title: "Accountable sales rep routing",
         description:
           "Equitable round-robin distribution prevents rep friction and guarantees lead response times under 15 minutes.",
       },
       {
-        title: "Trade-In & Financing Appraisals",
+        title: "Trade-in and financing appraisals",
         description:
           "Structured fields capture used vehicle trade-in appraisals and down payment financing simulations directly inside the lead profile.",
       },
     ],
-    resultsTitle: "Commercial Performance Gains",
+    resultsTitle: "Commercial performance gains",
     resultsMetrics: [
       {
         value: "4",
@@ -2013,12 +1984,12 @@ const enProjects: ProjectItem[] = [
       "Built in Astro and Tailwind v4, with a 4-step quote form and one domain for everything.",
     solutionFeatures: [
       {
-        title: "Value Proposition-Driven Conversion",
+        title: "Value proposition-driven conversion",
         description:
           "Sections spotlight key enterprise differentiators: full worker's compensation insurance, GPS check-in verification, and specialized medical/corporate facility coverage.",
       },
       {
-        title: "4-Step Qualified Quote Estimator",
+        title: "4-step qualified quote estimator",
         description:
           "Prospects select facility type, estimated square meters, and shift frequency before submitting, pre-qualifying leads for sales follow-up.",
       },
@@ -2033,7 +2004,7 @@ const enProjects: ProjectItem[] = [
           "TBT 0 ms, Google structured data and load times under 0.6 s.",
       },
     ],
-    resultsTitle: "Live Speed & Conversion Results",
+    resultsTitle: "Live speed and conversion results",
     resultsMetrics: [
       {
         value: "1",
@@ -2095,17 +2066,17 @@ const enProjects: ProjectItem[] = [
         after: "Guided interactive walkthrough across all five developmental childhood stages",
       },
     ],
-    solutionTitle: "Static web presence with interactive milestones & booking bridge",
+    solutionTitle: "Static web presence with interactive milestones and booking bridge",
     solution:
       "Public portal with specialties, doctor bios and booking that works on mobile.",
     solutionFeatures: [
       {
-        title: "Medical Authority & Trust",
+        title: "Medical authority and trust",
         description:
           "Profiles the pediatrician's board certifications, clinical philosophy, and dedication to continuous care from preconception through adolescence.",
       },
       {
-        title: "Interactive Developmental Milestones",
+        title: "Interactive developmental milestones",
         description:
           "Five care stages shown on a page that works on phones and desktops.",
       },
@@ -2115,12 +2086,12 @@ const enProjects: ProjectItem[] = [
           "Every page leads to the booking form; confirmation arrives by WhatsApp or email.",
       },
       {
-        title: "Privacy by Design",
+        title: "Privacy by design",
         description:
           "The public website publishes the locality; precise clinic directions are dispatched upon appointment approval.",
       },
     ],
-    resultsTitle: "Production Milestones",
+    resultsTitle: "Production milestones",
     resultsMetrics: [
       {
         value: "0ms",
@@ -2192,27 +2163,29 @@ const enComparison: ComparisonContent = {
   title: "NO MONTHS OF BUREAUCRACY, NO AI-GENERATED PATCHES.",
   intro:
     "Today you have two extremes that cost you money: consultancies that take 6 months and unsupervised AI-built apps that break with the first real client.",
+  axes: ["KICKOFF & TIMELINE", "WHO BUILDS", "SECURITY & SCALE", "PRICE & RISK"],
+  switchLabel: "COMPARE AGAINST:",
   columns: [
-    {
-      type: "competitor-slow",
-      title: "TRADITIONAL SOFTWARE FACTORY",
-      subtitle: "Slow, expensive, full of middlemen",
-      points: [
-        "3 to 6 months of meetings and documents before seeing a screen.",
-        "You talk to salespeople and project managers, never to whoever codes.",
-        "Open-ended quotes that inflate with every change.",
-        "If they run late, you pay the cost of waiting.",
-      ],
-    },
     {
       type: "competitor-ai",
       title: "BUILD IT YOURSELF WITH AI / NO-CODE",
       subtitle: "Fast on day 1, a headache by day 30",
       points: [
-        "A nice prototype in 2 days, but no security and no role control.",
-        "Client data and prices exposed: nobody audits what each employee sees.",
-        "The moment you connect AFIP, WhatsApp or real business rules, it breaks.",
+        "A nice prototype in 2 days, but without a solid foundation to hold up in real production.",
+        "Prompts without engineering judgment: nobody designs the architecture as your business grows.",
+        "Client data and prices exposed with no role control; the moment you connect AFIP, WhatsApp or real rules, it breaks.",
         "You end up paying double for an engineer to rewrite it from scratch.",
+      ],
+    },
+    {
+      type: "competitor-slow",
+      title: "TRADITIONAL SOFTWARE FACTORY",
+      subtitle: "Slow, expensive, full of middlemen",
+      points: [
+        "3 to 6 months of meetings and documents before you ever see a working screen.",
+        "You talk to salespeople and project managers, never to whoever writes the code.",
+        "Heavy processes where every small adjustment takes weeks to ship.",
+        "Open-ended quotes that inflate with every change; if they run late, you pay for the wait.",
       ],
     },
     {
@@ -2220,10 +2193,10 @@ const enComparison: ComparisonContent = {
       title: "THE DEFTCODE® METHOD",
       subtitle: "Built fast, built to run safely.",
       points: [
-        "Diagnosis in 48 h and a free working prototype before signing.",
-        "We use AI to accelerate, but engineers design the architecture.",
-        "Real security: role-based permissions, change history and data privacy law compliance.",
-        "Delivery in 3 to 6 weeks at a closed price with a date in the contract.",
+        "Diagnosis in 48 h, a free working prototype before signing, and delivery in 3 to 6 weeks.",
+        "We use AI to move faster, but engineers design the architecture and build directly with you.",
+        "Real security: role-based permissions, change history, data privacy compliance, and integrations with your operation.",
+        "Closed price and a signed launch date in the contract before we start.",
       ],
     },
   ],
@@ -2260,67 +2233,59 @@ const enHowWeWork: ProcessContent = {
   ctaHref: "/en/contact/#formulario",
 };
 
-// EN /about: full 4-step process (§6).
-const enHowWeWorkNosotros: ProcessContent = {
-  eyebrow: "// HOW WE WORK",
-  title: "FROM THE FIRST CHAT TO YOUR SYSTEM RUNNING, IN 4 STEPS",
-  intro: "Diagnosis, prototype and delivery with the date in the contract.",
-  steps: [
+// EN /about: interactive guarantees & stage support fan.
+const enStageFan: StageFanContent = {
+  eyebrow: "// GUARANTEES & SUPPORT",
+  title: "WE'RE WITH YOU AT EVERY STAGE, WITH WRITTEN GUARANTEES.",
+  intro:
+    "We don't disappear after delivery: the same team that writes the code walks your system through every stage with every guarantee in the contract.",
+  ctaLabel: "GET MY DIAGNOSIS",
+  ctaHref: "/en/contact/#formulario",
+  sectionAriaLabel: "Guarantees and support at every stage of the project",
+  prevAriaLabel: "Previous stages",
+  nextAriaLabel: "Next stages",
+  stages: [
     {
-      step: "01",
-      title: "FREE DIAGNOSIS",
+      badge: "STEP 01",
+      title: "DIAGNOSIS",
       description:
-        "1-hour interview + report in 48 h. We understand your business and tell you where your money is leaking.",
+        "1-hour interview + 48 h report. We understand your business and tell you where money leaks.",
     },
     {
-      step: "02",
+      badge: "STEP 02",
       title: "FREE PROTOTYPE",
-      description: "You see a functional mockup of your system before signing.",
-    },
-    {
-      step: "03",
-      title: "DEVELOPMENT IN WEEKS",
-      description: "Visible weekly progress in a test environment. You give feedback while it is built.",
-    },
-    {
-      step: "04",
-      title: "LAUNCH & SUPPORT",
       description:
-        "We ship to production with documentation. Then, monthly maintenance with development hours for changes.",
-    },
-  ],
-};
-
-// EN /about: written guarantees (§6).
-const enGuarantees: ProcessContent = {
-  eyebrow: "// GUARANTEES",
-  title: "WHAT WE GUARANTEE, IN WRITING",
-  intro: "Every point ends up in the contract.",
-  steps: [
-    {
-      step: "01",
-      title: "DELIVERY DATE IN THE CONTRACT",
-      description: "We never miss a deadline. Every week you see real progress.",
+        "You see a working mockup with your data before signing. If you don't like it, you don't pay.",
     },
     {
-      step: "02",
-      title: "FREE PROTOTYPE BEFORE SIGNING",
-      description: "You see it working with your data. If it doesn't convince you, you don't pay.",
-    },
-    {
-      step: "03",
+      badge: "GUARANTEE",
       title: "CLOSED PRICE",
-      description: "An advance payment at kickoff and the balance against a validated production delivery.",
+      description:
+        "Fixed budget from day one: an upfront deposit to start and the balance on validated production delivery.",
     },
     {
-      step: "04",
-      title: "BUGS FIXED FOR FREE",
-      description: "If you find a bug after launch, we fix it at no charge.",
+      badge: "STEP 03",
+      title: "DEVELOPMENT",
+      description:
+        "Weekly visible progress on a test environment. You weigh in while it gets built.",
     },
     {
-      step: "05",
-      title: "100% YOUR CODE",
-      description: "We maintain it or train your team.",
+      badge: "STEP 04",
+      title: "LAUNCH",
+      description:
+        "Production with documentation and training for your team, on the exact date written in the contract.",
+    },
+    {
+      badge: "GUARANTEE",
+      title: "FREE BUG FIXES",
+      description:
+        "If a bug appears after launch, we fix it for free. Plus, the code is 100% yours.",
+    },
+    {
+      badge: "STEP 05",
+      title: "SUPPORT",
+      description:
+        "Monthly maintenance with development hours for whatever comes after launch.",
     },
   ],
 };
@@ -2330,7 +2295,6 @@ const enTeam: TeamMember[] = [
     name: "AGUSTÍN ANGELINI",
     role: "FULL-STACK DEVELOPER",
     bio: "Frontend and AI integrations focus. I like software that is fast, simple, and easy to use.",
-    tags: ["ASTRO", "TYPESCRIPT", "REACT", "TAILWIND", "DISTRIBUTED SYSTEMS"],
     github: "https://github.com/angelini-agus",
     linkedin: "https://www.linkedin.com/in/agustin-angelini/",
   },
@@ -2338,7 +2302,6 @@ const enTeam: TeamMember[] = [
     name: "FRANCO CUSCIANNA",
     role: "FULL-STACK DEVELOPER",
     bio: "Backend and systems architecture focus. I like software that is clear, secure and easy to maintain.",
-    tags: ["BACKEND", "SYSTEMS ARCHITECTURE", "SECURITY", "CLEAN CODE"],
     github: "https://github.com/francocus",
     linkedin: "https://www.linkedin.com/in/francocus/",
   },
@@ -2400,7 +2363,7 @@ const enFaqList: FaqItem[] = [
 
 // Same real quote for both locales (see note above).
 const enClientQuote = {
-  eyebrow: "TESTIMONIAL",
+  eyebrow: "// TESTIMONIAL",
   text: "Antes perdíamos horas llenando planillas a mano para saber quién había trabajado qué día en cada edificio, y encima las quejas por inasistencias eran un dolor de cabeza semana a semana. Con DEFTCODE® ahora todo se carga solo, y una tarea que antes le consumía gran parte de su jornada a un empleado, hoy se resuelve de forma automática. Para mí fue de las mejores decisiones que tomé en la empresa, ya que dejé de lidiar con problemas cotidianos y puse mi foco en hacer crecer el negocio.",
   author: "PAOLA ZORILA",
   source: "AZ SERVICIOS DE LIMPIEZA, ROSARIO",
@@ -2443,7 +2406,7 @@ const enForWho = {
 // ==========================================
 
 const enProblems: ProblemsContent = {
-  eyebrow: "CHECK WHAT FITS",
+  eyebrow: "// CHECK WHAT FITS",
   title: "DOES ANY OF THIS SOUND LIKE YOU?",
   intro: "If you check one, the diagnosis is for you.",
   cards: [
@@ -2503,15 +2466,6 @@ const enFeaturedCase: FeaturedCaseContent = {
   // TODO: lead magnet calculator pending (ESTRATEGIA-COPY.md §8). Keep the placeholder href.
   calcCtaHref: "#",
   caseCtaLabel: "Explore the full case",
-};
-
-const enMoreSoftware: MoreSoftwareContent = {
-  eyebrow: "// MORE SOFTWARE RUNNING",
-  title: "MORE SYSTEMS RUNNING TODAY",
-  intro: "Different industries, the same method: diagnosis, prototype and delivery with the date in the contract.",
-  viewCaseLabel: "View the case",
-  bandLabel: "See all 6 cases",
-  bandHref: "/en/projects/",
 };
 
 // ==========================================
@@ -2583,15 +2537,6 @@ const enPricing: PricingContent = {
     { what: "SEO + Meta Ads (monthly plan)", price: "USD [COMPLETAR] per month", timeframe: "From the first month" },
   ],
   footnote: "An advance payment at kickoff and the balance against a validated production delivery.",
-};
-
-// ==========================================
-// GLOBAL CHROME (§2)
-// ==========================================
-
-const enNavCta: NavCtaContent = {
-  label: "Get my free diagnosis",
-  href: "/en/contact/#formulario",
 };
 
 // ==========================================
@@ -2667,16 +2612,13 @@ export const getContent = (lang: Lang = "es") => {
     manifesto: isEn ? enManifesto : esManifesto,
     comparison: isEn ? enComparison : esComparison,
     howWeWork: isEn ? enHowWeWork : esHowWeWork,
-    howWeWorkNosotros: isEn ? enHowWeWorkNosotros : esHowWeWorkNosotros,
-    guarantees: isEn ? enGuarantees : esGuarantees,
+    stageFan: isEn ? enStageFan : esStageFan,
     team: isEn ? enTeam : esTeam,
     faqList: isEn ? enFaqList : esFaqList,
     forWho: isEn ? enForWho : esForWho,
     problems: isEn ? enProblems : esProblems,
     featuredCase: isEn ? enFeaturedCase : esFeaturedCase,
-    moreSoftware: isEn ? enMoreSoftware : esMoreSoftware,
     pricing: isEn ? enPricing : esPricing,
-    navCta: isEn ? enNavCta : esNavCta,
     contactForm: isEn ? enContactForm : esContactForm,
     diagnosticoLanding: isEn ? enDiagnosticoLanding : esDiagnosticoLanding,
     socialLinks: esSocialLinks,
@@ -2704,16 +2646,13 @@ export const projects = esProjects;
 export const manifesto = esManifesto;
 export const comparison = esComparison;
 export const howWeWork = esHowWeWork;
-export const howWeWorkNosotros = esHowWeWorkNosotros;
-export const guarantees = esGuarantees;
+export const stageFan = esStageFan;
 export const team = esTeam;
 export const faqList = esFaqList;
 export const forWho = esForWho;
 export const problems = esProblems;
 export const featuredCase = esFeaturedCase;
-export const moreSoftware = esMoreSoftware;
 export const pricing = esPricing;
-export const navCta = esNavCta;
 export const contactForm = esContactForm;
 export const diagnosticoLanding = esDiagnosticoLanding;
 export const socialLinks = esSocialLinks;

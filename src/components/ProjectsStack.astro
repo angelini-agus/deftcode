@@ -20,7 +20,7 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
 
 <section
   id={sectionId}
-  class="projects-stack relative bg-[#FF4D00] text-black"
+  class="projects-stack relative bg-brand-orange text-black"
   style={`--flip-count: ${projectCount}`}
 >
   <!-- Section Title -->
@@ -49,12 +49,12 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
                 <!-- Folder Tab Header -->
                 <div class="folder__tab flex items-center justify-between border-b-2 border-white/20 bg-black px-6 py-3">
                   <div class="flex items-center gap-3">
-                    <span class="w-2.5 h-2.5 bg-[#FF4D00]"></span>
-                    <span class="font-mono-meta text-xs uppercase font-bold text-[#FF4D00] tracking-wider">
+                    <span class="w-2.5 h-2.5 bg-brand-orange"></span>
+                    <span class="font-mono-meta text-xs uppercase font-bold text-brand-orange tracking-wider">
                       {cardLabel} [{String(index + 1).padStart(2, "0")}]
                     </span>
                   </div>
-                  <span class="font-mono-meta text-xs uppercase text-white/60">
+                  <span class="font-mono-meta text-xs uppercase text-white/70">
                     {item.year} // {item.category}
                   </span>
                 </div>
@@ -63,7 +63,7 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
                 <div class="folder__body p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                   <div class="lg:col-span-7 flex flex-col gap-4">
                     {item.client && (
-                      <span class="font-mono-meta text-xs uppercase text-[#FF4D00] font-semibold tracking-wide">
+                      <span class="font-mono-meta text-xs uppercase text-brand-orange font-semibold tracking-wide">
                         // {item.client}
                       </span>
                     )}
@@ -78,7 +78,7 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
                     <!-- Metrics Badges -->
                     <div class="flex flex-wrap gap-2 pt-1">
                       {item.metrics.map((metric) => (
-                        <div data-count-up class="bg-[#FF4D00] text-black font-mono-meta text-xs font-bold px-3 py-1 uppercase tracking-tight">
+                        <div data-count-up class="bg-brand-orange text-black font-mono-meta text-xs font-bold px-3 py-1 uppercase tracking-tight">
                           {metric}
                         </div>
                       ))}
@@ -87,7 +87,7 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
                     <!-- Tech Tags -->
                     <div class="flex flex-wrap gap-2 pt-1">
                       {item.tags.map((tag) => (
-                        <span class="font-mono-meta text-[11px] uppercase text-white/60 border border-white/20 px-2.5 py-0.5">
+                        <span class="font-mono-meta text-[11px] uppercase text-white/70 border border-white/20 px-2.5 py-0.5">
                           {tag}
                         </span>
                       ))}
@@ -97,19 +97,19 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
                     <div class="pt-2">
                       <a
                         href={lang === "en" ? `/en/projects/${item.slug}/` : `/proyectos/${item.slug}/`}
-                        class="group inline-flex items-center gap-2 font-mono-meta text-xs font-bold text-white hover:text-[#FF4D00] uppercase tracking-wider transition-colors border-b border-white/30 hover:border-[#FF4D00] pb-0.5"
+                        class="group inline-flex items-center gap-2 font-mono-meta text-xs font-bold text-white hover:text-brand-orange uppercase tracking-wider transition-colors border-b border-white/30 hover:border-brand-orange pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
                       >
                         <span>{viewCaseLabel}</span>
-                        <span class="transition-transform duration-200 group-hover:translate-x-1.5">&rarr;</span>
+                        <span class="transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true">&rarr;</span>
                       </a>
                     </div>
                   </div>
 
                   <!-- Visual Graphic Frame with Real Screenshot -->
-                  <div class="lg:col-span-5 bg-black border-2 border-white/20 overflow-hidden flex flex-col shadow-2xl">
+                  <div class="lg:col-span-5 bg-black border-2 border-white/20 overflow-hidden flex flex-col">
                     <div class="flex justify-between items-center text-xs font-mono-meta text-white/70 px-4 py-2 bg-black border-b border-white/20">
-                      <span class="font-bold tracking-wider text-[#FF4D00]">{lang === "en" ? "SCREENSHOT // PROD" : "CAPTURA // PRODUCCIÓN"}</span>
-                      <span class="text-[10px] font-bold text-white/60">
+                      <span class="font-bold tracking-wider text-brand-orange">{lang === "en" ? "SCREENSHOT // PROD" : "CAPTURA // PRODUCCIÓN"}</span>
+                      <span class="text-[10px] font-bold text-white/70">
                         {lang === "en" ? "LIVE" : "EN VIVO"}
                       </span>
                     </div>
@@ -122,7 +122,7 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
                         aria-label={
                           lang === "en" ? "Open fullscreen screen gallery" : "Abrir galería de pantallas a pantalla completa"
                         }
-                        class="relative block w-full text-left bg-black overflow-hidden group cursor-zoom-in"
+                        class="relative block w-full text-left bg-black overflow-hidden group cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-orange"
                       >
                         <Image
                           src={projectAssets[item.imageKey].main}

@@ -21,8 +21,6 @@ export function getStaticPaths() {
         project,
         prev,
         next,
-        currentIndex: index + 1,
-        total,
       },
     };
   });
@@ -32,11 +30,9 @@ interface Props {
   project: ProjectItem;
   prev: ProjectItem;
   next: ProjectItem;
-  currentIndex: number;
-  total: number;
 }
 
-const { project, prev, next, currentIndex, total } = Astro.props;
+const { project, prev, next } = Astro.props;
 const assets = projectAssets[project.imageKey];
 const lightboxGalleries = buildLightboxGalleries([project], "es");
 const seoTitle = `${project.metaTitle} // DEFTCODE®`;
@@ -56,16 +52,16 @@ const seoDescription = project.description;
       <div class="flex items-center justify-between">
         <a
           href="/proyectos/"
-          class="group inline-flex items-center gap-2 font-mono-meta text-xs uppercase font-bold text-white/80 hover:text-[#FF4D00] transition-colors py-1 border-b border-white/30 hover:border-[#FF4D00]"
+          class="group inline-flex items-center gap-2 font-mono-meta text-xs uppercase font-bold text-white/80 hover:text-brand-orange transition-colors py-1 border-b border-white/30 hover:border-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
         >
-          <span class="transition-transform duration-200 group-hover:-translate-x-1">&larr;</span>
+          <span class="transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true">&larr;</span>
           <span>TODOS LOS PROYECTOS</span>
         </a>
       </div>
 
       <!-- Project Main Title in Archivo Black -->
       <div class="space-y-4">
-        <span class="reveal font-mono-meta text-xs uppercase tracking-widest text-[#FF4D00] font-bold block">
+        <span class="reveal font-mono-meta text-xs uppercase tracking-widest text-brand-orange font-bold block">
           // {project.client} {project.location ? `· ${project.location}` : ""}
         </span>
         <h1 data-decode-title class="reveal font-display text-4xl sm:text-6xl md:text-[6.5vw] uppercase tracking-[-0.04em] leading-[0.88] m-0 text-white">
@@ -79,7 +75,7 @@ const seoDescription = project.description;
       <!-- Metadata Strip: Category, Year, Tech Stack, Live URL -->
       <div class="border-t border-white/20 pt-6 flex flex-wrap items-center justify-between gap-4 font-mono-meta text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="bg-[#FF4D00] text-black px-3 py-1 font-bold uppercase tracking-wider">
+          <span class="bg-brand-orange text-black px-3 py-1 font-bold uppercase tracking-wider">
             {project.category}
           </span>
           <span class="border border-white/30 px-3 py-1 font-bold text-white uppercase">
@@ -97,10 +93,10 @@ const seoDescription = project.description;
             href={project.liveUrl.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="group inline-flex items-center gap-2 bg-[#FF4D00] text-black px-5 py-2.5 rounded-full border-2 border-black font-bold uppercase hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+            class="group inline-flex items-center gap-2 bg-brand-orange text-black px-5 py-2.5 rounded-full border-2 border-black font-bold uppercase hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
           >
             <span>VISITAR EN VIVO: {project.liveUrl.label}</span>
-            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="square" stroke-linejoin="miter" d="M7 17L17 7M17 7H7M17 7V17"></path>
             </svg>
           </a>
@@ -111,16 +107,16 @@ const seoDescription = project.description;
   </header>
 
   <!-- Main Hero Visual Frame (Production Screenshot) -->
-  <section class="relative bg-[#FF4D00] py-16 md:py-20 px-4 md:px-12 text-black">
+  <section class="relative bg-brand-orange py-16 md:py-20 px-4 md:px-12 text-black">
     <div class="max-w-7xl mx-auto">
       <div class="border-2 border-black bg-black text-white overflow-hidden shadow-[12px_12px_0_#000000]">
         <!-- Brutalist Window Bar -->
-        <div class="flex justify-between items-center text-xs font-mono-meta text-white/70 px-4 py-2.5 bg-black border-b-2 border-white/20">
+        <div class="flex justify-between items-center text-xs font-mono-meta text-white/75 px-4 py-2.5 bg-black border-b-2 border-white/20">
           <div class="flex items-center gap-3">
-            <span class="w-2.5 h-2.5 bg-[#FF4D00]"></span>
-            <span class="font-bold tracking-wider text-[#FF4D00]">CAPTURA // PRODUCCIÓN</span>
+            <span class="w-2.5 h-2.5 bg-brand-orange"></span>
+            <span class="font-bold tracking-wider text-brand-orange">CAPTURA // PRODUCCIÓN</span>
           </div>
-          <span class="text-[11px] font-bold text-[#FF4D00]">
+          <span class="text-[11px] font-bold text-brand-orange">
             EN VIVO
           </span>
         </div>
@@ -139,7 +135,7 @@ const seoDescription = project.description;
           </div>
         )}
 
-        <div class="flex items-center justify-between border-t border-white/20 px-6 py-3 text-xs font-mono-meta text-white/60 bg-black">
+        <div class="flex items-center justify-between border-t border-white/20 px-6 py-3 text-xs font-mono-meta text-white/75 bg-black">
           <span>{project.client}{project.location ? ` · ${project.location}` : ""}</span>
         </div>
       </div>
@@ -152,7 +148,7 @@ const seoDescription = project.description;
       
       <!-- Section Header -->
       <div class="border-b border-white/20 pb-8">
-        <span class="reveal font-mono-meta text-xs uppercase text-[#FF4D00] font-bold tracking-widest block mb-2">
+        <span class="reveal font-mono-meta text-xs uppercase text-brand-orange font-bold tracking-widest block mb-2">
           // EL DESAFÍO
         </span>
         <h2 data-decode-title class="reveal font-display text-3xl sm:text-5xl text-white uppercase tracking-tight">
@@ -171,12 +167,12 @@ const seoDescription = project.description;
       {project.contrastRows && project.contrastRows.length > 0 && (
         <div class="border-2 border-white/20 bg-white/[0.02] overflow-hidden">
           <div class="grid grid-cols-1 md:grid-cols-2 text-xs font-mono-meta uppercase font-bold tracking-wider border-b border-white/20">
-            <div class="bg-white/[0.04] text-white/70 px-6 py-3 border-b md:border-b-0 md:border-r border-white/20 flex items-center gap-2">
-              <span class="w-2 h-2 bg-white/40"></span>
+            <div class="bg-white/[0.04] text-white/75 px-6 py-3 border-b md:border-b-0 md:border-r border-white/20 flex items-center gap-2">
+              <span class="w-2 h-2 bg-white/60"></span>
               PROCESO ANTERIOR (MANUAL)
             </div>
-            <div class="bg-black text-[#FF4D00] px-6 py-3 flex items-center gap-2">
-              <span class="w-2 h-2 bg-[#FF4D00]"></span>
+            <div class="bg-black text-brand-orange px-6 py-3 flex items-center gap-2">
+              <span class="w-2 h-2 bg-brand-orange"></span>
               DESPUÉS (SOLUCIÓN DEFTCODE®)
             </div>
           </div>
@@ -185,13 +181,13 @@ const seoDescription = project.description;
             {project.contrastRows.map((row) => (
               <div class="reveal grid grid-cols-1 md:grid-cols-2 text-sm">
                 <!-- Before Col -->
-                <div class="px-6 py-4 text-white/50 bg-white/[0.02] md:border-r border-white/10 flex items-start gap-3">
-                  <span class="text-white/40 font-mono-meta font-bold">✕</span>
+                <div class="px-6 py-4 text-white/75 bg-white/[0.02] md:border-r border-white/10 flex items-start gap-3">
+                  <span class="text-white/70 font-mono-meta font-bold" aria-hidden="true">✕</span>
                   <span>{row.before}</span>
                 </div>
                 <!-- After Col -->
                 <div class="px-6 py-4 text-white/95 font-medium bg-black flex items-start gap-3">
-                  <span class="text-[#FF4D00] font-mono-meta font-bold">✓</span>
+                  <span class="text-brand-orange font-mono-meta font-bold" aria-hidden="true">✓</span>
                   <span>{row.after}</span>
                 </div>
               </div>
@@ -204,7 +200,7 @@ const seoDescription = project.description;
   </section>
 
   <!-- Technical Solution & Architectural Features -->
-  <section class="relative bg-[#FF4D00] text-black py-16 md:py-20 px-4 md:px-12">
+  <section class="relative bg-brand-orange text-black py-16 md:py-20 px-4 md:px-12">
     <div class="max-w-7xl mx-auto space-y-12">
       
       <!-- Section Header -->
@@ -230,10 +226,10 @@ const seoDescription = project.description;
             <article class="reveal border-2 border-black p-8 bg-black text-white flex flex-col justify-between shadow-[8px_8px_0_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform">
               <div>
                 <div class="flex items-center justify-between border-b border-white/20 pb-4 mb-6">
-                  <span class="font-mono-meta text-2xl font-bold text-[#FF4D00]">
+                  <span class="font-mono-meta text-2xl font-bold text-brand-orange">
                     [{String(idx + 1).padStart(2, "0")}]
                   </span>
-                  <span class="w-2.5 h-2.5 bg-[#FF4D00]"></span>
+                  <span class="w-2.5 h-2.5 bg-brand-orange"></span>
                 </div>
                 <h3 class="font-display text-2xl text-white uppercase tracking-tight mb-3">
                   {feature.title}
@@ -255,7 +251,7 @@ const seoDescription = project.description;
     <section class="relative bg-black text-white py-16 md:py-20 px-4 md:px-12">
       <div class="max-w-7xl mx-auto space-y-12">
         <div class="border-b border-white/20 pb-8">
-          <span class="reveal font-mono-meta text-xs uppercase text-[#FF4D00] font-bold tracking-widest block mb-2">
+          <span class="reveal font-mono-meta text-xs uppercase text-brand-orange font-bold tracking-widest block mb-2">
             // GALERÍA DE PANTALLAS
           </span>
           <h2 data-fit-title class="reveal font-display text-3xl sm:text-5xl text-white uppercase tracking-tight">
@@ -265,9 +261,9 @@ const seoDescription = project.description;
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8" data-stagger="90">
           {assets.gallery.map((imgItem, idx) => (
-            <div class="reveal border-2 border-white/20 bg-black overflow-hidden flex flex-col group hover:border-[#FF4D00] transition-colors">
-              <div class="flex justify-between items-center text-[11px] font-mono-meta text-white/70 px-4 py-2 bg-black border-b border-white/20">
-                <span class="font-bold text-[#FF4D00]">VISTA [{String(idx + 1).padStart(2, "0")}]</span>
+            <div class="reveal border-2 border-white/20 bg-black overflow-hidden flex flex-col group hover:border-brand-orange transition-colors">
+              <div class="flex justify-between items-center text-[11px] font-mono-meta text-white/75 px-4 py-2 bg-black border-b border-white/20">
+                <span class="font-bold text-brand-orange">VISTA [{String(idx + 1).padStart(2, "0")}]</span>
                 <span>{imgItem.captionEs || "SISTEMA ACTIVO"}</span>
               </div>
               <button
@@ -275,7 +271,7 @@ const seoDescription = project.description;
                 data-lightbox-open={project.imageKey}
                 data-lightbox-index={idx}
                 aria-label="Abrir galería de pantallas a pantalla completa"
-                class="relative block w-full text-left bg-black overflow-hidden group cursor-zoom-in"
+                class="relative block w-full text-left bg-black overflow-hidden group cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-orange"
               >
                 <Image
                   src={imgItem.src}
@@ -296,7 +292,7 @@ const seoDescription = project.description;
                 </span>
               </button>
               {imgItem.captionEs && (
-                <div class="p-4 bg-black border-t border-white/10 text-xs font-mono-meta text-white/60">
+                <div class="p-4 bg-black border-t border-white/10 text-xs font-mono-meta text-white/75">
                   {imgItem.captionEs}
                 </div>
               )}
@@ -309,7 +305,7 @@ const seoDescription = project.description;
 
   <!-- Results & Key Metrics Section -->
   {project.resultsMetrics && project.resultsMetrics.length > 0 && (
-    <section class="relative bg-[#FF4D00] text-black py-16 md:py-20 px-4 md:px-12">
+    <section class="relative bg-brand-orange text-black py-16 md:py-20 px-4 md:px-12">
       <div class="max-w-7xl mx-auto space-y-12">
         <div class="border-b-2 border-black pb-8">
           <span class="reveal font-mono-meta text-xs uppercase text-black font-bold tracking-widest block mb-2">
@@ -326,10 +322,10 @@ const seoDescription = project.description;
             <div class="reveal bg-black text-white p-6 sm:p-8 border-2 border-black flex flex-col justify-between shadow-[8px_8px_0_#000000]">
               <div>
                 <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-3">
-                  <span data-count-up class="font-display text-4xl sm:text-5xl font-bold text-[#FF4D00] tracking-tight">
+                  <span data-count-up class="font-display text-4xl sm:text-5xl font-bold text-brand-orange tracking-tight">
                     {metric.value}
                   </span>
-                  <span class="font-mono-meta text-xs uppercase text-white/60 font-bold break-words">
+                  <span class="font-mono-meta text-xs uppercase text-white/75 font-bold break-words">
                     {metric.unit}
                   </span>
                 </div>
@@ -351,12 +347,12 @@ const seoDescription = project.description;
       <!-- Prev -->
       <a
         href={`/proyectos/${prev.slug}/`}
-        class="group flex flex-col items-start gap-1 font-mono-meta text-xs text-white/70 hover:text-[#FF4D00] transition-colors"
+        class="group flex flex-col items-start gap-1 font-mono-meta text-xs text-white/75 hover:text-brand-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-sm"
       >
-        <span class="flex items-center gap-1 uppercase font-bold text-[#FF4D00]">
-          <span class="transition-transform duration-200 group-hover:-translate-x-1">&larr;</span> CASO ANTERIOR
+        <span class="flex items-center gap-1 uppercase font-bold text-brand-orange">
+          <span class="transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true">&larr;</span> CASO ANTERIOR
         </span>
-        <span class="font-display text-base sm:text-lg text-white group-hover:text-[#FF4D00] uppercase tracking-tight">
+        <span class="font-display text-base sm:text-lg text-white group-hover:text-brand-orange uppercase tracking-tight">
           {prev.title}
         </span>
       </a>
@@ -364,7 +360,7 @@ const seoDescription = project.description;
       <!-- Center Hub -->
       <a
         href="/proyectos/"
-        class="group inline-flex items-center gap-2 bg-[#FF4D00] text-black rounded-full border-2 border-black px-6 py-3 font-mono-meta text-xs uppercase font-bold hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+        class="group inline-flex items-center gap-2 bg-brand-orange text-black rounded-full border-2 border-black px-6 py-3 font-mono-meta text-xs uppercase font-bold hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
       >
         <span>VER TODOS LOS PROYECTOS</span>
         <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
@@ -373,12 +369,12 @@ const seoDescription = project.description;
       <!-- Next -->
       <a
         href={`/proyectos/${next.slug}/`}
-        class="group flex flex-col items-end gap-1 font-mono-meta text-xs text-white/70 hover:text-[#FF4D00] transition-colors text-right"
+        class="group flex flex-col items-end gap-1 font-mono-meta text-xs text-white/75 hover:text-brand-orange transition-colors text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-sm"
       >
-        <span class="flex items-center gap-1 uppercase font-bold text-[#FF4D00]">
-          SIGUIENTE CASO <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+        <span class="flex items-center gap-1 uppercase font-bold text-brand-orange">
+          SIGUIENTE CASO <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
         </span>
-        <span class="font-display text-base sm:text-lg text-white group-hover:text-[#FF4D00] uppercase tracking-tight">
+        <span class="font-display text-base sm:text-lg text-white group-hover:text-brand-orange uppercase tracking-tight">
           {next.title}
         </span>
       </a>

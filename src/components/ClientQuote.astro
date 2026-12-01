@@ -28,26 +28,26 @@ const wrapperClass = compact
      phrase is the only orange mark on the black background. -->
 <Wrapper class={wrapperClass}>
   <div class="max-w-7xl mx-auto">
-    <figure class="reveal border-l-2 border-[#FF4D00] pl-6 md:pl-10">
-      <p class="font-mono-meta text-xs uppercase font-bold tracking-widest text-[#FF4D00] mb-4 m-0">
+    <figure class="reveal border-l-2 border-brand-orange pl-6 md:pl-10">
+      <p class="font-mono-meta text-xs uppercase font-bold tracking-widest text-brand-orange mb-4 m-0">
         {clientQuote.eyebrow}
       </p>
       <blockquote class="font-sans text-xl sm:text-2xl md:text-[1.7rem] font-bold text-white leading-snug m-0">
         {quoteBefore}
-        <mark class="bg-[#FF4D00] text-black px-1">{clientQuote.highlight}</mark>
+        <mark class="bg-brand-orange text-black px-1">{clientQuote.highlight}</mark>
         {quoteAfter}
       </blockquote>
       <figcaption class="mt-6">
-        <p class="font-mono-meta text-xs uppercase font-bold tracking-widest text-[#FF4D00] m-0">
+        <p class="font-mono-meta text-xs uppercase font-bold tracking-widest text-brand-orange m-0">
           {clientQuote.author}
         </p>
-        <p class="font-mono-meta text-xs uppercase tracking-widest text-white/60 mt-1 m-0">
+        <p class="font-mono-meta text-xs uppercase tracking-widest text-white/70 mt-1 m-0">
           {clientQuote.source}
         </p>
         <p class="mt-5 mb-0">
           <a
             href={caseHref}
-            class="group inline-flex items-center gap-2 font-mono-meta text-xs font-bold text-white hover:text-[#FF4D00] uppercase tracking-wider transition-colors border-b border-white/30 hover:border-[#FF4D00] pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+            class="group inline-flex items-center gap-2 font-mono-meta text-xs font-bold text-white hover:text-brand-orange uppercase tracking-wider transition-colors border-b border-white/30 hover:border-brand-orange pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
           >
             <span>{caseLabel}</span>
             <span class="transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true">&rarr;</span>

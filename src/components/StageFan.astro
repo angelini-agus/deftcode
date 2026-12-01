@@ -6,119 +6,33 @@
  * entrance and hover that pushes the siblings apart; below 1280px the
  * same cards become a horizontal snap carousel with arrows.
  *
- * Copy is component-local (like ProjectsStack) so it does not touch
- * content.ts. Reduced motion: cards render fanned and static, no push.
+ * Reduced motion: cards render fanned and static, no push, no smooth scroll.
  */
+import { getContent } from "../lib/content";
+import type { Lang } from "../lib/types";
+
 interface Props {
   lang?: Lang;
 }
-type Lang = "es" | "en";
+
 const { lang = "es" } = Astro.props;
-
-const copy = {
-  es: {
-    eyebrow: "// GARANTÍAS Y ACOMPAÑAMIENTO",
-    title: "TE ACOMPAÑAMOS EN CADA ETAPA, CON GARANTÍAS POR ESCRITO.",
-    intro:
-      "No desaparecemos después de la entrega: el mismo equipo que escribe el código te acompaña en cada etapa con cada garantía firmada en el contrato.",
-    cta: "QUIERO MI DIAGNÓSTICO",
-    aria: "Garantías y acompañamiento en cada etapa del proyecto",
-  },
-  en: {
-    eyebrow: "// GUARANTEES & SUPPORT",
-    title: "WE'RE WITH YOU AT EVERY STAGE, WITH WRITTEN GUARANTEES.",
-    intro:
-      "We don't disappear after delivery: the same team that writes the code walks your system through every stage with every guarantee in the contract.",
-    cta: "I WANT MY DIAGNOSIS",
-    aria: "Guarantees and support at every stage of the project",
-  },
-}[lang];
-
-const STAGES = [
-  {
-    badge: lang === "en" ? "STEP 01" : "PASO 01",
-    title: lang === "en" ? "DIAGNOSIS" : "DIAGNÓSTICO",
-    description:
-      lang === "en"
-        ? "1-hour interview + 48 h report. We understand your business and tell you where money leaks."
-        : "Entrevista de 1 hora + informe en 48 h. Entendemos tu negocio y te decimos dónde se te va la plata.",
-  },
-  {
-    badge: lang === "en" ? "STEP 02" : "PASO 02",
-    title: lang === "en" ? "FREE PROTOTYPE" : "PROTOTIPO GRATIS",
-    description:
-      lang === "en"
-        ? "You see a working mockup with your data before signing. If you don't like it, you don't pay."
-        : "Ves una maqueta funcional con tus datos antes de firmar. Si no te convence, no pagás.",
-  },
-  {
-    badge: lang === "en" ? "GUARANTEE" : "GARANTÍA",
-    title: lang === "en" ? "CLOSED PRICE" : "PRECIO CERRADO",
-    description:
-      lang === "en"
-        ? "Fixed budget from day one: an upfront deposit to start and the balance on validated production delivery."
-        : "Presupuesto fijo desde el día uno: un anticipo al iniciar y el saldo contra entrega validada en producción.",
-  },
-  {
-    badge: lang === "en" ? "STEP 03" : "PASO 03",
-    title: lang === "en" ? "DEVELOPMENT" : "DESARROLLO",
-    description:
-      lang === "en"
-        ? "Weekly visible progress on a test environment. You weigh in while it gets built."
-        : "Avances semanales visibles en un entorno de prueba. Vos opinás mientras se construye.",
-  },
-  {
-    badge: lang === "en" ? "STEP 04" : "PASO 04",
-    title: lang === "en" ? "LAUNCH" : "LANZAMIENTO",
-    description:
-      lang === "en"
-        ? "Production with documentation and training for your team, on the exact date written in the contract."
-        : "Salimos a producción en la fecha firmada por contrato, con documentación y capacitación para tu equipo.",
-  },
-  {
-    badge: lang === "en" ? "GUARANTEE" : "GARANTÍA",
-    title: lang === "en" ? "FREE BUG FIXES" : "ERRORES SIN CARGO",
-    description:
-      lang === "en"
-        ? "If a bug appears after launch, we fix it for free. Plus, the code is 100% yours."
-        : "Si encontrás un error después del lanzamiento, lo arreglamos gratis. Además el código es 100% tuyo.",
-  },
-  {
-    badge: lang === "en" ? "STEP 05" : "PASO 05",
-    title: lang === "en" ? "SUPPORT" : "SOPORTE",
-    description:
-      lang === "en"
-        ? "Monthly maintenance with development hours for whatever comes after launch."
-        : "Mantenimiento mensual con horas de desarrollo para los cambios que vengan después.",
-  },
-];
-
-/* Symmetric fan transforms (mirrors the React Bits BounceCards setup). */
-const FAN = [
-  { x: -450, rotate: -9 },
-  { x: -300, rotate: -6 },
-  { x: -150, rotate: -3 },
-  { x: 0, rotate: 0 },
-  { x: 150, rotate: 3 },
-  { x: 300, rotate: 6 },
-  { x: 450, rotate: 9 },
-];
+const { stageFan } = getContent(lang);
 ---
 
 <section
   id="acompanamiento"
-  class="stage-fan relative overflow-hidden bg-[#FF4D00] text-black py-16 md:py-20 px-4 md:px-12 scroll-mt-16"
-  aria-label={copy.aria}
+  class="stage-fan relative overflow-hidden bg-brand-orange text-black py-16 md:py-20 px-4 md:px-12 scroll-mt-16"
+  aria-label={stageFan.sectionAriaLabel}
   data-stage-fan
 >
   <div class="relative z-10 mx-auto max-w-7xl">
     <!-- Header: standard section header matching Inicio/Servicios -->
     <div class="border-b-2 border-black pb-8 mb-12">
       <span class="reveal font-mono-meta text-xs uppercase text-black font-bold tracking-widest block mb-2">
-        {copy.eyebrow}
+        {stageFan.eyebrow}
       </span>
       <h2 data-fit-title class="reveal font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-[-0.04em] leading-[0.88] text-black m-0">
-        {copy.title}
+        {stageFan.title}
       </h2>
     </div>
 
@@ -126,7 +40,7 @@ const FAN = [
     <div class="stage-fan__fan mt-14 hidden xl:flex justify-center">
       <div class="stage-fan__stage relative" style="width: min(1200px, 100%); height: 480px;">
         {
-          STAGES.map((stage, i) => (
+          stageFan.stages.map((stage, i) => (
             <article
               class="stage-fan__card"
               data-fan-card={i}
@@ -136,23 +50,23 @@ const FAN = [
                 <div class="stage-fan__pop group/card flex h-full w-full flex-col justify-between p-6 text-left bg-black text-white border-2 border-black shadow-[8px_8px_0_#000000]">
                   <div>
                     <div class="flex items-center justify-between border-b border-white/20 pb-3 mb-6">
-                      <span class="font-mono-meta text-lg font-bold text-[#FF4D00]">
+                      <span class="font-mono-meta text-lg font-bold text-brand-orange">
                         [{stage.badge}]
                       </span>
-                      <span class="w-2 h-2 bg-[#FF4D00] shrink-0"></span>
+                      <span class="w-2 h-2 bg-brand-orange shrink-0"></span>
                     </div>
                     <h3 data-decode-skip class="font-display text-xl md:text-2xl uppercase tracking-[-0.03em] leading-tight mb-3 text-white m-0 origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100">
                       {stage.title}
                     </h3>
-                    <p class="font-sans text-xs sm:text-sm leading-relaxed text-white/70 mt-4 m-0">
+                    <p class="font-sans text-xs sm:text-sm leading-relaxed text-white/75 mt-4 m-0">
                       {stage.description}
                     </p>
                   </div>
                   <a
-                    href={lang === "en" ? "/en/contact/#formulario" : "/contacto/#formulario"}
+                    href={stageFan.ctaHref}
                     class="group mt-6 self-center inline-flex items-center gap-2 bg-white text-black font-mono-meta text-[11px] font-bold uppercase tracking-wider px-5 py-2.5 rounded-full border-2 border-black hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
-                    <span>{copy.cta}</span>
+                    <span>{stageFan.ctaLabel}</span>
                     <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
                       <path stroke-linecap="square" stroke-linejoin="miter" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -167,30 +81,24 @@ const FAN = [
 
     <!-- Carousel (<1280px) -->
     <div class="relative mt-12 xl:hidden">
-      <div
-        class="hidden md:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20"
-        aria-hidden="true"
-      >
+      <div class="hidden md:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20">
         <button
           type="button"
           data-fan-prev
-          class="flex h-12 w-12 items-center justify-center rounded-full bg-black text-white shadow-lg transition-all hover:scale-105 active:scale-95"
-          aria-label={lang === "en" ? "Previous stages" : "Etapas anteriores"}
+          class="flex h-12 w-12 items-center justify-center rounded-full bg-black text-white shadow-lg transition-all hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          aria-label={stageFan.prevAriaLabel}
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
             <path stroke-linecap="square" stroke-linejoin="miter" d="M15 5l-7 7 7 7" />
           </svg>
         </button>
       </div>
-      <div
-        class="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20"
-        aria-hidden="true"
-      >
+      <div class="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20">
         <button
           type="button"
           data-fan-next
-          class="flex h-12 w-12 items-center justify-center rounded-full bg-black text-white shadow-lg transition-all hover:scale-105 active:scale-95"
-          aria-label={lang === "en" ? "Next stages" : "Siguientes etapas"}
+          class="flex h-12 w-12 items-center justify-center rounded-full bg-black text-white shadow-lg transition-all hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          aria-label={stageFan.nextAriaLabel}
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
             <path stroke-linecap="square" stroke-linejoin="miter" d="M9 5l7 7-7 7" />
@@ -204,23 +112,23 @@ const FAN = [
         style="scrollbar-width: none;"
       >
         {
-          STAGES.map((stage) => (
+          stageFan.stages.map((stage) => (
             <article
               data-fan-slide
               class="group/card relative flex w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 snap-start flex-col justify-between p-6 md:p-8 text-left bg-black text-white border-2 border-black shadow-[8px_8px_0_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform"
             >
               <div>
                 <div class="flex items-center justify-between border-b border-white/20 pb-3 mb-6">
-                  <span class="font-mono-meta text-lg sm:text-xl font-bold text-[#FF4D00]">
+                  <span class="font-mono-meta text-lg sm:text-xl font-bold text-brand-orange">
                     [{stage.badge}]
                   </span>
-                  <span class="w-2 h-2 bg-[#FF4D00] shrink-0"></span>
+                  <span class="w-2 h-2 bg-brand-orange shrink-0"></span>
                 </div>
                 <h3 data-decode-skip class="font-display text-xl md:text-2xl uppercase tracking-[-0.03em] leading-tight mb-3 text-white m-0 origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100">
                   {stage.title}
                 </h3>
               </div>
-              <p class="font-sans text-xs sm:text-sm leading-relaxed mt-4 text-white/70 mb-0">
+              <p class="font-sans text-xs sm:text-sm leading-relaxed mt-4 text-white/75 mb-0">
                 {stage.description}
               </p>
             </article>
@@ -320,7 +228,7 @@ const FAN = [
       if (!track) return;
       const card = track.querySelector<HTMLElement>("[data-fan-slide]");
       const stepW = card ? card.offsetWidth + 24 : 300;
-      track.scrollBy({ left: dir * stepW, behavior: "smooth" });
+      track.scrollBy({ left: dir * stepW, behavior: reduceMotion ? "auto" : "smooth" });
     };
     prev?.addEventListener("click", () => scrollCards(-1));
     next?.addEventListener("click", () => scrollCards(1));
