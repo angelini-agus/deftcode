@@ -28,11 +28,11 @@ const basePath = "/servicios/";
 ---
 
 <BaseLayout lang={lang} title={seoTitle} description={service.description}>
-  <main>
+  <div>
     <!-- Detail hero -->
-    <section class="relative bg-black text-white py-16 md:py-24 px-4 md:px-12">
+    <section class="relative bg-black text-white pt-28 pb-16 md:py-24 px-4 md:px-12">
       <div class="max-w-7xl mx-auto">
-        <p class="font-mono-meta text-xs md:text-sm font-bold uppercase text-[#FF4D00] tracking-widest m-0">
+        <p class="font-mono-meta text-xs md:text-sm font-bold uppercase text-brand-orange tracking-widest m-0">
           {service.kicker}
         </p>
         <h1 data-decode-title class="reveal svc-hero-title font-display text-4xl sm:text-6xl md:text-[6.5vw] uppercase tracking-[-0.04em] leading-[0.9] text-white mt-4 md:mt-6 m-0">
@@ -54,7 +54,7 @@ const basePath = "/servicios/";
     </section>
 
     <!-- Modules -->
-    <section class="relative bg-[#FF4D00] text-black py-20 md:py-24 px-4 md:px-12">
+    <section class="relative bg-brand-orange text-black py-20 md:py-24 px-4 md:px-12">
       <div class="max-w-7xl mx-auto grid gap-6 md:gap-8 md:grid-cols-2 items-start">
         {
           service.modules.map((module) => (
@@ -79,7 +79,7 @@ const basePath = "/servicios/";
     <section class="relative bg-black text-white py-20 md:py-24 px-4 md:px-12">
       <div class="max-w-7xl mx-auto grid gap-12 md:gap-10 md:grid-cols-2">
         <div>
-          <h2 data-decode-skip class="font-mono-meta text-xs md:text-sm font-bold uppercase text-[#FF4D00] tracking-widest m-0">
+          <h2 data-decode-skip class="font-mono-meta text-xs md:text-sm font-bold uppercase text-brand-orange tracking-widest m-0">
             PARA QUIÉN
           </h2>
           <p class="font-sans text-base md:text-lg text-white/80 leading-relaxed mt-4 m-0">
@@ -87,14 +87,14 @@ const basePath = "/servicios/";
           </p>
         </div>
         <div>
-          <h2 data-decode-skip class="font-mono-meta text-xs md:text-sm font-bold uppercase text-[#FF4D00] tracking-widest m-0">
+          <h2 data-decode-skip class="font-mono-meta text-xs md:text-sm font-bold uppercase text-brand-orange tracking-widest m-0">
             POR QUÉ RENTA
           </h2>
           <ul class="mt-4 m-0 p-0 list-none">
             {
               service.value.map((item, i) => (
                 <li class="flex items-start gap-3 border-t border-white/20 py-4 first:border-t-0">
-                  <span class="font-mono-meta text-sm font-bold text-[#FF4D00] shrink-0">( 0{i + 1} )</span>
+                  <span class="font-mono-meta text-sm font-bold text-brand-orange shrink-0">( 0{i + 1} )</span>
                   <span class="font-sans text-base md:text-lg text-white/80 leading-relaxed">{item}</span>
                 </li>
               ))
@@ -107,7 +107,7 @@ const basePath = "/servicios/";
     <!-- Other services -->
     <section class="bg-black text-white py-14 md:py-16 px-4 md:px-12">
       <div class="max-w-7xl mx-auto">
-        <h2 data-decode-skip class="font-mono-meta text-xs md:text-sm font-bold uppercase text-[#FF4D00] tracking-widest m-0 mb-6">
+        <h2 data-decode-skip class="font-mono-meta text-xs md:text-sm font-bold uppercase text-brand-orange tracking-widest m-0 mb-6">
           MÁS SERVICIOS
         </h2>
         <div class="border-t border-white/20">
@@ -115,13 +115,13 @@ const basePath = "/servicios/";
             others.map((item) => (
               <a
                 href={`${basePath}${item.slug}/`}
-                class="group flex items-center justify-between gap-4 py-5 border-b border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+                class="group flex items-center justify-between gap-4 py-5 border-b border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
               >
-                <span class="font-display text-xl md:text-3xl uppercase tracking-[-0.03em] text-white group-hover:text-[#FF4D00] transition-colors duration-200">
+                <span class="font-display text-xl md:text-3xl uppercase tracking-[-0.03em] text-white group-hover:text-brand-orange transition-colors duration-200">
                   {item.title}
                 </span>
                 <svg
-                  class="w-5 h-5 md:w-6 md:h-6 text-[#FF4D00] transition-transform duration-300 group-hover:translate-x-1"
+                  class="w-5 h-5 md:w-6 md:h-6 text-brand-orange transition-transform duration-300 group-hover:translate-x-1"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -138,5 +138,5 @@ const basePath = "/servicios/";
     </section>
 
     <CtaSection lang={lang} />
-  </main>
+  </div>
 </BaseLayout>

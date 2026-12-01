@@ -14,8 +14,8 @@ const { pages } = getContent(lang);
   title={pages.servicios.title}
   description={pages.servicios.description}
 >
-  <main>
-    <ServicesList lang={lang} />
+  <div>
+    <ServicesList lang={lang} headingTag="h1" />
     <CtaSection lang={lang} />
-  </main>
+  </div>
 </BaseLayout>

@@ -4,6 +4,7 @@ import Footer from "../components/Footer.astro";
 import Preloader from "../components/Preloader.astro";
 import Analytics from "@vercel/analytics/astro";
 import { getContent } from "../lib/content";
+import { getAlternatePaths } from "../lib/routes";
 import type { Lang } from "../lib/types";
 import "../styles/global.css";
 import archivoVariableWoff2 from "@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url";
@@ -17,11 +18,14 @@ interface Props {
   lang?: Lang;
   /** Ad landing mode (/diagnostico): no menu, no footer links (§7). */
   minimal?: boolean;
+  /** Emit noindex, nofollow and omit hreflang alternates (e.g. 404). */
+  noindex?: boolean;
 }
 
 const {
   lang = "es",
   minimal = false,
+  noindex = false,
   title: titleProp,
   description: descProp,
   ogImage: ogImageProp,
@@ -35,27 +39,15 @@ const ogImage = ogImageProp ?? content.siteMeta.ogImage;
 
 const siteOrigin = Astro.site ?? new URL(content.siteMeta.siteUrl);
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const canonical = canonicalProp ?? new URL(pathname, siteOrigin).href;
+const canonical = canonicalProp
+  ? new URL(canonicalProp, siteOrigin).href
+  : new URL(pathname, siteOrigin).href;
 const ogImageUrl = new URL(ogImage, siteOrigin).href;
 
-// Hreflang alternates computation
-let cleanPath = pathname.replace(/^\/en(\/|$)/, "/");
-let esPath = cleanPath;
-if (esPath.startsWith("/about/")) esPath = esPath.replace("/about/", "/nosotros/");
-if (esPath.startsWith("/projects/")) esPath = esPath.replace("/projects/", "/proyectos/");
-if (esPath.startsWith("/contact/")) esPath = esPath.replace("/contact/", "/contacto/");
-if (esPath.startsWith("/privacy/")) esPath = esPath.replace("/privacy/", "/privacidad/");
-if (esPath.startsWith("/services/")) esPath = esPath.replace("/services/", "/servicios/");
-
-let enPath = esPath;
-if (enPath.startsWith("/nosotros/")) enPath = enPath.replace("/nosotros/", "/about/");
-if (enPath.startsWith("/proyectos/")) enPath = enPath.replace("/proyectos/", "/projects/");
-if (enPath.startsWith("/contacto/")) enPath = enPath.replace("/contacto/", "/contact/");
-if (enPath.startsWith("/privacidad/")) enPath = enPath.replace("/privacidad/", "/privacy/");
-if (enPath.startsWith("/servicios/")) enPath = enPath.replace("/servicios/", "/services/");
-
-const esUrl = new URL(esPath, siteOrigin).href;
-const enUrl = new URL(`/en${enPath === "/" ? "/" : enPath}`, siteOrigin).href;
+// Hreflang alternates computation (shared with Navbar switcher)
+const alternates = getAlternatePaths(pathname);
+const esUrl = new URL(alternates.es, siteOrigin).href;
+const enUrl = new URL(alternates.en, siteOrigin).href;
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -70,14 +62,14 @@ const organizationSchema = {
     addressCountry: "AR",
   },
   sameAs: [
-    "https://github.com/angelini-agus",
-    "https://github.com/francocus",
+    "https://www.linkedin.com/company/deftcode-ar/",
+    "https://www.instagram.com/deftcode.ar/",
   ],
 };
 ---
 
 <!doctype html>
-<html lang={lang} class="scroll-smooth bg-[#FF4D00]" data-intro={minimal ? "off" : "auto"}>
+<html lang={lang} class="scroll-smooth bg-brand-orange" data-intro={minimal ? "off" : "auto"}>
   <head>
     <script is:inline>document.documentElement.classList.add("js");</script>
     <script is:inline>
@@ -150,12 +142,18 @@ const organizationSchema = {
     <link rel="preload" as="font" type="font/woff2" href={archivoVariableWoff2} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={archivoBlackWoff2} crossorigin />
 
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
     <link rel="canonical" href={canonical} />
 
     <!-- Hreflang Alternates (Google Multi-language SEO) -->
-    <link rel="alternate" hreflang="es" href={esUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="es" href={esUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={esUrl} />
+      </>
+    )}
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
@@ -181,7 +179,7 @@ const organizationSchema = {
     <!-- Analytics -->
     <Analytics />
   </head>
-  <body class="bg-[#FF4D00] text-black min-h-screen flex flex-col font-sans selection:bg-black selection:text-[#FF4D00]">
+  <body class="bg-brand-orange text-black min-h-screen flex flex-col font-sans selection:bg-black selection:text-brand-orange">
     {!minimal && <Navbar lang={lang} />}
     {!minimal && <Preloader lang={lang} />}
     <main class="flex-grow">

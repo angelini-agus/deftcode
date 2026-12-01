@@ -46,7 +46,7 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
 
   <!-- Orange word copy: screen-anchored, centered, emerges from darkness. -->
   <div class="absolute inset-0 flex items-center justify-center">
-    <span data-preloader-word-orange class="preloader-word text-[#FF4D00]">DEFTCODE®</span>
+    <span data-preloader-word-orange class="preloader-word text-brand-orange">DEFTCODE®</span>
   </div>
 
   <!-- Orange curtain: rises from the bottom carrying its own clipped BLACK
@@ -54,7 +54,7 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
        the curtain, so the black word stays screen-anchored while the
        curtain's top edge crosses the centered word — orange above the
        edge, black below it, exact sync. -->
-  <div data-preloader-curtain class="preloader-curtain absolute inset-0 overflow-hidden bg-[#FF4D00]">
+  <div data-preloader-curtain class="preloader-curtain absolute inset-0 overflow-hidden bg-brand-orange">
     <div
       data-preloader-curtain-inner
       class="preloader-curtain-inner absolute inset-0 flex items-center justify-center"
@@ -132,7 +132,7 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
      dedicated gate (not .intro-run) lets the master drop the inline styles
      at ~2.52s while the hero entrance still needs its own hidden states. */
   html.intro-nav .site-nav .navbar-brand-logo,
-  html.intro-nav .site-nav nav[aria-label="Main Navigation"],
+  html.intro-nav .site-nav [data-nav-pill],
   html.intro-nav .site-nav .nav-shell > div:last-child {
     opacity: 0;
     transform: translateY(-25px);
@@ -151,7 +151,7 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
   // Navbar entrance targets (every non-minimal page renders the navbar).
   const navGroups = [
     document.querySelector<HTMLElement>(".site-nav .navbar-brand-logo"),
-    document.querySelector<HTMLElement>('.site-nav nav[aria-label="Main Navigation"]'),
+    document.querySelector<HTMLElement>(".site-nav [data-nav-pill]"),
     document.querySelector<HTMLElement>(".site-nav .nav-shell > div:last-child"),
   ].filter((el): el is HTMLElement => Boolean(el));
 
