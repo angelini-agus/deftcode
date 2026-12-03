@@ -2,7 +2,6 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageBanner from "../../components/PageBanner.astro";
 import ContactFormSection from "../../components/ContactFormSection.astro";
-import FaqSection from "../../components/FaqSection.astro";
 import { getContent } from "../../lib/content";
 
 const content = getContent("en");
@@ -13,13 +12,16 @@ const page = content.pages.contacto;
   lang="en"
   title={page.title}
   description={page.description}
+  breadcrumbs={[
+    { name: "Home", url: "/en/" },
+    { name: "Contact", url: "/en/contact/" },
+  ]}
 >
-  <PageBanner lang="en" heroLike
+  <PageBanner
+    lang="en"
+    heroLike
     title={page.h1}
     intro={page.intro}
-    ctaLabel="Get my free diagnosis"
-    ctaHref="#formulario"
   />
   <ContactFormSection lang="en" />
-  <FaqSection lang="en" />
 </BaseLayout>

@@ -9,6 +9,7 @@ interface Props {
 
 const { lang = "es", headingTag = "h2" } = Astro.props;
 const HeadingTag = headingTag;
+const ItemHeadingTag = headingTag === "h1" ? "h2" : "h3";
 const { servicesHome } = getContent(lang);
 const sectionId = lang === "en" ? "services" : "servicios";
 const basePath = lang === "en" ? "/en/services/" : "/servicios/";
@@ -40,18 +41,18 @@ const basePath = lang === "en" ? "/en/services/" : "/servicios/";
                     href={`${basePath}${item.slug}/`}
                     class="group inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
                   >
-                    <h3 class="font-display text-3xl sm:text-5xl md:text-[6.5cqw] lg:text-[4.7cqw] uppercase tracking-[-0.04em] leading-[0.85] text-white group-hover:text-brand-orange transition-colors duration-200 m-0">
+                    <ItemHeadingTag class="font-display text-3xl sm:text-5xl md:text-[6.5cqw] lg:text-[4.7cqw] uppercase tracking-[-0.04em] leading-[0.85] text-white group-hover:text-brand-orange transition-colors duration-200 m-0">
                       {item.title}
-                    </h3>
+                    </ItemHeadingTag>
                   </a>
                 ) : (
                   <a
                     href={item.buttonHref}
                     class="group inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
                   >
-                    <h3 class="font-display text-3xl sm:text-5xl md:text-[6.5cqw] lg:text-[4.7cqw] uppercase tracking-[-0.04em] leading-[0.85] text-white group-hover:text-brand-orange transition-colors duration-200 m-0">
+                    <ItemHeadingTag class="font-display text-3xl sm:text-5xl md:text-[6.5cqw] lg:text-[4.7cqw] uppercase tracking-[-0.04em] leading-[0.85] text-white group-hover:text-brand-orange transition-colors duration-200 m-0">
                       {item.title}
-                    </h3>
+                    </ItemHeadingTag>
                   </a>
                 )}
 

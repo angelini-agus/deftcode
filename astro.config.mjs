@@ -13,7 +13,18 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes("/diagnostico/"),
+      i18n: {
+        defaultLocale: "es",
+        locales: {
+          es: "es-AR",
+          en: "en-US",
+        },
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

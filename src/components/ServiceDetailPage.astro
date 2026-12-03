@@ -12,7 +12,31 @@ interface Props {
 const { lang, service, others } = Astro.props;
 const isEn = lang === "en";
 const seoTitle = `${service.metaTitle} // DEFTCODE®`;
+const seoDescription = service.metaDescription ?? service.description;
 const basePath = isEn ? "/en/services/" : "/servicios/";
+const serviceUrl = `https://deftcode.com.ar${basePath}${service.slug}/`;
+
+const serviceSchema = {
+  "@type": "Service",
+  name: service.metaTitle,
+  description: seoDescription,
+  serviceType: service.metaTitle,
+  provider: { "@id": "https://deftcode.com.ar/#organization" },
+  areaServed: ["Argentina", "Latin America", "United States", "Europe"],
+  url: serviceUrl,
+};
+
+const breadcrumbs = isEn
+  ? [
+      { name: "Home", url: "/en/" },
+      { name: "Services", url: "/en/services/" },
+      { name: service.metaTitle, url: `/en/services/${service.slug}/` },
+    ]
+  : [
+      { name: "Inicio", url: "/" },
+      { name: "Servicios", url: "/servicios/" },
+      { name: service.metaTitle, url: `/servicios/${service.slug}/` },
+    ];
 
 const labels = isEn
   ? {
@@ -37,7 +61,13 @@ const labels = isEn
 const modulesHeading = service.modulesHeading ?? labels.modulesDefaultHeading;
 ---
 
-<BaseLayout lang={lang} title={seoTitle} description={service.description}>
+<BaseLayout
+  lang={lang}
+  title={seoTitle}
+  description={seoDescription}
+  jsonLd={serviceSchema}
+  breadcrumbs={breadcrumbs}
+>
   <div>
     <!-- Detail hero -->
     <section class="relative bg-black text-white pt-32 pb-16 md:pt-36 md:pb-24 px-4 md:px-12">
@@ -81,12 +111,12 @@ const modulesHeading = service.modulesHeading ?? labels.modulesDefaultHeading;
                 {service.paths.map((path) => (
                   <article class="reveal flex flex-col justify-between bg-black text-white border-2 border-black shadow-[8px_8px_0_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform p-6 md:p-8">
                     <div>
-                      <h2
+                      <h3
                         data-decode-skip
                         class="font-display text-2xl sm:text-3xl uppercase tracking-[-0.03em] leading-[0.95] text-white m-0"
                       >
                         {path.title}
-                      </h2>
+                      </h3>
                       <p class="font-sans text-sm sm:text-base text-white/75 leading-relaxed mt-3 mb-0">
                         {path.description}
                       </p>
@@ -173,12 +203,12 @@ const modulesHeading = service.modulesHeading ?? labels.modulesDefaultHeading;
                     class="svc-mod-panel"
                   >
                     <div class="flex items-center justify-between gap-4 border-b border-white/15 pb-4">
-                      <h2
+                      <h3
                         data-decode-skip
                         class="font-display text-2xl sm:text-3xl uppercase tracking-[-0.03em] leading-[0.95] text-white m-0"
                       >
                         {module.heading}
-                      </h2>
+                      </h3>
                       <span class="font-mono-meta text-xs font-bold text-white/50 shrink-0">
                         {String(idx + 1).padStart(2, "0")} / {String(service.modules.length).padStart(2, "0")}
                       </span>

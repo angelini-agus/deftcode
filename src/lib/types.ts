@@ -42,6 +42,8 @@ export interface ServiceItem {
   title: string;
   /** Short human-readable name used as "<metaTitle> // DEFTCODE®". */
   metaTitle: string;
+  /** Optional SEO meta description (140-160 chars) decoupled from visible card copy. */
+  metaDescription?: string;
   description: string;
   kicker: string;
   intro: string;
@@ -97,6 +99,8 @@ export interface ProjectItem {
   title: string;
   /** Short human-readable name used as "<metaTitle> // DEFTCODE®". */
   metaTitle: string;
+  /** Optional SEO meta description (140-160 chars) decoupled from visible card copy. */
+  metaDescription?: string;
   client?: string;
   location?: string;
   category: string;
@@ -122,13 +126,11 @@ export interface ProjectItem {
   resultsMetrics?: CaseStudyMetric[];
 }
 
-/** §3.4 problem cards; ?problema=<key> preselects the form's problem field. */
+/** §3.4 problem checklist items. */
 export interface ProblemCard {
   key: string;
   title: string;
   description: string;
-  buttonLabel: string;
-  buttonHref: string;
 }
 
 export interface ProblemsContent {
@@ -136,7 +138,6 @@ export interface ProblemsContent {
   title: string;
   intro: string;
   cards: ProblemCard[];
-  closingText: string;
   /** Live counter chip template; {n} is the checked count. */
   counterLabel: string;
   ctaLabel: string;
@@ -146,17 +147,16 @@ export interface ProblemsContent {
 export interface FeaturedCaseContent {
   eyebrow: string;
   title: string;
-  description: string;
   stats: string[];
-  calcCtaLabel: string;
-  calcCtaHref: string;
-  caseCtaLabel: string;
 }
 
 export interface TeamMember {
   name: string;
   role: string;
+  /** Compact 1-line specialty shown in Home's TeamTeaser. */
+  focus?: string;
   bio: string;
+  photoKey?: string;
   github?: string;
   linkedin?: string;
 }
@@ -171,10 +171,7 @@ export interface WorkStep {
 export interface ProcessContent {
   eyebrow: string;
   title: string;
-  intro: string;
   steps: WorkStep[];
-  ctaLabel?: string;
-  ctaHref?: string;
 }
 
 export interface StageFanItem {
@@ -186,9 +183,6 @@ export interface StageFanItem {
 export interface StageFanContent {
   eyebrow: string;
   title: string;
-  intro: string;
-  ctaLabel: string;
-  ctaHref: string;
   sectionAriaLabel: string;
   prevAriaLabel: string;
   nextAriaLabel: string;
@@ -232,14 +226,12 @@ export interface PageContent {
 }
 
 export interface CtaContent {
-  kicker: string;
   heading: string;
   /** Pre-split heading lines for the fit-to-width CTA heading. */
   headingLines?: [string, string];
   subheading: string;
   buttonLabel: string;
   buttonHref: string;
-  emailLabel: string;
 }
 
 export interface HeroContent {
@@ -274,11 +266,7 @@ export interface ComparisonColumn {
 }
 
 export interface ComparisonContent {
-  eyebrow: string;
-  title: string;
-  intro: string;
   axes: string[];
-  switchLabel?: string;
   columns: ComparisonColumn[];
   ctaLabel: string;
   ctaHref: string;
@@ -294,7 +282,6 @@ export interface ContactFormContent {
   emailPlaceholder: string;
   phoneLabel: string;
   phonePlaceholder: string;
-  problemSelectedPrefix: string;
   submitLabel: string;
   microcopy: string;
   successTitlePrefix: string;

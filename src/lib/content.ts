@@ -27,9 +27,9 @@ import type {
 // ==========================================
 
 const esSiteMeta: SiteMeta = {
-  title: "Software a medida // DEFTCODE®",
+  title: "Software a Medida, ERP y CRM en Argentina // DEFTCODE®",
   description:
-    "Sistemas, CRM y ERP a medida en 3 a 6 semanas y a precio cerrado. Pedí tu diagnóstico gratis y mirá tu prototipo antes de firmar.",
+    "Desarrollamos sistemas ERP, CRM y automatización con IA a medida en 3 a 6 semanas y precio cerrado. Pedí tu diagnóstico gratis y prototipo hoy.",
   siteUrl: "https://deftcode.com.ar",
   ogImage: "/og-deftcode.png",
   author: "DEFTCODE®",
@@ -48,61 +48,61 @@ const esNavLinks: NavLink[] = [
 
 const esPages: Record<string, PageContent> = {
   home: {
-    title: "Software a medida // DEFTCODE®",
+    title: "Software a Medida, ERP y CRM en Argentina // DEFTCODE®",
     description:
-      "Sistemas, CRM y ERP a medida en 3 a 6 semanas y a precio cerrado. Pedí tu diagnóstico gratis y mirá tu prototipo antes de firmar.",
+      "Desarrollamos sistemas ERP, CRM y automatización con IA a medida en 3 a 6 semanas y precio cerrado. Pedí tu diagnóstico gratis y prototipo hoy.",
     eyebrow: "ROSARIO, ARGENTINA",
     h1: "TU SISTEMA A MEDIDA",
   },
   nosotros: {
-    title: "Nosotros // DEFTCODE®",
+    title: "Nosotros: Estudio de Software en Rosario // DEFTCODE®",
     description:
-      "Conocé a Agustín y Franco, el método de diagnóstico gratis y las garantías por escrito con las que trabajamos.",
+      "Conocé a Agustín Angelini y Franco Cuscianna, ingenieros de software en Rosario. Diagnóstico gratis, prototipo funcional y garantías por contrato.",
     eyebrow: "NOSOTROS",
     h1: "SOMOS LOS QUE ESCRIBEN EL CÓDIGO. Y LOS QUE FIRMAMOS LA FECHA DE ENTREGA.",
     intro:
       "Somos gente de sistemas que entiende de negocios. Primero entendemos cómo trabajás, después te mostramos un prototipo y recién ahí firmás. Entregamos en semanas, no en semestres.",
   },
   proyectos: {
-    title: "Proyectos // DEFTCODE®",
+    title: "Proyectos: Casos Reales de ERP, CRM y Web // DEFTCODE®",
     description:
-      "Mirá qué ahorró, ordenó y vendió cada sistema que construimos: ERP, CRM, landings y portales en producción.",
+      "Casos reales de software a medida en producción: sistemas ERP, CRM, portales de salud y landings con ahorros comprobados para PyMEs de Argentina.",
     eyebrow: "CASOS REALES",
     h1: "SOFTWARE REAL QUE AHORRA PLATA Y TIEMPO, CON NÚMEROS.",
     intro:
       "Cada caso muestra qué problema tenía el cliente, cuánto tardamos y qué cambió. Los tuyos pueden empezar con un diagnóstico gratis.",
   },
   servicios: {
-    title: "Servicios // DEFTCODE®",
+    title: "Servicios: ERP, CRM, Landings e IA a Medida // DEFTCODE®",
     description:
-      "Siempre empezamos con un diagnóstico gratis. Después elegís qué construir, con precio cerrado y fecha en el contrato.",
+      "Desarrollo de software a medida para PyMEs: sistemas ERP, CRM de ventas, landing pages rápidas y automatización con IA. Precio cerrado y fecha fija.",
     eyebrow: "SERVICIOS",
     h1: "SISTEMAS A MEDIDA QUE REEMPLAZAN TUS PLANILLAS EN 3 A 6 SEMANAS.",
     intro:
       "Siempre empezamos con un diagnóstico gratis. Después elegís qué construir, con precio cerrado y fecha en el contrato.",
   },
   contacto: {
-    title: "Contacto // DEFTCODE®",
+    title: "Contacto: Diagnóstico y Prototipo Gratis // DEFTCODE®",
     description:
-      "Entrevista de 1 hora, informe en 48 h y prototipo gratis. Sin compromiso. Pedilo ahora.",
+      "Pedí tu diagnóstico gratuito en 48 horas: entrevista de 1 hora, informe de ahorro y prototipo funcional de tu sistema a medida antes de firmar.",
     eyebrow: "DIAGNÓSTICO GRATIS",
     h1: "DESCUBRÍ CUÁNTO TE CUESTAN HOY TUS PLANILLAS. DIAGNÓSTICO GRATIS EN 48 HORAS.",
     intro:
       "Una entrevista de 1 hora sobre tu negocio y un informe con qué procesos te hacen perder plata y cuánto ahorrarías. El informe es tuyo aunque no trabajemos juntos.",
   },
   diagnostico: {
-    title: "Diagnóstico // DEFTCODE®",
+    title: "Diagnóstico Gratis de Procesos y Software // DEFTCODE®",
     description:
-      "Entrevista de 1 hora, informe en 48 h y prototipo gratis. Sin compromiso. Pedilo ahora.",
+      "Descubrí cuánto te cuestan tus planillas hoy: entrevista de 1 hora, informe de ahorro en 48 horas y prototipo funcional gratis, sin compromiso.",
     eyebrow: "DIAGNÓSTICO GRATIS",
     h1: "DESCUBRÍ CUÁNTO TE CUESTAN HOY TUS PLANILLAS. DIAGNÓSTICO GRATIS EN 48 HORAS.",
     intro:
       "Una entrevista de 1 hora sobre tu negocio y un informe con qué procesos te hacen perder plata y cuánto ahorrarías. El informe es tuyo aunque no trabajemos juntos.",
   },
   privacidad: {
-    title: "Privacidad // DEFTCODE®",
+    title: "Política de Privacidad y Datos Personales // DEFTCODE®",
     description:
-      "Compromiso de privacidad de DEFTCODE®: sin cookies invasivas de terceros, analítica anónima y respeto total por tus datos personales.",
+      "Política de privacidad de DEFTCODE®: cumplimiento de la Ley 25.326 en Argentina, cero cookies de rastreo, analítica anónima y protección de datos.",
     eyebrow: "LEGAL & COMPLIANCE",
     h1: "PRIVACIDAD TRANSPARENTE.",
   },
@@ -159,7 +159,9 @@ const esServices: ServiceItem[] = [
     slug: "sistemas-gestion-erp",
     index: "01",
     title: "SISTEMAS DE GESTIÓN ERP",
-    metaTitle: "Sistemas de gestión ERP",
+    metaTitle: "Sistemas de Gestión ERP a Medida para PyMEs",
+    metaDescription:
+      "Desarrollo de sistemas ERP a medida en Argentina: control en campo con GPS y QR, stock, compras, facturación AFIP/ARCA y cuentas corrientes en vivo.",
     description:
       "Sistemas de gestión a medida: operación en campo con GPS y QR, stock, facturación y cuentas corrientes en un solo panel. ERP de nicho sin configuraciones eternas.",
     kicker: "OPERACIÓN → FACTURACIÓN, EN UNA PANTALLA",
@@ -279,7 +281,9 @@ const esServices: ServiceItem[] = [
     slug: "sistemas-gestion-ventas",
     index: "02",
     title: "SISTEMAS DE GESTIÓN DE VENTAS",
-    metaTitle: "Sistemas de gestión de ventas",
+    metaTitle: "CRM a Medida y Sistemas de Gestión de Ventas",
+    metaDescription:
+      "CRM y software comercial a medida para PyMEs: embudo de ventas, turnos, cotizadores en minutos y portales B2B conectados a WhatsApp sin licencias.",
     description:
       "Turnos, agendas, cotizadores y portales B2B: la cadena comercial completa, de la primera consulta al pedido directo, sin trabajo manual de por medio.",
     kicker: "AGENDA Y COTIZACIÓN SIN BACHES",
@@ -397,7 +401,9 @@ const esServices: ServiceItem[] = [
     slug: "landing-pages",
     index: "03",
     title: "LANDING PAGES",
-    metaTitle: "Landings",
+    metaTitle: "Landing Pages Rápidas con SEO Técnico y Ads",
+    metaDescription:
+      "Diseño y desarrollo de landing pages rápidas con código propio, SEO técnico y foco en conversión para Google Ads y Meta Ads. Sin alquiler mensual.",
     description:
       "Landings que cargan rápido, con SEO técnico y código propio.",
     kicker: "TU PRIMER PUNTO DE VENTA DIGITAL",
@@ -515,7 +521,9 @@ const esServices: ServiceItem[] = [
     slug: "automatizacion-ia",
     index: "04",
     title: "AUTOMATIZACIÓN CON IA",
-    metaTitle: "Automatización con IA",
+    metaTitle: "Automatización con IA e Integraciones API",
+    metaDescription:
+      "Automatización de procesos con IA e integraciones API: conectamos tu tienda online, ERP, CRM, WhatsApp y AFIP/ARCA para eliminar la doble carga.",
     description:
       "Integraciones a medida y automatizaciones con IA: que tu eCommerce, el ERP, el CRM y WhatsApp hablen entre sí, solos.",
     kicker: "SISTEMAS QUE HABLAN ENTRE SÍ",
@@ -636,7 +644,9 @@ const esProjects: ProjectItem[] = [
     imageKey: "empresa-limpieza",
     slug: "empresa-limpieza-rosario",
     title: "DE PLANILLAS A UN SISTEMA QUE AHORRA $2.8M ARS POR MES",
-    metaTitle: "Sistema de gestión para limpieza",
+    metaTitle: "ERP para Empresa de Limpieza en Rosario",
+    metaDescription:
+      "Caso real en Rosario: ERP a medida con fichada por GPS y QR en 30+ edificios, liquidación automática de sueldos y ahorro de $2.8M ARS por mes.",
     client: "SERVICETRACK // AZ SERVICIOS DE LIMPIEZA",
     plazo: "[COMPLETAR: semanas]",
     location: "Rosario, Santa Fe",
@@ -719,7 +729,9 @@ const esProjects: ProjectItem[] = [
     imageKey: "gestion-legal",
     slug: "gestion-legal-estudio",
     title: "DOS PAÍSES, UN SOLO SISTEMA, CERO PLAZOS VENCIDOS",
-    metaTitle: "Sistema de gestión legal",
+    metaTitle: "Software de Gestión Legal e IA Jurídica",
+    metaDescription:
+      "Sistema de gestión legal en la nube para Argentina y Paraguay: expedientes, vencimientos, honorarios multimoneda y verificación de leyes con IA.",
     client: "LEGALDESK // ESTUDIO JURÍDICO INTERNACIONAL",
     plazo: "[COMPLETAR: semanas]",
     location: "Argentina y Paraguay",
@@ -802,7 +814,9 @@ const esProjects: ProjectItem[] = [
     imageKey: "sistema-pediatrico",
     slug: "sistema-clinica-pediatrica",
     title: "HISTORIA CLÍNICA Y TURNOS SIN PAPELES, CONFORME A LA LEY 26.529",
-    metaTitle: "Sistema para clínica pediátrica",
+    metaTitle: "Sistema ERP e Historia Clínica Pediátrica",
+    metaDescription:
+      "Historia clínica electrónica conforme a la Ley 26.529, portal de turnos online para familias, panel médico y recetas en PDF para clínica pediátrica.",
     client: "PEDIATRICCARE // CLÍNICA PEDIÁTRICA",
     plazo: "[COMPLETAR: semanas]",
     location: "Pueblo Esther, Santa Fe",
@@ -885,7 +899,9 @@ const esProjects: ProjectItem[] = [
     imageKey: "crm-concesionaria",
     slug: "crm-concesionaria-rosario",
     title: "CUATRO CANALES DE CONSULTAS EN UN SOLO CRM",
-    metaTitle: "CRM para concesionaria",
+    metaTitle: "CRM a Medida para Concesionaria en Rosario",
+    metaDescription:
+      "CRM automotriz a medida en Rosario: centralización de leads de WhatsApp, Instagram, Facebook y Mercado Libre con +40% de tasa de contacto inicial.",
     client: "AUTOLEADS // CONCESIONARIA OFICIAL",
     plazo: "[COMPLETAR: semanas]",
     location: "Rosario, Santa Fe",
@@ -968,7 +984,9 @@ const esProjects: ProjectItem[] = [
     imageKey: "landing-limpieza",
     slug: "landing-empresa-limpieza",
     title: "UNA WEB QUE TRAE CONSULTAS CALIFICADAS",
-    metaTitle: "Landing para empresa de limpieza",
+    metaTitle: "Landing Page y Cotizador para Limpieza",
+    metaDescription:
+      "Sitio web en Astro con cotizador interactivo de 4 pasos, SEO local en Rosario, carga en menos de 0.6 s y +120% de consultas comerciales calificadas.",
     client: "SITIO DE AZ SERVICIOS",
     plazo: "1 a 2 semanas",
     location: "Rosario, Santa Fe",
@@ -1055,7 +1073,9 @@ const esProjects: ProjectItem[] = [
     imageKey: "landing-pediatrica",
     slug: "landing-clinica-pediatrica",
     title: "TURNOS DESDE EL CELULAR, SIN ESPERAS",
-    metaTitle: "Landing para clínica pediátrica",
+    metaTitle: "Portal Web y Turnos para Clínica Pediátrica",
+    metaDescription:
+      "Portal web pediátrico con reserva online de turnos 24/7, guía de 5 etapas del cuidado infantil, 100% accesible y +150% de reservas desde el celular.",
     client: "PORTAL PEDIÁTRICO // CLÍNICA PEDIÁTRICA",
     plazo: "1 a 2 semanas",
     location: "Pueblo Esther, Santa Fe",
@@ -1172,12 +1192,7 @@ const esManifesto: ManifestoItem[] = [
 // common objections (the AI DIY/relative myth, generic subscription apps)
 // right before the qualification filter and the pricing/FAQ block.
 const esComparison: ComparisonContent = {
-  eyebrow: "// ¿POR QUÉ DEFTCODE®?",
-  title: "NI PARCHES CON IA, NI APPS GENÉRICAS QUE TE ATAN DE POR VIDA.",
-  intro:
-    "Hoy tenés dos atajos que salen caros: apps hechas con IA sin supervisión que se rompen con el primer cliente real, o suscripciones genéricas a las que tu negocio se tiene que amoldar.",
   axes: ["ARRANQUE Y PLAZO", "QUIÉN CONSTRUYE", "SEGURIDAD Y ESCALA", "PRECIO Y RIESGO"],
-  switchLabel: "COMPARAR CONTRA:",
   columns: [
     {
       type: "competitor-ai",
@@ -1221,7 +1236,6 @@ const esComparison: ComparisonContent = {
 const esHowWeWork: ProcessContent = {
   eyebrow: "// ¿CÓMO ARRANCAMOS?",
   title: "TU DIAGNÓSTICO GRATIS, PASO A PASO",
-  intro: "Solo te pedimos 4 datos. Tres pasos, sin compromiso.",
   steps: [
     {
       step: "01",
@@ -1242,57 +1256,45 @@ const esHowWeWork: ProcessContent = {
         "Armamos una maqueta funcional de tu sistema para que lo veas antes de firmar. Si no te convence, no pagás.",
     },
   ],
-  ctaLabel: "Quiero mi diagnóstico gratis",
-  ctaHref: "#formulario",
 };
 
-// /nosotros: interactive guarantees & stage support fan.
+// /nosotros: interactive post-diagnostic execution & guarantees fan.
 const esStageFan: StageFanContent = {
   eyebrow: "// GARANTÍAS Y ACOMPAÑAMIENTO",
   title: "TE ACOMPAÑAMOS EN CADA ETAPA, CON GARANTÍAS POR ESCRITO.",
-  intro:
-    "No desaparecemos después de la entrega: el mismo equipo que escribe el código te acompaña en cada etapa con cada garantía firmada en el contrato.",
-  ctaLabel: "QUIERO MI DIAGNÓSTICO",
-  ctaHref: "/contacto/#formulario",
   sectionAriaLabel: "Garantías y acompañamiento en cada etapa del proyecto",
   prevAriaLabel: "Etapas anteriores",
   nextAriaLabel: "Siguientes etapas",
   stages: [
     {
       badge: "ETAPA 01",
-      title: "DIAGNÓSTICO",
+      title: "PROTOTIPO VALIDADO",
       description:
-        "Entrevista de 1 hora e informe en 48 h. Entendemos tu operación y te mostramos exactamente dónde se te va la plata.",
+        "Arrancamos sobre una maqueta funcional aprobada por vos con la lógica real de tu negocio. Recién cuando te convence, firmamos.",
     },
     {
       badge: "ETAPA 02",
-      title: "PROTOTIPO GRATIS",
+      title: "ALCANCE Y PRECIO EN CONTRATO",
       description:
-        "Ves una maqueta funcional con la lógica de tu negocio antes de firmar. Si no te convence, no pagás nada.",
+        "Presupuesto cerrado y fecha de entrega firmados desde el día uno: anticipo al iniciar y saldo contra entrega validada.",
     },
     {
       badge: "ETAPA 03",
-      title: "PRECIO Y FECHA",
+      title: "SPRINTS CON ENTREGAS SEMANALES",
       description:
-        "Presupuesto cerrado y fecha de entrega firmados en contrato desde el día uno: anticipo al iniciar y saldo contra entrega validada.",
+        "Todos los viernes ves el sistema funcionando en un entorno de prueba. Opinás y ajustamos mientras se construye, sin sorpresas al final.",
     },
     {
       badge: "ETAPA 04",
-      title: "AVANCES SEMANALES",
+      title: "PROPIEDAD DEL CÓDIGO",
       description:
-        "Todos los viernes ves el sistema funcionando en un entorno de prueba. Opinás y ajustamos mientras se construye.",
+        "Salimos a producción en la fecha pactada con el repositorio 100% en tu cuenta, documentación técnica y capacitación para tu equipo.",
     },
     {
       badge: "ETAPA 05",
-      title: "LANZAMIENTO",
+      title: "GARANTÍA Y EVOLUCIÓN A DEMANDA",
       description:
-        "Salimos a producción en la fecha pactada, con el repositorio 100% tuyo, documentación y capacitación para tu equipo.",
-    },
-    {
-      badge: "ETAPA 06",
-      title: "GARANTÍA Y EVOLUCIÓN",
-      description:
-        "Errores sobre lo entregado cubiertos por contrato sin cargo. Cuando quieras sumar funciones nuevas, acordamos horas a demanda sin abono obligatorio.",
+        "Errores sobre lo entregado cubiertos por contrato sin cargo. Cuando quieras sumar módulos nuevos, acordamos horas a demanda sin abono obligatorio.",
     },
   ],
 };
@@ -1301,14 +1303,18 @@ const esTeam: TeamMember[] = [
   {
     name: "AGUSTÍN ANGELINI",
     role: "DESARROLLADOR FULL STACK",
+    focus: "Frontend, interfaces rápidas e integraciones con IA.",
     bio: "Desarrollador full stack con foco en frontend e integraciones con IA. Me gusta que el software sea rápido, simple y fácil de usar.",
+    photoKey: "agustin",
     github: "https://github.com/angelini-agus",
     linkedin: "https://www.linkedin.com/in/agustin-angelini/",
   },
   {
     name: "FRANCO CUSCIANNA",
     role: "DESARROLLADOR FULL STACK",
+    focus: "Backend, seguridad y arquitectura de sistemas.",
     bio: "Desarrollador full stack con foco en backend y arquitectura de sistemas. Me gusta que el software sea claro, seguro y fácil de mantener.",
+    photoKey: "franco",
     github: "https://github.com/francocus",
     linkedin: "https://www.linkedin.com/in/francocus/",
   },
@@ -1324,7 +1330,7 @@ const esFaqList: FaqItem[] = [
     // The silent 2026 objection: "why not build it myself with ChatGPT/Cursor?"
     question: "¿Por qué contratarlos si hoy existen herramientas de IA para crear apps rápido?",
     answer:
-      "Nosotros mismos usamos IA todos los días para acelerar el desarrollo. La diferencia es que la IA sola genera código frágil: sin arquitectura, control de permisos y seguridad, a los pocos meses se cae, duplica datos o expone información sensible de tus clientes y tu facturación. Con nosotros tenés la velocidad de la IA con la garantía de dos ingenieros que firman el resultado.",
+      "Usamos IA todos los días para ir más rápido, pero el valor real está en la arquitectura, la seguridad y quién responde cuando el sistema ya está en producción. Con nosotros tenés velocidad respaldada por dos ingenieros que firman el resultado y se hacen cargo de que funcione.",
   },
   {
     question: "¿Cómo sé que van a cumplir el plazo si son una empresa nueva?",
@@ -1332,14 +1338,9 @@ const esFaqList: FaqItem[] = [
       "No dependés de nuestra palabra: la fecha de lanzamiento y las entregas semanales quedan en el contrato antes de arrancar. Hasta hoy nunca incumplimos un plazo.",
   },
   {
-    question: "¿Y si el sistema no se adapta a cómo trabajo?",
+    question: "¿Qué pasa después del lanzamiento si aparece un error o necesito cambios?",
     answer:
-      "Por eso primero hacemos el prototipo: lo probás con tu lógica real antes de firmar. Después del lanzamiento, los errores sobre lo entregado se corrigen sin cargo y cualquier cambio o módulo nuevo se acuerda por horas a demanda, sin abono obligatorio.",
-  },
-  {
-    question: "¿Qué pasa después del lanzamiento?",
-    answer:
-      "Seguimos disponibles. Si encontramos un error, te avisamos antes de que lo notes. Si lo encontrás vos, nos escribís y lo resolvemos sin cargo por contrato.",
+      "Antes de firmar validás el prototipo con tu lógica real para que no haya sorpresas. Después del lanzamiento, cualquier error sobre lo entregado está cubierto por contrato sin cargo, y si querés sumar módulos o mejoras nuevas acordamos horas a demanda, sin abono obligatorio.",
   },
   {
     question: "¿El sitio incluye SEO?",
@@ -1365,36 +1366,24 @@ const esClientQuote = {
 };
 
 const esCtaContent: CtaContent = {
-  kicker: "// EMPEZÁ HOY",
   heading: "DESCUBRÍ CUÁNTO TE CUESTAN HOY TUS PLANILLAS.",
   // Short, near-equal-width lines so the fit-to-width scale lands huge
   // and symmetric at every resolution (global.css divisor is calibrated
   // to these strings). 15/15 chars.
   headingLines: ["PRIMERO LO VES.", "DESPUÉS FIRMÁS."],
-  subheading: "Entrevista de 1 hora, informe en 48 h y prototipo gratis. Sin compromiso.",
+  subheading: "Dejanos 4 datos y coordinamos una charla directa con Agustín o Franco para analizar tu operación.",
   buttonLabel: "Quiero mi diagnóstico gratis",
   buttonHref: "/contacto/#formulario",
-  emailLabel: "contacto@deftcode.com.ar",
 };
 
 const esForWho = {
-  eyebrow: "// ¿ES PARA VOS?",
   title: "NO TRABAJAMOS CON CUALQUIERA.",
-  yesLabel: "SÍ ES PARA VOS SI",
-  yesItems: [
-    "Tus procesos están claros y hoy viven en planillas.",
-    "Querés un sistema a medida o una landing que convierta, no una plantilla genérica.",
-    "Querés ver tu sistema antes de firmar, con precio cerrado y fecha en el contrato.",
-  ],
   noLabel: "NO ES PARA VOS SI",
   noItems: [
     "Buscás el precio más bajo sin importar el resultado.",
     "Querés solo algo lindo, sin métricas ni objetivos de negocio.",
     "Preferís entregar el proyecto y olvidarte: sin tu opinión, ningún sistema refleja cómo trabajás de verdad.",
   ],
-  closingText: "Si te viste en la segunda tarjeta, pedí tu diagnóstico gratis.",
-  ctaLabel: "Quiero mi diagnóstico gratis",
-  ctaHref: "/contacto/#formulario",
 };
 
 // ==========================================
@@ -1410,34 +1399,26 @@ const esProblems: ProblemsContent = {
       key: "planillas",
       title: "YA NO TE ALCANZA EL EXCEL",
       description:
-        "Planillas que solo entiende una persona, datos duplicados y errores que cuestan plata. Lo unificamos en un solo sistema hecho a tu medida.",
-      buttonLabel: "Quiero salir de las planillas",
-      buttonHref: "/contacto/?problema=planillas#formulario",
+        "Asistencia, stock o liquidaciones cargados a mano entre planillas y WhatsApp: datos duplicados, una sola persona que entiende el archivo y errores que cuestan plata.",
     },
     {
       key: "consultas",
       title: "PERDÉS CONSULTAS ENTRE WHATSAPP, INSTAGRAM Y MAILS",
       description:
         "Las juntamos en un CRM con asignación por asesor. En una concesionaria centralizamos 4 canales y no se olvidó ningún lead.",
-      buttonLabel: "Quiero ordenar mis consultas",
-      buttonHref: "/contacto/?problema=consultas#formulario",
     },
     {
       key: "sistemas",
-      title: "UN SISTEMA PARA UNA COSA, UN EXCEL PARA OTRA Y WHATSAPP PARA LA TERCERA",
-      description: "Reemplazamos ese rompecabezas por un solo sistema a medida.",
-      buttonLabel: "Quiero un solo sistema",
-      buttonHref: "/contacto/?problema=sistemas#formulario",
+      title: "PAGÁS SISTEMAS GENÉRICOS QUE NO SE HABLAN NI SE ADAPTAN A VOS",
+      description:
+        "Suscripciones rígidas en dólares que te obligan a cambiar tu proceso y a exportar todo a mano para cruzarlo afuera. Las conectamos o armamos un sistema propio.",
     },
     {
       key: "web",
       title: "TU WEB NO TE TRAE CLIENTES",
       description: "Landing con SEO y anuncios en Meta, con informe mensual.",
-      buttonLabel: "Quiero más consultas",
-      buttonHref: "/contacto/?problema=web#formulario",
     },
   ],
-  closingText: "Cada problema tiene su solución y todas empiezan igual: con un diagnóstico gratis.",
   counterLabel: "MARCADAS {n}/4",
   ctaLabel: "Quiero mi diagnóstico gratis",
   ctaHref: "#formulario",
@@ -1450,18 +1431,12 @@ const esProblems: ProblemsContent = {
 const esFeaturedCase: FeaturedCaseContent = {
   eyebrow: "// IMPACTO EN PRODUCCIÓN",
   title: "NÚMEROS REALES DE SISTEMAS QUE YA CORREN EN EMPRESAS.",
-  description:
-    "Cada proyecto arranca con un diagnóstico medible y termina en producción con resultados verificables.",
   stats: [
     "-$2.8M ARS/MES AHORRADOS EN UN SOLO ERP",
     "6 SISTEMAS Y LANDINGS EN PRODUCCIÓN",
     "48 HORAS PARA TU INFORME DE DIAGNÓSTICO",
     "0 PLAZOS INCUMPLIDOS HASTA HOY",
   ],
-  calcCtaLabel: "Calculá cuánto ahorraría tu empresa",
-  // TODO: lead magnet calculator pending (ESTRATEGIA-COPY.md §8). Keep the placeholder href.
-  calcCtaHref: "#",
-  caseCtaLabel: "Ver el caso completo",
 };
 
 // ==========================================
@@ -1544,10 +1519,9 @@ const esContactForm: ContactFormContent = {
   emailPlaceholder: "tu@empresa.com",
   phoneLabel: "WHATSAPP",
   phonePlaceholder: "+54 9 341 ...",
-  problemSelectedPrefix: "Marcaste:",
   submitLabel: "Pedir mi diagnóstico y prototipo gratis",
   microcopy:
-    "Contacto inmediato por WhatsApp • Diagnóstico en 48 h reloj • Sin compromiso.",
+    "Respondemos en menos de 24 h hábiles por WhatsApp, directo con Agustín o Franco.",
   successTitlePrefix: "Listo,",
   successBody:
     "Ya recibimos tus datos. Te escribimos enseguida por WhatsApp para coordinar tu entrevista y entregar tu diagnóstico en 48 h reloj. Mientras tanto:",
@@ -1590,9 +1564,9 @@ const esDiagnosticoLanding: DiagnosticoLandingContent = {
 // ==========================================
 
 const enSiteMeta: SiteMeta = {
-  title: "Custom software // DEFTCODE®",
+  title: "Custom Software, ERP & CRM Studio Argentina // DEFTCODE®",
   description:
-    "Custom systems, CRM and ERP in 3 to 6 weeks at a closed price. Book your free diagnosis and see your prototype before you sign.",
+    "Custom ERP, CRM, and AI automation systems shipped in 3 to 6 weeks at a closed price. Book your free diagnosis and working prototype before signing.",
   siteUrl: "https://deftcode.com.ar",
   ogImage: "/og-deftcode.png",
   author: "DEFTCODE®",
@@ -1611,61 +1585,61 @@ const enNavLinks: NavLink[] = [
 
 const enPages: Record<string, PageContent> = {
   home: {
-    title: "Custom software // DEFTCODE®",
+    title: "Custom Software, ERP & CRM Studio Argentina // DEFTCODE®",
     description:
-      "Custom systems, CRM and ERP in 3 to 6 weeks at a closed price. Book your free diagnosis and see your prototype before you sign.",
+      "Custom ERP, CRM, and AI automation systems shipped in 3 to 6 weeks at a closed price. Book your free diagnosis and working prototype before signing.",
     eyebrow: "ROSARIO, ARGENTINA",
     h1: "YOUR CUSTOM-BUILT SYSTEM",
   },
   nosotros: {
-    title: "About // DEFTCODE®",
+    title: "About Us: Custom Software Engineers // DEFTCODE®",
     description:
-      "Meet Agustín and Franco, the free diagnosis method and the written guarantees we work with.",
+      "Meet Agustín Angelini and Franco Cuscianna, full-stack software engineers in Rosario, Argentina. Free diagnosis, working prototype, written terms.",
     eyebrow: "ABOUT",
     h1: "WE ARE THE ONES WHO WRITE THE CODE. AND THE ONES WHO SIGN THE DELIVERY DATE.",
     intro:
       "We are systems people who understand business. First we learn how you work, then we show you a prototype and only then do we sign. We deliver in weeks, not semesters.",
   },
   proyectos: {
-    title: "Projects // DEFTCODE®",
+    title: "Projects: Custom ERP, CRM & Web Case Studies // DEFTCODE®",
     description:
-      "See what each system we built saved, organized and sold: ERP, CRM, landings and portals in production.",
+      "Explore production case studies built by DEFTCODE®: custom ERP, sales CRM, healthcare portals, and high-speed landings delivering measurable savings.",
     eyebrow: "REAL CASES",
     h1: "REAL SOFTWARE THAT SAVES MONEY AND TIME, WITH NUMBERS.",
     intro:
       "Each case shows what problem the client had, how long it took and what changed. Yours can start with a free diagnosis.",
   },
   servicios: {
-    title: "Services // DEFTCODE®",
+    title: "Services: Custom ERP, CRM, Landings & AI // DEFTCODE®",
     description:
-      "We always start with a free diagnosis. Then you choose what to build, with a closed price and the date in the contract.",
+      "Custom software development for SMBs: ERP systems, sales CRM, fast SEO landing pages, and AI workflow automation delivered at a fixed price and date.",
     eyebrow: "SERVICES",
     h1: "CUSTOM SYSTEMS THAT REPLACE YOUR SPREADSHEETS IN 3 TO 6 WEEKS.",
     intro:
       "We always start with a free diagnosis. Then you choose what to build, with a closed price and the date in the contract.",
   },
   contacto: {
-    title: "Contact // DEFTCODE®",
+    title: "Contact: Free Software Diagnosis & Prototype // DEFTCODE®",
     description:
-      "1-hour interview, report in 48 h and free prototype. No commitment. Book it now.",
+      "Request your free 48-hour operational diagnosis: 1-hour interview, savings report, and working custom software prototype before you sign anything.",
     eyebrow: "FREE DIAGNOSIS",
     h1: "FIND OUT WHAT YOUR SPREADSHEETS COST YOU TODAY. FREE DIAGNOSIS IN 48 HOURS.",
     intro:
       "A 1-hour interview about your business and a report on which processes lose you money and how much you would save. The report is yours even if we never work together.",
   },
   diagnostico: {
-    title: "Diagnosis // DEFTCODE®",
+    title: "Free Operational & Software Diagnosis // DEFTCODE®",
     description:
-      "1-hour interview, report in 48 h and free prototype. No commitment. Book it now.",
+      "Discover what manual spreadsheets cost your business: 1-hour interview, 48-hour savings report, and free working prototype with zero commitment.",
     eyebrow: "FREE DIAGNOSIS",
     h1: "FIND OUT WHAT YOUR SPREADSHEETS COST YOU TODAY. FREE DIAGNOSIS IN 48 HOURS.",
     intro:
       "A 1-hour interview about your business and a report on which processes lose you money and how much you would save. The report is yours even if we never work together.",
   },
   privacidad: {
-    title: "Privacy // DEFTCODE®",
+    title: "Privacy Policy & Personal Data Protection // DEFTCODE®",
     description:
-      "DEFTCODE® privacy commitment: zero invasive 3rd-party trackers, anonymous analytics, and absolute respect for your personal data.",
+      "DEFTCODE® privacy policy: zero third-party tracking cookies, cookie-free analytics, strict data minimization, and Argentine Law 25.326 compliance.",
     eyebrow: "LEGAL & COMPLIANCE",
     h1: "TRANSPARENT PRIVACY.",
   },
@@ -1720,7 +1694,9 @@ const enServices: ServiceItem[] = [
     slug: "erp-systems",
     index: "01",
     title: "ERP SYSTEMS",
-    metaTitle: "ERP systems",
+    metaTitle: "Custom ERP Systems & Operations Software",
+    metaDescription:
+      "Custom ERP development for SMBs: GPS and QR field tracking, inventory, purchasing, invoicing, and live dashboards with full code ownership and no rent.",
     description:
       "Custom management systems: field operation with GPS and QR check-ins, stock, invoicing and receivables in one lean panel. Niche ERP without the setup marathon.",
     kicker: "OPERATION → INVOICING, ONE SCREEN",
@@ -1839,7 +1815,9 @@ const enServices: ServiceItem[] = [
     slug: "sales-management-systems",
     index: "02",
     title: "SALES MANAGEMENT SYSTEMS",
-    metaTitle: "Sales management systems",
+    metaTitle: "Custom CRM & Sales Management Systems",
+    metaDescription:
+      "Custom CRM and commercial software: sales pipelines, booking calendars, fast quote engines, and B2B portals wired to WhatsApp with zero seat fees.",
     description:
       "Bookings, scheduling, quote engines and B2B portals: the full commercial chain from the first inquiry to direct ordering, with no manual work in between.",
     kicker: "AGENDA AND QUOTES WITH NO DEAD TIME",
@@ -1957,7 +1935,9 @@ const enServices: ServiceItem[] = [
     slug: "landing-pages",
     index: "03",
     title: "LANDING PAGES",
-    metaTitle: "Landing pages",
+    metaTitle: "Fast SEO Landing Pages & Conversion Sites",
+    metaDescription:
+      "High-speed custom landing pages engineered with technical SEO and your own code to lower Google Ads and Meta Ads lead costs without platform rent.",
     description:
       "Fast landing pages with technical SEO and your own code.",
     kicker: "YOUR FIRST DIGITAL POINT OF SALE",
@@ -2075,7 +2055,9 @@ const enServices: ServiceItem[] = [
     slug: "ai-automation",
     index: "04",
     title: "AI AUTOMATION",
-    metaTitle: "AI automation",
+    metaTitle: "AI Workflow Automation & API Integrations",
+    metaDescription:
+      "Custom API integrations and controlled AI automation connecting your storefront, ERP, CRM, WhatsApp, and invoicing to eliminate manual double entry.",
     description:
       "Custom integrations and AI automation: your storefront, ERP, CRM and WhatsApp talking to each other on their own.",
     kicker: "SYSTEMS THAT TALK TO EACH OTHER",
@@ -2196,7 +2178,9 @@ const enProjects: ProjectItem[] = [
     imageKey: "empresa-limpieza",
     slug: "empresa-limpieza-rosario",
     title: "FROM SPREADSHEETS TO A SYSTEM SAVING $2.8M ARS PER MONTH",
-    metaTitle: "Cleaning company management system",
+    metaTitle: "Custom ERP for Cleaning Company in Rosario",
+    metaDescription:
+      "Production case study: custom ERP with GPS and QR attendance across 30+ buildings, automated payroll calculation, and $2.8M ARS monthly payroll saved.",
     client: "SERVICETRACK // AZ CLEANING & FACILITY SERVICES",
     plazo: "[COMPLETAR: semanas]",
     location: "Rosario, Argentina",
@@ -2279,7 +2263,9 @@ const enProjects: ProjectItem[] = [
     imageKey: "gestion-legal",
     slug: "gestion-legal-estudio",
     title: "TWO COUNTRIES, ONE SYSTEM, ZERO MISSED DEADLINES",
-    metaTitle: "Legal case management system",
+    metaTitle: "Cloud Legal ERP & AI Statute Verification",
+    metaDescription:
+      "Cross-border legal management system for Argentina and Paraguay: court case tracking, deadline alerts, multi-currency billing, and AI law verification.",
     client: "LEGALDESK // INTERNATIONAL LAW FIRM",
     plazo: "[COMPLETAR: semanas]",
     location: "Argentina & Paraguay",
@@ -2362,7 +2348,9 @@ const enProjects: ProjectItem[] = [
     imageKey: "sistema-pediatrico",
     slug: "sistema-clinica-pediatrica",
     title: "PAPERLESS RECORDS AND BOOKINGS, HEALTHCARE-LAW COMPLIANT",
-    metaTitle: "Pediatric clinic management system",
+    metaTitle: "Pediatric Clinic ERP & Electronic Records",
+    metaDescription:
+      "Healthcare-law compliant Electronic Health Records (EHR), online family booking portal, live clinical dashboard, and signed digital PDF prescriptions.",
     client: "PEDIATRICCARE // PEDIATRIC CLINIC",
     plazo: "[COMPLETAR: semanas]",
     location: "Pueblo Esther, Santa Fe",
@@ -2445,7 +2433,9 @@ const enProjects: ProjectItem[] = [
     imageKey: "crm-concesionaria",
     slug: "crm-concesionaria-rosario",
     title: "FOUR INQUIRY CHANNELS IN ONE CRM",
-    metaTitle: "Dealership CRM",
+    metaTitle: "Custom Automotive Dealership CRM System",
+    metaDescription:
+      "Custom dealership CRM centralizing WhatsApp, Instagram, Facebook, and Mercado Libre leads with round-robin rep routing and +40% faster contact speed.",
     client: "AUTOLEADS // OFFICIAL DEALERSHIP",
     plazo: "[COMPLETAR: semanas]",
     location: "Rosario, Santa Fe",
@@ -2528,7 +2518,9 @@ const enProjects: ProjectItem[] = [
     imageKey: "landing-limpieza",
     slug: "landing-empresa-limpieza",
     title: "A WEBSITE THAT BRINGS IN QUALIFIED INQUIRIES",
-    metaTitle: "Cleaning company landing page",
+    metaTitle: "Fast Landing Page & Quote Estimator Site",
+    metaDescription:
+      "Astro corporate site with a 4-step interactive quote estimator, local SEO, sub-0.6s load times, unified ERP routing, and +120% more qualified leads.",
     client: "AZ SERVICIOS WEBSITE",
     plazo: "1 to 2 weeks",
     location: "Rosario, Santa Fe",
@@ -2615,7 +2607,9 @@ const enProjects: ProjectItem[] = [
     imageKey: "landing-pediatrica",
     slug: "landing-clinica-pediatrica",
     title: "BOOKINGS FROM THE PHONE, NO WAITING",
-    metaTitle: "Pediatric clinic landing page",
+    metaTitle: "Pediatric Clinic Web Portal & Online Booking",
+    metaDescription:
+      "Family-friendly pediatric web portal featuring 24/7 mobile appointment booking, interactive developmental stages, 100% accessibility, and +150% bookings.",
     client: "PEDIATRIC PORTAL // PEDIATRIC CLINIC",
     plazo: "1 to 2 weeks",
     location: "Pueblo Esther, Santa Fe",
@@ -2729,12 +2723,7 @@ const enManifesto: ManifestoItem[] = [
 
 // EN home: why-deftcode comparison (mirror of the ES matrix).
 const enComparison: ComparisonContent = {
-  eyebrow: "// WHY DEFTCODE®?",
-  title: "NO AI-GENERATED PATCHES, NO GENERIC SUBSCRIPTION APPS.",
-  intro:
-    "Today you have two expensive shortcuts: unsupervised AI-built apps that break with the first real client, or generic subscription tools that force your business to bend around them.",
   axes: ["KICKOFF & TIMELINE", "WHO BUILDS", "SECURITY & SCALE", "PRICE & RISK"],
-  switchLabel: "COMPARE AGAINST:",
   columns: [
     {
       type: "competitor-ai",
@@ -2778,7 +2767,6 @@ const enComparison: ComparisonContent = {
 const enHowWeWork: ProcessContent = {
   eyebrow: "// HOW DO WE START?",
   title: "YOUR FREE DIAGNOSIS, STEP BY STEP",
-  intro: "We only ask for 4 details. Three steps, no commitment.",
   steps: [
     {
       step: "01",
@@ -2799,57 +2787,45 @@ const enHowWeWork: ProcessContent = {
         "We build a functional mockup of your system so you can see it before signing. If it doesn't convince you, you pay nothing.",
     },
   ],
-  ctaLabel: "Get my free diagnosis",
-  ctaHref: "#formulario",
 };
 
-// EN /about: interactive guarantees & stage support fan.
+// EN /about: interactive post-diagnostic execution & guarantees fan.
 const enStageFan: StageFanContent = {
   eyebrow: "// GUARANTEES & SUPPORT",
   title: "WE'RE WITH YOU AT EVERY STAGE, WITH WRITTEN GUARANTEES.",
-  intro:
-    "We don't disappear after delivery: the same team that writes the code walks your system through every stage with every guarantee in the contract.",
-  ctaLabel: "GET MY DIAGNOSIS",
-  ctaHref: "/en/contact/#formulario",
   sectionAriaLabel: "Guarantees and support at every stage of the project",
   prevAriaLabel: "Previous stages",
   nextAriaLabel: "Next stages",
   stages: [
     {
       badge: "STAGE 01",
-      title: "DIAGNOSIS",
+      title: "VALIDATED PROTOTYPE",
       description:
-        "1-hour interview and a 48 h report. We understand your operation and show you exactly where money leaks.",
+        "We start from a working mockup you approved with your real business logic. Only once it convinces you do we sign.",
     },
     {
       badge: "STAGE 02",
-      title: "FREE PROTOTYPE",
+      title: "SCOPE & PRICE IN CONTRACT",
       description:
-        "You see a working mockup with your business logic before signing. If it doesn't convince you, you pay nothing.",
+        "Closed budget and launch date signed from day one: deposit to start and balance against validated delivery.",
     },
     {
       badge: "STAGE 03",
-      title: "PRICE AND DATE",
+      title: "WEEKLY SPRINT DELIVERIES",
       description:
-        "Closed budget and launch date signed in the contract from day one: deposit to start and balance on validated delivery.",
+        "Every Friday you see the system running on a staging environment. You give feedback and we adjust while building, with no surprises at the end.",
     },
     {
       badge: "STAGE 04",
-      title: "WEEKLY PROGRESS",
+      title: "FULL CODE OWNERSHIP",
       description:
-        "Every Friday you see the system running on a staging environment. You give feedback while it gets built.",
+        "We go live on the contracted date with 100% of the repository in your account, technical documentation, and team onboarding.",
     },
     {
       badge: "STAGE 05",
-      title: "LAUNCH",
+      title: "WARRANTY & ON-DEMAND EVOLUTION",
       description:
-        "We go live on the contracted date with 100% of the repository in your hands, documentation, and team training.",
-    },
-    {
-      badge: "STAGE 06",
-      title: "WARRANTY & EVOLUTION",
-      description:
-        "Bugs on delivered scope are fixed free of charge by contract. When you want new features, we agree on hours on demand with no forced retainer.",
+        "Bugs on delivered scope are fixed free of charge by contract. When you want new modules, we agree on hours on demand with no forced retainer.",
     },
   ],
 };
@@ -2858,14 +2834,18 @@ const enTeam: TeamMember[] = [
   {
     name: "AGUSTÍN ANGELINI",
     role: "FULL-STACK DEVELOPER",
+    focus: "Frontend, fast interfaces, and AI integrations.",
     bio: "Full-stack developer with a focus on frontend and AI integrations. I like software that is fast, simple, and easy to use.",
+    photoKey: "agustin",
     github: "https://github.com/angelini-agus",
     linkedin: "https://www.linkedin.com/in/agustin-angelini/",
   },
   {
     name: "FRANCO CUSCIANNA",
     role: "FULL-STACK DEVELOPER",
+    focus: "Backend, security, and systems architecture.",
     bio: "Full-stack developer with a focus on backend and systems architecture. I like software that is clear, secure, and easy to maintain.",
+    photoKey: "franco",
     github: "https://github.com/francocus",
     linkedin: "https://www.linkedin.com/in/francocus/",
   },
@@ -2881,7 +2861,7 @@ const enFaqList: FaqItem[] = [
     // EN mirror of the AI objection FAQ.
     question: "Why hire you when AI tools can build apps fast today?",
     answer:
-      "We use AI every day to speed up development ourselves. The difference is that AI alone generates fragile code: without architecture, permission control and security, it crashes, duplicates data or exposes sensitive client and billing information within months. With us you get the speed of AI with the guarantee of two engineers who sign off on the result.",
+      "We use AI every day to move faster, but real value comes down to architecture, security, and who is accountable once the system is live. With us you get speed backed by two engineers who sign off on the result and own production reliability.",
   },
   {
     question: "How do I know you'll meet the deadline if you're a new company?",
@@ -2889,14 +2869,9 @@ const enFaqList: FaqItem[] = [
       "You don't depend on our word: the launch date and the weekly deliveries are in the contract before we start. To date we have never missed a deadline.",
   },
   {
-    question: "What if the system doesn't fit how I work?",
+    question: "What happens after launch if a bug shows up or I need changes?",
     answer:
-      "That's why we build the prototype first: you test it with your real logic before signing. After launch, bug fixes on delivered scope are covered free by contract and new features are agreed on demand, with no forced retainer.",
-  },
-  {
-    question: "What happens after launch?",
-    answer:
-      "We stay available. If we find a bug, we tell you before you notice it. If you find it, you write to us and we fix it at no charge by contract.",
+      "Before signing, you validate the prototype with your real workflow so there are no surprises. After launch, any bug on delivered scope is fixed free of charge by contract, and when you want new modules or changes we agree on hours on demand, with no forced retainer.",
   },
   {
     question: "Does the website include SEO?",
@@ -2920,34 +2895,22 @@ const enClientQuote = {
 };
 
 const enCtaContent: CtaContent = {
-  kicker: "// START TODAY",
   heading: "FIND OUT WHAT YOUR SPREADSHEETS COST YOU TODAY.",
   // EN mirror, widest line calibrated in global.css (7.034em).
   headingLines: ["SEE IT FIRST.", "SIGN AFTER."],
-  subheading: "1-hour interview, report in 48 h and a free prototype. No commitment.",
+  subheading: "Leave 4 details and we'll schedule a direct call with Agustín or Franco to review your operation.",
   buttonLabel: "GET MY FREE DIAGNOSIS",
   buttonHref: "/en/contact/#formulario",
-  emailLabel: "contacto@deftcode.com.ar",
 };
 
 const enForWho = {
-  eyebrow: "// IS IT FOR YOU?",
   title: "WE DON'T WORK WITH JUST ANYONE.",
-  yesLabel: "YES, IT'S FOR YOU IF",
-  yesItems: [
-    "Your processes are clear and today they live in spreadsheets.",
-    "You want a custom system or a landing that converts, not a generic template.",
-    "You want to see your system before signing, with a closed price and the date in the contract.",
-  ],
   noLabel: "IT'S NOT FOR YOU IF",
   noItems: [
     "You are hunting for the lowest price regardless of the outcome.",
     "You want something just pretty, with no metrics or business goals.",
     "You would rather hand it off and disappear: without your input, no system reflects how you really work.",
   ],
-  closingText: "If you saw yourself in the second card, book your free diagnosis.",
-  ctaLabel: "Get my free diagnosis",
-  ctaHref: "/en/contact/#formulario",
 };
 
 // ==========================================
@@ -2963,34 +2926,26 @@ const enProblems: ProblemsContent = {
       key: "planillas",
       title: "EXCEL IS NOT ENOUGH ANYMORE",
       description:
-        "Spreadsheets only one person understands, duplicated data and mistakes that cost money. We unify it all in one custom-built system.",
-      buttonLabel: "Get out of the spreadsheets",
-      buttonHref: "/en/contact/?problema=planillas#formulario",
+        "Attendance, stock, or billing tracked manually across spreadsheets and chats: duplicated data, one person who understands the file, and mistakes that cost money.",
     },
     {
       key: "consultas",
       title: "YOU LOSE INQUIRIES BETWEEN WHATSAPP, INSTAGRAM AND EMAIL",
       description:
         "We gather them in a CRM with per-rep assignment. At one dealership we centralized 4 channels and not a single lead was forgotten.",
-      buttonLabel: "Sort out my inquiries",
-      buttonHref: "/en/contact/?problema=consultas#formulario",
     },
     {
       key: "sistemas",
-      title: "ONE SYSTEM FOR ONE THING, AN EXCEL FOR ANOTHER AND WHATSAPP FOR THE THIRD",
-      description: "We replace that puzzle with one custom-built system.",
-      buttonLabel: "I want one system",
-      buttonHref: "/en/contact/?problema=sistemas#formulario",
+      title: "YOU PAY FOR RIGID APPS THAT DON'T TALK TO EACH OTHER OR FIT YOUR WORKFLOW",
+      description:
+        "Off-the-shelf subscriptions that force your team to bend around their limits and export data by hand. We connect them or build one system that fits.",
     },
     {
       key: "web",
       title: "YOUR WEBSITE DOESN'T BRING YOU CLIENTS",
       description: "Landing page with SEO and Meta ads, with a monthly report.",
-      buttonLabel: "I want more inquiries",
-      buttonHref: "/en/contact/?problema=web#formulario",
     },
   ],
-  closingText: "Every problem has a solution and they all start the same way: with a free diagnosis.",
   counterLabel: "{n}/4 CHECKED",
   ctaLabel: "Get my free diagnosis",
   ctaHref: "#formulario",
@@ -3003,18 +2958,12 @@ const enProblems: ProblemsContent = {
 const enFeaturedCase: FeaturedCaseContent = {
   eyebrow: "// PRODUCTION IMPACT",
   title: "REAL NUMBERS FROM SYSTEMS ALREADY RUNNING IN COMPANIES.",
-  description:
-    "Every project starts with a measurable diagnosis and ships to production with verifiable results.",
   stats: [
     "-$2.8M ARS/MO SAVED BY ONE ERP",
     "6 SYSTEMS AND LANDINGS LIVE",
     "48 HOURS TO YOUR DIAGNOSIS REPORT",
     "0 MISSED DEADLINES TO DATE",
   ],
-  calcCtaLabel: "Calculate what your company would save",
-  // TODO: lead magnet calculator pending (ESTRATEGIA-COPY.md §8). Keep the placeholder href.
-  calcCtaHref: "#",
-  caseCtaLabel: "Explore the full case",
 };
 
 // ==========================================
@@ -3095,10 +3044,9 @@ const enContactForm: ContactFormContent = {
   emailPlaceholder: "you@company.com",
   phoneLabel: "WHATSAPP",
   phonePlaceholder: "+54 9 341 ...",
-  problemSelectedPrefix: "You checked:",
   submitLabel: "Get my diagnosis and free prototype",
   microcopy:
-    "Immediate WhatsApp reply • Diagnosis in 48 hours • No commitment.",
+    "We reply in under 24 business hours via WhatsApp, directly with Agustín or Franco.",
   successTitlePrefix: "Done,",
   successBody:
     "Got it. We message you right away on WhatsApp to schedule your interview and deliver your 48-hour diagnosis. Meanwhile:",

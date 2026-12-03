@@ -10,16 +10,26 @@ import "../styles/global.css";
 import archivoVariableWoff2 from "@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url";
 import archivoBlackWoff2 from "@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url";
 
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   canonical?: string;
   lang?: Lang;
   /** Ad landing mode (/diagnostico): no menu, no footer links (§7). */
   minimal?: boolean;
-  /** Emit noindex, nofollow and omit hreflang alternates (e.g. 404). */
+  /** Emit noindex, nofollow and omit canonical/hreflang/JSON-LD (e.g. 404, ad landings). */
   noindex?: boolean;
+  /** Additional page-specific Schema.org nodes appended to the @graph. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Breadcrumb trail for BreadcrumbList structured data. */
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
@@ -29,15 +39,25 @@ const {
   title: titleProp,
   description: descProp,
   ogImage: ogImageProp,
+  ogImageAlt: ogImageAltProp,
   canonical: canonicalProp,
+  jsonLd,
+  breadcrumbs,
 } = Astro.props;
 
 const content = getContent(lang);
 const title = titleProp ?? content.siteMeta.title;
 const description = descProp ?? content.siteMeta.description;
 const ogImage = ogImageProp ?? content.siteMeta.ogImage;
+const ogImageAlt =
+  ogImageAltProp ??
+  (lang === "en"
+    ? "DEFTCODE® — Custom software, ERP, CRM, and AI automation studio in Argentina"
+    : "DEFTCODE® — Desarrollo de software a medida, ERP, CRM y automatización IA en Rosario, Argentina");
 
 const siteOrigin = Astro.site ?? new URL(content.siteMeta.siteUrl);
+const originStr = siteOrigin.origin;
+const siteHomeUrl = `${originStr}/`;
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = canonicalProp
   ? new URL(canonicalProp, siteOrigin).href
@@ -49,22 +69,76 @@ const alternates = getAlternatePaths(pathname);
 const esUrl = new URL(alternates.es, siteOrigin).href;
 const enUrl = new URL(alternates.en, siteOrigin).href;
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "DEFTCODE®",
-  url: siteOrigin,
-  description: content.siteMeta.description,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Rosario",
-    addressRegion: "Santa Fe",
-    addressCountry: "AR",
+const formatPersonName = (raw: string) =>
+  raw.toLowerCase().replace(/(^|\s)\S/g, (char) => char.toUpperCase());
+
+const organizationId = `${originStr}/#organization`;
+const websiteId = `${originStr}/#website`;
+
+const graphNodes: Record<string, unknown>[] = [
+  {
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": organizationId,
+    name: "DEFTCODE®",
+    url: siteHomeUrl,
+    logo: `${originStr}/favicon.svg`,
+    image: `${originStr}/og-deftcode.png`,
+    description: content.siteMeta.description,
+    email: "contacto@deftcode.com.ar",
+    foundingDate: String(content.siteMeta.foundedYear),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Rosario",
+      addressRegion: "Santa Fe",
+      addressCountry: "AR",
+    },
+    areaServed: ["Argentina", "Latin America", "United States", "Europe"],
+    founder: content.team.map((member) => ({
+      "@type": "Person",
+      name: formatPersonName(member.name),
+      sameAs: [member.linkedin, member.github].filter((u): u is string => Boolean(u)),
+    })),
+    sameAs: content.socialLinks.map((link) => link.href),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: "contacto@deftcode.com.ar",
+      availableLanguage: ["Spanish", "English"],
+    },
   },
-  sameAs: [
-    "https://www.linkedin.com/company/deftcode-ar/",
-    "https://www.instagram.com/deftcode.ar/",
-  ],
+  {
+    "@type": "WebSite",
+    "@id": websiteId,
+    url: siteHomeUrl,
+    name: "DEFTCODE®",
+    inLanguage: lang === "en" ? "en-US" : "es-AR",
+    publisher: { "@id": organizationId },
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graphNodes.push({
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: new URL(crumb.url, siteOrigin).href,
+    })),
+  });
+}
+
+if (jsonLd) {
+  if (Array.isArray(jsonLd)) {
+    graphNodes.push(...jsonLd);
+  } else {
+    graphNodes.push(jsonLd);
+  }
+}
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": graphNodes,
 };
 ---
 
@@ -142,14 +216,21 @@ const organizationSchema = {
     <link rel="preload" as="font" type="font/woff2" href={archivoVariableWoff2} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={archivoBlackWoff2} crossorigin />
 
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#FF4D00" />
+    <meta
+      name="robots"
+      content={noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+    />
 
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
 
     <!-- Hreflang Alternates (Google Multi-language SEO) -->
     {!noindex && (
       <>
         <link rel="alternate" hreflang="es" href={esUrl} />
+        <link rel="alternate" hreflang="es-AR" href={esUrl} />
         <link rel="alternate" hreflang="en" href={enUrl} />
         <link rel="alternate" hreflang="x-default" href={esUrl} />
       </>
@@ -157,11 +238,16 @@ const organizationSchema = {
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DEFTCODE®" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={lang === "en" ? "en_US" : "es_AR"} />
+    <meta property="og:locale:alternate" content={lang === "en" ? "es_AR" : "en_US"} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -169,12 +255,16 @@ const organizationSchema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <!-- Favicon -->
+    <!-- Favicon & App Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Schema.org Structured Data -->
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(organizationSchema)} />
+    {!noindex && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+    )}
 
     <!-- Analytics -->
     <Analytics />

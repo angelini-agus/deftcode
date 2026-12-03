@@ -11,13 +11,30 @@ import FaqSection from "../../components/FaqSection.astro";
 import CtaSection from "../../components/CtaSection.astro";
 import { getContent } from "../../lib/content";
 
-const { pages } = getContent("en");
+const { faqList, pages } = getContent("en");
+
+const faqSchema = {
+  "@type": "FAQPage",
+  mainEntity: faqList.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 ---
 
-<BaseLayout lang="en" title={pages.home.title} description={pages.home.description}>
+<BaseLayout
+  lang="en"
+  title={pages.home.title}
+  description={pages.home.description}
+  jsonLd={faqSchema}
+>
   <Hero lang="en" />
   <SkewedMarquee lang="en" />
-  <ForWhoSection lang="en" variant="problems" />
+  <ForWhoSection lang="en" />
   <ServicesList lang="en" />
   <HowWeWorkSection lang="en" />
   <WhyDeftcodeSection lang="en" />

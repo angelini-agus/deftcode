@@ -5,7 +5,24 @@ import StageFan from "../components/StageFan.astro";
 import ManifestoSection from "../components/ManifestoSection.astro";
 import TeamSection from "../components/TeamSection.astro";
 import CtaSection from "../components/CtaSection.astro";
-import { pages } from "../lib/content";
+import { pages, team } from "../lib/content";
+
+const formatPersonName = (raw: string) =>
+  raw.toLowerCase().replace(/(^|\s)\S/g, (char) => char.toUpperCase());
+
+const personSchemas = team.map((member) => ({
+  "@type": "Person",
+  name: formatPersonName(member.name),
+  jobTitle: member.role,
+  description: member.bio,
+  worksFor: { "@id": "https://deftcode.com.ar/#organization" },
+  sameAs: [member.github, member.linkedin].filter((u): u is string => Boolean(u)),
+}));
+
+const breadcrumbs = [
+  { name: "Inicio", url: "/" },
+  { name: "Nosotros", url: "/nosotros/" },
+];
 ---
 
 <!-- /nosotros: banner (N), equipo (B), garantías y acompañamiento (N),
@@ -14,6 +31,8 @@ import { pages } from "../lib/content";
   lang="es"
   title={pages.nosotros.title}
   description={pages.nosotros.description}
+  jsonLd={personSchemas}
+  breadcrumbs={breadcrumbs}
 >
   <PageBanner lang="es" heroLike
     title={pages.nosotros.h1}

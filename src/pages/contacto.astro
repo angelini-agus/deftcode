@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageBanner from "../components/PageBanner.astro";
 import ContactFormSection from "../components/ContactFormSection.astro";
-import FaqSection from "../components/FaqSection.astro";
 import { pages } from "../lib/content";
 ---
 
@@ -10,13 +9,16 @@ import { pages } from "../lib/content";
   lang="es"
   title={pages.contacto.title}
   description={pages.contacto.description}
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Contacto", url: "/contacto/" },
+  ]}
 >
-  <PageBanner lang="es" heroLike
+  <PageBanner
+    lang="es"
+    heroLike
     title={pages.contacto.h1}
     intro={pages.contacto.intro}
-    ctaLabel="Quiero mi diagnóstico gratis"
-    ctaHref="#formulario"
   />
   <ContactFormSection lang="es" />
-  <FaqSection lang="es" />
 </BaseLayout>

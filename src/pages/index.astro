@@ -9,7 +9,19 @@ import WhyDeftcodeSection from "../components/WhyDeftcodeSection.astro";
 import TeamTeaser from "../components/TeamTeaser.astro";
 import FaqSection from "../components/FaqSection.astro";
 import CtaSection from "../components/CtaSection.astro";
-import { pages } from "../lib/content";
+import { faqList, pages } from "../lib/content";
+
+const faqSchema = {
+  "@type": "FAQPage",
+  mainEntity: faqList.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 ---
 
 <!-- Home section order per ESTRATEGIA-COPY.md §3 (prueba social, cita,
@@ -18,10 +30,15 @@ import { pages } from "../lib/content";
      4 qué hacemos · 5 tu diagnóstico paso a paso ·
      6 por qué deftcode (duelo 1 vs 1 + filtro) · 7 equipo ·
      8 FAQ + precios · 9 CTA final. -->
-<BaseLayout lang="es" title={pages.home.title} description={pages.home.description}>
+<BaseLayout
+  lang="es"
+  title={pages.home.title}
+  description={pages.home.description}
+  jsonLd={faqSchema}
+>
   <Hero lang="es" />
   <SkewedMarquee lang="es" />
-  <ForWhoSection lang="es" variant="problems" />
+  <ForWhoSection lang="es" />
   <ServicesList lang="es" />
   <HowWeWorkSection lang="es" />
   <WhyDeftcodeSection lang="es" />

@@ -4,189 +4,102 @@ import type { Lang } from "../lib/types";
 
 interface Props {
   lang?: Lang;
-  /** "problems": §3.4 problem cards. "fit": §3.8 NO/SI cards. */
-  variant?: "problems" | "fit";
 }
 
-const { lang = "es", variant = "fit" } = Astro.props;
-const content = getContent(lang);
-const forWho = content.forWho;
-const problems = content.problems;
+const { lang = "es" } = Astro.props;
+const { problems } = getContent(lang);
 ---
 
-{
-  variant === "problems" ? (
-    <section id="que-pasa" class="relative bg-black text-white">
-      <div class="max-w-7xl mx-auto px-4 md:px-12 py-16 md:py-20">
-        <div class="border-b border-white/20 pb-8">
-          <span class="reveal font-mono-meta text-xs uppercase text-brand-orange font-bold tracking-widest block mb-2">
-            {problems.eyebrow}
-          </span>
-          <h2 data-fit-title class="reveal font-display text-4xl sm:text-6xl md:text-7xl text-white uppercase tracking-[-0.04em] leading-[0.88]">
-            {problems.title}
-          </h2>
-        </div>
+<section id="que-pasa" class="relative bg-black text-white">
+  <div class="max-w-7xl mx-auto px-4 md:px-12 py-16 md:py-20">
+    <div class="border-b border-white/20 pb-8">
+      <span class="reveal font-mono-meta text-xs uppercase text-brand-orange font-bold tracking-widest block mb-2">
+        {problems.eyebrow}
+      </span>
+      <h2 data-fit-title class="reveal font-display text-4xl sm:text-6xl md:text-7xl text-white uppercase tracking-[-0.04em] leading-[0.88]">
+        {problems.title}
+      </h2>
+    </div>
 
-        <!-- §3.4: the four problems as an animated checklist (user
-             request): each row is a real checkbox (click anywhere to
-             mark), the check draws itself, marked rows highlight, and a
-             live counter chip shows the tally. No per-row CTAs — the only
-             action button is the section closer. Rows stagger on reveal
-             via the shared IntersectionObserver (transition-delay). -->
-        <ol class="mt-10 md:mt-12 m-0 p-0 list-none">
-          {problems.cards.map((card, i) => (
-            <li
-              class="problem-row group reveal border-b border-white/15 transition-colors duration-200"
-              style={`transition-delay:${i * 90}ms`}
-            >
-              <label
-                for={`problem-mark-${card.key}`}
-                class="grid grid-cols-[auto_1fr] gap-3 md:gap-6 py-7 md:py-8 px-2 md:px-4 items-start cursor-pointer select-none hover:bg-white/[0.05] transition-colors duration-200"
-              >
-                <input id={`problem-mark-${card.key}`} data-problem-check type="checkbox" class="peer sr-only" />
-                <span class="problem-marker flex items-center gap-2 md:gap-3 shrink-0 md:pt-1">
-                  <span
-                    class="problem-check-box w-7 h-7 md:w-8 md:h-8 shrink-0 rounded-full border-2 border-white/30 flex items-center justify-center transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-orange"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      class="w-4 h-4 md:w-5 md:h-5 text-black"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="3.5"
-                      aria-hidden="true"
-                    >
-                      <path class="problem-check-path" d="M5 13l4 4L19 7" stroke-linecap="square" stroke-linejoin="miter"></path>
-                    </svg>
-                  </span>
-                  <span class="problem-index font-mono-meta text-xs font-bold tracking-widest text-brand-orange">
-                    ({String(i + 1).padStart(2, "0")})
-                  </span>
-                </span>
-                <div>
-                  <h3
-                    class="font-display text-2xl sm:text-3xl md:text-4xl text-white uppercase tracking-[-0.03em] leading-[0.95] m-0 transition-colors duration-200"
-                  >
-                    {card.title}
-                  </h3>
-                  <p class="text-white/75 font-sans text-sm sm:text-base leading-relaxed mt-3 mb-0">
-                    {card.description}
-                  </p>
-                </div>
-              </label>
-            </li>
-          ))}
-        </ol>
-
-        <!-- Cierre (§3.4): user request — the "Si marcaste una..." line
-             sits between the last bullet and the CTA, with the live
-             checked-count chip next to it. -->
-        <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
-          <p class="font-sans text-base text-white/85 font-bold m-0">
-            {problems.intro}
-          </p>
-          <span
-            id="problem-counter"
-            data-template={problems.counterLabel}
-            role="status"
-            aria-live="polite"
-            class="hidden font-mono-meta text-[11px] uppercase font-bold tracking-wider text-brand-orange border border-brand-orange px-3 py-1.5 whitespace-nowrap sm:ml-auto"
-          ></span>
-          <a
-            href={problems.ctaHref}
-            class="sm:ml-auto shrink-0 group inline-flex items-center gap-3 bg-brand-orange text-black font-mono-meta text-xs font-bold uppercase px-5 py-3 rounded-full border-2 border-black hover:scale-105 transition-transform duration-200 will-change-transform motion-reduce:transition-none motion-reduce:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+    <!-- §3.4: the four problems as an animated checklist: each row is a
+         real checkbox (click anywhere to mark), the check draws itself,
+         marked rows highlight, and a live counter chip shows the tally. -->
+    <ol class="mt-10 md:mt-12 m-0 p-0 list-none">
+      {problems.cards.map((card, i) => (
+        <li
+          class="problem-row group reveal border-b border-white/15 transition-colors duration-200"
+          style={`transition-delay:${i * 90}ms`}
+        >
+          <label
+            for={`problem-mark-${card.key}`}
+            class="grid grid-cols-[auto_1fr] gap-3 md:gap-6 py-7 md:py-8 px-2 md:px-4 items-start cursor-pointer select-none hover:bg-white/[0.05] transition-colors duration-200"
           >
-            <span>{problems.ctaLabel}</span>
-            <svg
-              viewBox="0 0 24 24"
-              class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3.5"
-              aria-hidden="true"
-            >
-              <path stroke-linecap="square" stroke-linejoin="miter" d="M5 13l4 4L19 7"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-  ) : (
-    <section id="para-quien" class="relative bg-black text-white">
-      <div class="max-w-7xl mx-auto px-4 md:px-12 py-16 md:py-20">
-        <div class="border-b border-white/20 pb-8">
-          <span class="reveal font-mono-meta text-xs uppercase text-brand-orange font-bold tracking-widest block mb-2">
-            {forWho.eyebrow}
-          </span>
-          <h2 data-fit-title class="reveal font-display text-4xl sm:text-6xl md:text-7xl text-white uppercase tracking-[-0.04em] leading-[0.88]">
-            {forWho.title}
-          </h2>
-        </div>
+            <input id={`problem-mark-${card.key}`} data-problem-check type="checkbox" class="peer sr-only" />
+            <span class="problem-marker flex items-center gap-2 md:gap-3 shrink-0 md:pt-1">
+              <span
+                class="problem-check-box w-7 h-7 md:w-8 md:h-8 shrink-0 rounded-full border-2 border-white/30 flex items-center justify-center transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-orange"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-4 h-4 md:w-5 md:h-5 text-black"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3.5"
+                  aria-hidden="true"
+                >
+                  <path class="problem-check-path" d="M5 13l4 4L19 7" stroke-linecap="square" stroke-linejoin="miter"></path>
+                </svg>
+              </span>
+              <span class="problem-index font-mono-meta text-xs font-bold tracking-widest text-brand-orange">
+                ({String(i + 1).padStart(2, "0")})
+              </span>
+            </span>
+            <div>
+              <h3
+                class="font-display text-2xl sm:text-3xl md:text-4xl text-white uppercase tracking-[-0.03em] leading-[0.95] m-0 transition-colors duration-200"
+              >
+                {card.title}
+              </h3>
+              <p class="text-white/75 font-sans text-sm sm:text-base leading-relaxed mt-3 mb-0">
+                {card.description}
+              </p>
+            </div>
+          </label>
+        </li>
+      ))}
+    </ol>
 
-        <!-- Cross / check two columns. The NO card leads: the section's
-             message is no-working-with-anyone, so the orange card
-             carries the exclusions first and the ghost card answers with
-             who the work IS for. -->
-        <div class="grid gap-4 md:grid-cols-2 mt-10 md:mt-12" data-stagger="90">
-          <!-- NO card (first): black face, white copy, orange crosses -->
-          <div class="reveal bg-black text-white border-2 border-white/20 p-8">
-            <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-[-0.03em] leading-tight text-brand-orange border-b border-white/15 pb-4 mb-2 m-0">
-              {forWho.noLabel}
-            </h3>
-            <ul class="m-0 p-0 list-none">
-              {forWho.noItems.map((item) => (
-                <li class="flex items-start gap-3 mt-5">
-                  <svg
-                    class="w-5 h-5 shrink-0 text-brand-orange mt-0.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    stroke-width="2.5"
-                    aria-hidden="true"
-                  >
-                    <path stroke-linecap="square" stroke-linejoin="miter" d="M6 6l12 12M18 6L6 18"></path>
-                  </svg>
-                  <span class="text-white/85 font-sans text-sm leading-relaxed">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <!-- YES card: ghost white-on-black -->
-          <div class="reveal border-2 border-white/20 p-8 bg-white/[0.02] text-white">
-            <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-[-0.03em] leading-tight text-brand-orange border-b border-white/15 pb-4 mb-2 m-0">
-              {forWho.yesLabel}
-            </h3>
-            <ul class="m-0 p-0 list-none">
-              {forWho.yesItems.map((item) => (
-                <li class="flex items-start gap-3 mt-5">
-                  <svg
-                    class="w-5 h-5 shrink-0 text-brand-orange mt-0.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    stroke-width="2.5"
-                    aria-hidden="true"
-                  >
-                    <path stroke-linecap="square" stroke-linejoin="miter" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  <span class="text-white/85 font-sans text-sm leading-relaxed">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <!-- Cierre (§3.8): text only — single CTA policy. -->
-        <div class="mt-10 border-t border-white/20 pt-8">
-          <p class="font-sans text-base text-white/85 font-bold m-0">
-            {forWho.closingText}
-          </p>
-        </div>
-      </div>
-    </section>
-  )
-}
+    <!-- Closing line + live counter chip + CTA (§3.4) -->
+    <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+      <p class="font-sans text-base text-white/85 font-bold m-0">
+        {problems.intro}
+      </p>
+      <span
+        id="problem-counter"
+        data-template={problems.counterLabel}
+        role="status"
+        aria-live="polite"
+        class="hidden font-mono-meta text-[11px] uppercase font-bold tracking-wider text-brand-orange border border-brand-orange px-3 py-1.5 whitespace-nowrap sm:ml-auto"
+      ></span>
+      <a
+        href={problems.ctaHref}
+        class="sm:ml-auto shrink-0 group inline-flex items-center gap-3 bg-brand-orange text-black font-mono-meta text-xs font-bold uppercase px-5 py-3 rounded-full border-2 border-black hover:scale-105 transition-transform duration-200 will-change-transform motion-reduce:transition-none motion-reduce:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      >
+        <span>{problems.ctaLabel}</span>
+        <svg
+          viewBox="0 0 24 24"
+          class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3.5"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
 
 <style>
   /* Animated check: the stroke draws itself when the row is marked. */

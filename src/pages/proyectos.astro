@@ -15,6 +15,10 @@ import ScreenLightbox from "../components/ScreenLightbox.astro";
   lang="es"
   title={pages.proyectos.title}
   description={pages.proyectos.description}
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Proyectos", url: "/proyectos/" },
+  ]}
 >
   <PageBanner lang="es" heroLike
     title={pages.proyectos.h1}

@@ -1,6 +1,10 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import { getContent } from "../lib/content";
 import type { Lang } from "../lib/types";
+import agustinPhoto from "../assets/team/agustin.jpg";
+import francoPhoto from "../assets/team/franco.jpg";
 
 interface Props {
   lang?: Lang;
@@ -8,6 +12,11 @@ interface Props {
 
 const { lang = "es" } = Astro.props;
 const { team } = getContent(lang);
+
+const teamPhotos: Record<string, ImageMetadata> = {
+  agustin: agustinPhoto,
+  franco: francoPhoto,
+};
 
 const title = lang === "en" ? "ENGINEERING SQUAD" : "EQUIPO DE INGENIERÍA";
 const photoSlotLabel = lang === "en" ? "// PHOTO" : "// FOTO";
@@ -23,20 +32,30 @@ const linkedinLabel = lang === "en" ? "LINKEDIN" : "LINKEDIN";
       </h2>
     </div>
 
-    <!-- Misure-style member cards: a real photo slot on top, identity and
-         links below. The slot is a designed placeholder until real
-         per-member photos exist. -->
+    <!-- Misure-style member cards: photo on top, identity and links below. -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8" data-stagger="90">
       {
-        team.map((member) => (
+        team.map((member) => {
+          const photo = member.photoKey ? teamPhotos[member.photoKey] : undefined;
+          return (
           <article class="reveal flex flex-col border-2 border-white/20 bg-black overflow-hidden hover:border-brand-orange transition-colors">
-            <!-- Photo slot (placeholder) -->
-            <div class="relative h-72 md:h-96 bg-black border-b-2 border-white/20">
-              <div class="absolute inset-3 border border-dashed border-white/15 flex items-center justify-center">
-                <span class="font-mono-meta text-[11px] uppercase tracking-widest text-white/70">
-                  {photoSlotLabel}
-                </span>
-              </div>
+            <div class="relative aspect-square bg-black border-b-2 border-white/20 overflow-hidden">
+              {photo ? (
+                <Image
+                  src={photo}
+                  alt={lang === "en" ? `${member.name} — ${member.role} at DEFTCODE®` : `${member.name} — ${member.role} en DEFTCODE®`}
+                  widths={[480, 768, 1024]}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  class="w-full h-full object-cover object-center"
+                  loading="eager"
+                />
+              ) : (
+                <div class="absolute inset-3 border border-dashed border-white/15 flex items-center justify-center">
+                  <span class="font-mono-meta text-[11px] uppercase tracking-widest text-white/70">
+                    {photoSlotLabel}
+                  </span>
+                </div>
+              )}
             </div>
 
             <div class="flex flex-1 flex-col gap-1 p-6 md:p-8">
@@ -86,7 +105,8 @@ const linkedinLabel = lang === "en" ? "LINKEDIN" : "LINKEDIN";
               </div>
             </div>
           </article>
-        ))
+          );
+        })
       }
     </div>
   </div>

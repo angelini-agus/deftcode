@@ -8,6 +8,10 @@ import { pages, siteMeta } from "../lib/content";
   lang="es"
   title={pages.privacidad.title}
   description={pages.privacidad.description}
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Privacidad", url: "/privacidad/" },
+  ]}
 >
   <PageBanner
     eyebrow={pages.privacidad.eyebrow}

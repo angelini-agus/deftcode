@@ -13,6 +13,10 @@ const { pages } = getContent(lang);
   canonical="/en/services/"
   title={pages.servicios.title}
   description={pages.servicios.description}
+  breadcrumbs={[
+    { name: "Home", url: "/en/" },
+    { name: "Services", url: "/en/services/" },
+  ]}
 >
   <div>
     <ServicesList lang={lang} headingTag="h1" />

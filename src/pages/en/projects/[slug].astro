@@ -36,13 +36,32 @@ const { project, prev, next } = Astro.props;
 const assets = projectAssets[project.imageKey];
 const lightboxGalleries = buildLightboxGalleries([project], "en");
 const seoTitle = `${project.metaTitle} // DEFTCODE®`;
-const seoDescription = project.description;
+const seoDescription = project.metaDescription ?? project.description;
+const projectUrl = `https://deftcode.com.ar/en/projects/${project.slug}/`;
+
+const projectSchema = {
+  "@type": "CreativeWork",
+  name: project.metaTitle,
+  description: seoDescription,
+  dateCreated: project.year,
+  creator: { "@id": "https://deftcode.com.ar/#organization" },
+  keywords: project.tags,
+  url: projectUrl,
+};
+
+const breadcrumbs = [
+  { name: "Home", url: "/en/" },
+  { name: "Projects", url: "/en/projects/" },
+  { name: project.metaTitle, url: `/en/projects/${project.slug}/` },
+];
 ---
 
 <BaseLayout
   lang="en"
   title={seoTitle}
   description={seoDescription}
+  jsonLd={projectSchema}
+  breadcrumbs={breadcrumbs}
 >
   <!-- Breadcrumb & Back Link Header -->
   <header class="relative bg-black text-white pt-28 pb-12 px-4 md:px-12">

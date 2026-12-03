@@ -9,12 +9,31 @@ import { getContent } from "../../lib/content";
 
 const content = getContent("en");
 const page = content.pages.nosotros;
+
+const formatPersonName = (raw: string) =>
+  raw.toLowerCase().replace(/(^|\s)\S/g, (char) => char.toUpperCase());
+
+const personSchemas = content.team.map((member) => ({
+  "@type": "Person",
+  name: formatPersonName(member.name),
+  jobTitle: member.role,
+  description: member.bio,
+  worksFor: { "@id": "https://deftcode.com.ar/#organization" },
+  sameAs: [member.github, member.linkedin].filter((u): u is string => Boolean(u)),
+}));
+
+const breadcrumbs = [
+  { name: "Home", url: "/en/" },
+  { name: "About", url: "/en/about/" },
+];
 ---
 
 <BaseLayout
   lang="en"
   title={page.title}
   description={page.description}
+  jsonLd={personSchemas}
+  breadcrumbs={breadcrumbs}
 >
   <PageBanner lang="en" heroLike
     title={page.h1}

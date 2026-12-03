@@ -9,12 +9,24 @@ interface Props {
   dark?: boolean;
   ctaLabel?: string;
   ctaHref?: string;
+  microcopy?: string;
   lang?: Lang;
   heroLike?: boolean;
 }
 
-const { eyebrow, title, intro, dark = false, ctaLabel, ctaHref, lang = "es", heroLike = false } = Astro.props;
+const {
+  eyebrow,
+  title,
+  intro,
+  dark = false,
+  ctaLabel,
+  ctaHref,
+  microcopy,
+  lang = "es",
+  heroLike = false,
+} = Astro.props;
 const { heroContent } = getContent(lang);
+const resolvedMicrocopy = microcopy !== undefined ? microcopy : heroContent.microcopy;
 ---
 
 {
@@ -76,11 +88,15 @@ const { heroContent } = getContent(lang);
                   <path stroke-linecap="square" stroke-linejoin="miter" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                 </svg>
               </a>
-              <p
-                class="font-mono-meta text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-black/75 m-0 text-center whitespace-normal sm:whitespace-nowrap leading-relaxed"
-              >
-                {heroContent.microcopy}
-              </p>
+              {
+                resolvedMicrocopy && (
+                  <p
+                    class="font-mono-meta text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-black/75 m-0 text-center whitespace-normal sm:whitespace-nowrap leading-relaxed"
+                  >
+                    {resolvedMicrocopy}
+                  </p>
+                )
+              }
             </div>
           )
         }

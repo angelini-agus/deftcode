@@ -19,9 +19,9 @@ const waProof = diagnosticoLanding.proofLine;
 <BaseLayout
   lang={lang}
   minimal
+  noindex
   title={pages.diagnostico.title}
   description={pages.diagnostico.description}
-  canonical="/diagnostico/"
 >
   <!-- Hero (§7): H1 + subtítulo + CTA ancla + prueba social -->
   <section id="top" class="relative bg-brand-orange text-black pt-32 pb-16 md:pt-40 md:pb-20 px-4 md:px-12">
@@ -118,26 +118,8 @@ const waProof = diagnosticoLanding.proofLine;
     </div>
   </section>
 
-  <!-- Repeated CTA + same 4-field form (§7) -->
+  <!-- 4-field diagnostic form (§7) -->
   <section class="relative bg-black py-16 md:py-20 px-4 md:px-12">
-    <div class="max-w-7xl mx-auto flex justify-center mb-10">
-      <a
-        href="#formulario"
-        class="group inline-flex items-center gap-3 bg-brand-orange text-black font-mono-meta text-xs sm:text-sm font-bold uppercase px-8 py-5 rounded-full border-2 border-black transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange"
-      >
-        <span>{diagnosticoLanding.ctaLabel}</span>
-        <svg
-          class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1.5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          stroke-width="2.5"
-          aria-hidden="true"
-        >
-          <path stroke-linecap="square" stroke-linejoin="miter" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-        </svg>
-      </a>
-    </div>
     <ContactFormSection lang={lang} embedded />
   </section>
 </BaseLayout>

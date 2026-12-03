@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { lang = "es", embedded = false } = Astro.props;
-const { contactForm, problems } = getContent(lang);
+const { contactForm } = getContent(lang);
 
 // Web3Forms access key (public by design: it ships in the rendered form).
 // Set it in .env so it never lands in the repository. Without it every
@@ -24,12 +24,9 @@ if (import.meta.env.PROD && !ACCESS_KEY) {
 // TODO: Meta Pixel + Conversions API — fire a Lead conversion event on
 // every successful submit before launching paid campaigns
 // (ESTRATEGIA-COPY.md §7 "Reglas de la landing de Meta Ads").
-
-// ?problema=<key> → label map for the preselection note (client-side).
-const problemMap = Object.fromEntries(problems.cards.map((card) => [card.key, card.buttonLabel]));
 ---
 
-<section id="formulario" class={embedded ? "" : "relative bg-black px-4 md:px-12 py-16 md:py-20"}>
+<section id="formulario" class={embedded ? "" : "relative bg-black border-b border-white/15 px-4 md:px-12 py-16 md:py-20"}>
   <div class={embedded ? "max-w-3xl mx-auto" : "max-w-7xl mx-auto"}>
     <div
       id="form-card"
@@ -43,15 +40,6 @@ const problemMap = Object.fromEntries(problems.cards.map((card) => [card.key, ca
       >
         <input type="hidden" name="access_key" value={ACCESS_KEY ?? ""} />
         <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
-        <!-- Problem carried from the home cards (?problema=<key>) -->
-        <input type="hidden" name="problema" id="problema-input" value="" />
-
-        <!-- Preselected problem confirmation (hidden until ?problema= is present) -->
-        <p
-          id="problema-note"
-          class="hidden font-mono-meta text-xs uppercase font-bold text-[#FF4D00] tracking-wider m-0"
-        >
-        </p>
 
         <!-- Nombre -->
         <div class="flex flex-col gap-2">
@@ -152,7 +140,7 @@ const problemMap = Object.fromEntries(problems.cards.map((card) => [card.key, ca
   </div>
 </section>
 
-<script define:vars={{ problemMap, problemPrefix: contactForm.problemSelectedPrefix, embedded }}>
+<script define:vars={{ embedded }}>
   // --- Entry scroll: land on the form card, not the page banner. ---
   // Runs only on the standalone contact pages; the embedded home form keeps
   // its place in the page. Links to /contacto/ carry #formulario, and the
@@ -207,18 +195,6 @@ const problemMap = Object.fromEntries(problems.cards.map((card) => [card.key, ca
     window.addEventListener("hashchange", () => {
       if (window.location.hash === "#formulario") centerFormCard();
     });
-  }
-
-  // --- Problem preselection: ?problema=<key> from the home cards (§3.4) ---
-  var params = new URLSearchParams(window.location.search);
-  var problema = params.get("problema");
-  var problemInput = document.getElementById("problema-input");
-  var problemNote = document.getElementById("problema-note");
-
-  if (problema && problemMap[problema] && problemInput && problemNote) {
-    problemInput.value = problema;
-    problemNote.textContent = problemPrefix + " " + problemMap[problema];
-    problemNote.classList.remove("hidden");
   }
 
   // --- Web3Forms submit + success screen (§7) ---
