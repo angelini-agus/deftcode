@@ -62,15 +62,12 @@ const { stageFan } = getContent(lang);
                       {stage.description}
                     </p>
                   </div>
-                  <a
-                    href={stageFan.ctaHref}
-                    class="group mt-6 self-center inline-flex items-center gap-2 bg-white text-black font-mono-meta text-[11px] font-bold uppercase tracking-wider px-5 py-2.5 rounded-full border-2 border-black hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <span>{stageFan.ctaLabel}</span>
-                    <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
-                      <path stroke-linecap="square" stroke-linejoin="miter" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </a>
+                  <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between font-mono-meta text-[11px] uppercase tracking-widest text-white/50">
+                    <span>DEFTCODE®</span>
+                    <span class="text-brand-orange font-bold">
+                      {String(i + 1).padStart(2, "0")} / {String(stageFan.stages.length).padStart(2, "0")}
+                    </span>
+                  </div>
                 </div>
               </div>
             </article>
@@ -179,15 +176,13 @@ const { stageFan } = getContent(lang);
 
   if (section) {
     const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-fan-card]"));
-    const FAN = [
-      { x: -450, rotate: -9 },
-      { x: -300, rotate: -6 },
-      { x: -150, rotate: -3 },
-      { x: 0, rotate: 0 },
-      { x: 150, rotate: 3 },
-      { x: 300, rotate: 6 },
-      { x: 450, rotate: 9 },
-    ];
+    const mid = (cards.length - 1) / 2;
+    const stepX = cards.length > 1 ? 900 / (cards.length - 1) : 0;
+    const stepRot = cards.length > 1 ? 18 / (cards.length - 1) : 0;
+    const FAN = cards.map((_, i) => ({
+      x: Math.round((i - mid) * stepX),
+      rotate: Number(((i - mid) * stepRot).toFixed(2)),
+    }));
 
     // Hover push: the hovered card lifts, siblings are pushed away by an
     // offset that falls off with distance (adjacent gets the full push).

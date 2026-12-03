@@ -12,7 +12,6 @@ const HeadingTag = headingTag;
 const { servicesHome } = getContent(lang);
 const sectionId = lang === "en" ? "services" : "servicios";
 const basePath = lang === "en" ? "/en/services/" : "/servicios/";
-const sheetLabel = lang === "en" ? "FULL SERVICE SHEET" : "FICHA COMPLETA";
 ---
 
 <section id={sectionId} class="relative bg-black text-white py-20 md:py-24 px-4 md:px-12">
@@ -59,16 +58,6 @@ const sheetLabel = lang === "en" ? "FULL SERVICE SHEET" : "FICHA COMPLETA";
                 <p class="font-sans text-sm sm:text-base text-white/75 leading-relaxed mt-3 mb-0">
                   {item.line}
                 </p>
-
-                {item.slug && (
-                  <a
-                    href={`${basePath}${item.slug}/`}
-                    class="group inline-flex items-center gap-2 font-mono-meta text-[11px] font-bold text-white/70 hover:text-brand-orange uppercase tracking-wider mt-3 transition-colors border-b border-white/20 hover:border-brand-orange pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
-                  >
-                    <span>{sheetLabel}</span>
-                    <span class="transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true">&rarr;</span>
-                  </a>
-                )}
               </div>
 
               <div class="col-span-2 lg:col-span-1 mt-5 lg:mt-1 lg:justify-self-end">

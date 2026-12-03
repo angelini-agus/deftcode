@@ -1,0 +1,100 @@
+---
+import type { Lang } from "../lib/types";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "es" } = Astro.props;
+const isEn = lang === "en";
+
+const copy = isEn
+  ? {
+      eyebrow: "// WHAT THEY ALL SHARE",
+      title: "EVERY PROJECT SHIPS WITH THIS IN WRITING",
+      items: [
+        {
+          index: "01",
+          title: "PROTOTYPE BEFORE SIGNING",
+          body: "You see your system running with your real workflow before paying a dollar.",
+        },
+        {
+          index: "02",
+          title: "CLOSED PRICE AND DATE",
+          body: "Fixed scope in the contract and delivery in 3 to 6 weeks, with no inflating quotes.",
+        },
+        {
+          index: "03",
+          title: "100% YOUR CODE",
+          body: "Repository, documentation, and team training included. No eternal per-user rent.",
+        },
+        {
+          index: "04",
+          title: "WARRANTY AND ON-DEMAND EVOLUTION",
+          body: "Bug fixes on what we deliver are covered by contract at no charge. When you want new features or changes, we agree on development hours on demand, with no forced monthly retainer.",
+        },
+      ],
+    }
+  : {
+      eyebrow: "// QUÉ TIENEN EN COMÚN",
+      title: "CADA PROYECTO SALE CON ESTO POR ESCRITO",
+      items: [
+        {
+          index: "01",
+          title: "PROTOTIPO ANTES DE FIRMAR",
+          body: "Ves tu sistema funcionando con tus datos reales antes de pagar un peso.",
+        },
+        {
+          index: "02",
+          title: "PRECIO Y FECHA CERRADOS",
+          body: "Alcance fijo en contrato y entrega en 3 a 6 semanas, sin presupuestos que se inflan.",
+        },
+        {
+          index: "03",
+          title: "CÓDIGO 100% TUYO",
+          body: "Repositorio, documentación y capacitación incluidos. Cero alquileres eternos por usuario.",
+        },
+        {
+          index: "04",
+          title: "GARANTÍA Y EVOLUCIÓN A DEMANDA",
+          body: "La corrección de errores sobre lo entregado está cubierta por contrato sin cargo. Cuando quieras sumar funciones o cambios nuevos, acordamos horas de desarrollo aparte, sin abono obligatorio.",
+        },
+      ],
+    };
+---
+
+<section class="relative bg-black text-white py-20 px-4 md:px-12">
+  <div class="max-w-7xl mx-auto">
+    <div class="border-b border-white/20 pb-8 mb-12">
+      <span class="reveal font-mono-meta text-xs uppercase text-brand-orange font-bold tracking-widest block mb-2">
+        {copy.eyebrow}
+      </span>
+      <h2 data-decode-title class="reveal font-display text-3xl sm:text-5xl text-white uppercase tracking-[-0.04em] leading-[0.9] max-w-4xl m-0">
+        {copy.title}
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" data-stagger="80">
+      {
+        copy.items.map((item) => (
+          <article class="reveal border-2 border-white/15 bg-white/[0.02] p-6 flex flex-col justify-between transition-all duration-200 hover:border-brand-orange hover:-translate-y-1">
+            <div>
+              <span class="font-mono-meta text-xs font-bold text-brand-orange tracking-widest block mb-4">
+                ({item.index})
+              </span>
+              <h3
+                data-decode-skip
+                class="font-display text-xl uppercase tracking-[-0.03em] leading-tight text-white mb-3 mt-0"
+              >
+                {item.title}
+              </h3>
+            </div>
+            <p class="font-sans text-sm text-white/75 leading-relaxed m-0">
+              {item.body}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

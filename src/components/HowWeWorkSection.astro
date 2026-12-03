@@ -8,9 +8,10 @@ interface Props {
 
 const { lang = "es" } = Astro.props;
 const { howWeWork: process } = getContent(lang);
+const sectionId = lang === "en" ? "how-we-start" : "como-arrancamos";
 ---
 
-<section class="relative bg-brand-orange text-black py-20 px-4 md:px-12">
+<section id={sectionId} class="relative bg-brand-orange text-black py-20 px-4 md:px-12">
   <div class="max-w-7xl mx-auto">
     <div class="border-b-2 border-black pb-8 mb-12">
       <span class="reveal font-mono-meta text-xs uppercase font-bold tracking-widest block mb-2 text-black">

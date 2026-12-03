@@ -2,12 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageBanner from "../../components/PageBanner.astro";
 import ProjectsStack from "../../components/ProjectsStack.astro";
+import ProjectsDeliverables from "../../components/ProjectsDeliverables.astro";
 import CtaSection from "../../components/CtaSection.astro";
 import FeaturedCase from "../../components/FeaturedCase.astro";
 import ClientQuote from "../../components/ClientQuote.astro";
 import { getContent } from "../../lib/content";
-import { Image } from "astro:assets";
-import { buildLightboxGalleries, projectAssets } from "../../lib/project-images";
+import { buildLightboxGalleries } from "../../lib/project-images";
 import ScreenLightbox from "../../components/ScreenLightbox.astro";
 
 const content = getContent("en");
@@ -27,88 +27,18 @@ const { projects } = content;
     ctaHref="/en/contact/#formulario"
   />
 
-  <!-- Social proof + client testimonial share one black block, so the
-       orange banner above and the deck below keep their contrast. -->
+  <!-- Social proof numbers + client testimonial share one black block -->
   <FeaturedCase lang="en">
     <ClientQuote lang="en" compact />
   </FeaturedCase>
 
-  <!-- Interactive Runway Deck -->
+  <!-- Interactive Runway Deck (single showcase for all projects) -->
   <ProjectsStack lang="en" />
 
-  <!-- Directory of Project Cases (Links directly to each dedicated route) -->
-  <section class="relative bg-black text-white py-20 px-4 md:px-12">
-    <div class="max-w-7xl mx-auto">
-      <div class="border-b border-white/20 pb-8 mb-12">
-        <h2 data-fit-title class="reveal font-display text-4xl sm:text-5xl text-white uppercase tracking-[-0.04em] leading-[0.9]">
-          ALL CASE STUDIES
-        </h2>
-      </div>
-
-      <!-- 3-Column Brutalist Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-stagger="90">
-        {
-          projects.map((item, index) => (
-            <a
-              href={`/en/projects/${item.slug}/`}
-              class="reveal group border-2 border-white/20 bg-white/[0.02] flex flex-col justify-between hover:border-brand-orange transition-all duration-300 hover:translate-y-[-4px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
-            >
-              <!-- Card Top: Screenshot Thumbnail Frame -->
-              <div>
-                <div class="flex justify-between items-center text-[11px] font-mono-meta text-white/75 px-4 py-2 bg-black border-b border-white/20">
-                  <span class="font-bold text-brand-orange">[{String(index + 1).padStart(2, "0")}] {item.category}</span>
-                  <span class="text-white/75">{item.year}</span>
-                </div>
-
-                {item.imageKey && projectAssets[item.imageKey] && (
-                  <div class="relative bg-black overflow-hidden aspect-[16/10]">
-                    <Image
-                      src={projectAssets[item.imageKey].main}
-                      alt={projectAssets[item.imageKey].altEn}
-                      width={600}
-                      height={375}
-                      class="img-reveal w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                )}
-
-                <div class="p-6">
-                  {item.client && (
-                    <span class="font-mono-meta text-[11px] uppercase text-brand-orange font-semibold block mb-2 tracking-wide">
-                      // {item.client}
-                    </span>
-                  )}
-                  <h3 class="font-display text-xl sm:text-2xl text-white uppercase tracking-tight leading-tight mb-3 group-hover:text-brand-orange transition-colors">
-                    {item.title}
-                  </h3>
-                  <p class="font-sans text-xs sm:text-sm text-white/75 leading-relaxed line-clamp-3 mb-6">
-                    {item.description}
-                  </p>
-
-                  <!-- Metric Pills -->
-                  <div class="flex flex-wrap gap-1.5 mb-2">
-                    {item.metrics.slice(0, 2).map((metric) => (
-                      <span class="bg-brand-orange text-black font-mono-meta text-[10px] font-bold px-2 py-0.5 uppercase tracking-tight">
-                        {metric}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card Action Footer -->
-              <div class="border-t border-white/10 px-6 py-4 flex items-center justify-between font-mono-meta text-xs uppercase font-bold text-white group-hover:text-brand-orange bg-black/40">
-                <span>VIEW CASE STUDY</span>
-                <span class="transform group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden="true">&rarr;</span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
   <ScreenLightbox lang="en" galleries={buildLightboxGalleries(projects, "en")} />
+
+  <!-- Black contrast block before the final orange CTA -->
+  <ProjectsDeliverables lang="en" />
 
   <CtaSection lang="en" />
 </BaseLayout>

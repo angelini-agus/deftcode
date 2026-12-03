@@ -127,7 +127,7 @@ const esHeroContent: HeroContent = {
     "0 PLAZOS INCUMPLIDOS",
   ],
   ctaLabel: "Pedir mi diagnóstico y prototipo gratis",
-  ctaHref: "/contacto/#formulario",
+  ctaHref: "#formulario",
   ctaSecondaryLabel: "Ver caso real (-$2.8M/mes)",
   ctaSecondaryHref: "/proyectos/empresa-limpieza-rosario/",
   microcopy: "Entrevista de 1 h • Informe en 48 h • Prototipo gratis antes de firmar.",
@@ -1144,39 +1144,27 @@ const esProjects: ProjectItem[] = [
 const esManifesto: ManifestoItem[] = [
   {
     number: "01",
-    title: "EL DINERO AMA LA VELOCIDAD (Y TU EMPRESA TAMBIÉN)",
+    title: "VELOCIDAD MACRO, NO VELOCIDAD DE BORRADOR",
     description:
-      "Cada mes que seguís operando en Excel perdés plata y horas. No hacemos proyectos de 6 meses: entregamos sistemas en producción en 3 a 6 semanas.",
+      "Sacar un borrador con IA en una tarde parece rápido el día 1, pero te frena a los dos meses por retrabajo y fallas. Apuntamos a velocidad macro: llegar a producción en semanas con arquitectura sólida, permisos por rol y código que no tenés que tirar a los tres meses.",
   },
   {
     number: "02",
-    title: "VELOCIDAD REAL EXIGE CALIDAD Y SEGURIDAD",
+    title: "CERO INTERMEDIARIOS, CERO BUROCRACIA",
     description:
-      "Sacar código rápido con IA pero inseguro te frena a los dos meses por retrabajo. Construimos rápido con permisos por rol e historial de cambios.",
+      "Las software factories lentas se esconden detrás de memos, reuniones interminables y project managers que hacen teléfono descompuesto. Acá hablás directo con los ingenieros que escriben el código y decidimos sobre software andando, no sobre documentos de 80 páginas.",
   },
   {
     number: "03",
-    title: "PRIMERO LO VES, DESPUÉS FIRMÁS",
+    title: "POCAS VARIABLES, MÁXIMO IMPACTO",
     description:
-      "Te mostramos el sistema andando antes de cobrarte: prototipo con la lógica de tu negocio.",
+      "En vez de construir 40 funciones que nadie usa ni cambiar todo a ciegas, atacamos las dos o tres palancas que de verdad ahorran horas, frenan fugas o multiplican tus consultas. Lo simple y claro siempre le gana a lo complejo.",
   },
   {
     number: "04",
-    title: "ENTREGAS SEMANALES VISIBLES",
+    title: "CLARIDAD Y RESULTADO ANTES QUE ADORNO",
     description:
-      "Nada de desaparecer hasta el día final. Todos los viernes ves el sistema avanzando en vivo y ajustamos el rumbo en 24 horas.",
-  },
-  {
-    number: "05",
-    title: "FECHA DE ENTREGA Y GARANTÍA POR CONTRATO",
-    description:
-      "Precio cerrado desde el día uno y fecha de lanzamiento firmada. Si aparece un error después de salir a producción, lo arreglamos gratis.",
-  },
-  {
-    number: "06",
-    title: "EL CÓDIGO Y TUS DATOS SON 100% TUYOS",
-    description:
-      "Sin licencias eternas ni secuestro tecnológico. Te entregamos el repositorio, la documentación y capacitamos a tu equipo si querés operarlo solo.",
+      "Un diseño bonito que confunde pierde frente a uno claro que convierte. Cada pantalla tiene que entenderse en segundos, bajar la fricción para tu equipo o tu cliente y responder a números reales de negocio, no a plantillas genéricas.",
   },
 ];
 
@@ -1226,7 +1214,7 @@ const esComparison: ComparisonContent = {
     },
   ],
   ctaLabel: "Ver mi prototipo gratis",
-  ctaHref: "/contacto/#formulario",
+  ctaHref: "#formulario",
 };
 
 // Home: 3-step diagnostic (§3.6).
@@ -1255,7 +1243,7 @@ const esHowWeWork: ProcessContent = {
     },
   ],
   ctaLabel: "Quiero mi diagnóstico gratis",
-  ctaHref: "/contacto/#formulario",
+  ctaHref: "#formulario",
 };
 
 // /nosotros: interactive guarantees & stage support fan.
@@ -1271,46 +1259,40 @@ const esStageFan: StageFanContent = {
   nextAriaLabel: "Siguientes etapas",
   stages: [
     {
-      badge: "PASO 01",
+      badge: "ETAPA 01",
       title: "DIAGNÓSTICO",
       description:
-        "Entrevista de 1 hora + informe en 48 h. Entendemos tu negocio y te decimos dónde se te va la plata.",
+        "Entrevista de 1 hora e informe en 48 h. Entendemos tu operación y te mostramos exactamente dónde se te va la plata.",
     },
     {
-      badge: "PASO 02",
+      badge: "ETAPA 02",
       title: "PROTOTIPO GRATIS",
       description:
-        "Ves una maqueta funcional con tus datos antes de firmar. Si no te convence, no pagás.",
+        "Ves una maqueta funcional con la lógica de tu negocio antes de firmar. Si no te convence, no pagás nada.",
     },
     {
-      badge: "GARANTÍA",
-      title: "PRECIO CERRADO",
+      badge: "ETAPA 03",
+      title: "PRECIO Y FECHA",
       description:
-        "Presupuesto fijo desde el día uno: un anticipo al iniciar y el saldo contra entrega validada en producción.",
+        "Presupuesto cerrado y fecha de entrega firmados en contrato desde el día uno: anticipo al iniciar y saldo contra entrega validada.",
     },
     {
-      badge: "PASO 03",
-      title: "DESARROLLO",
+      badge: "ETAPA 04",
+      title: "AVANCES SEMANALES",
       description:
-        "Avances semanales visibles en un entorno de prueba. Vos opinás mientras se construye.",
+        "Todos los viernes ves el sistema funcionando en un entorno de prueba. Opinás y ajustamos mientras se construye.",
     },
     {
-      badge: "PASO 04",
+      badge: "ETAPA 05",
       title: "LANZAMIENTO",
       description:
-        "Salimos a producción en la fecha firmada por contrato, con documentación y capacitación para tu equipo.",
+        "Salimos a producción en la fecha pactada, con el repositorio 100% tuyo, documentación y capacitación para tu equipo.",
     },
     {
-      badge: "GARANTÍA",
-      title: "ERRORES SIN CARGO",
+      badge: "ETAPA 06",
+      title: "GARANTÍA Y EVOLUCIÓN",
       description:
-        "Si encontrás un error después del lanzamiento, lo arreglamos gratis. Además el código es 100% tuyo.",
-    },
-    {
-      badge: "PASO 05",
-      title: "SOPORTE",
-      description:
-        "Mantenimiento mensual con horas de desarrollo para los cambios que vengan después.",
+        "Errores sobre lo entregado cubiertos por contrato sin cargo. Cuando quieras sumar funciones nuevas, acordamos horas a demanda sin abono obligatorio.",
     },
   ],
 };
@@ -1334,11 +1316,6 @@ const esTeam: TeamMember[] = [
 
 const esFaqList: FaqItem[] = [
   {
-    question: "¿Cuánto cuesta?",
-    answer:
-      "Una landing, desde USD 200. Un CRM o ERP a medida, entre USD 1.000 y 2.000 según alcance. Después del diagnóstico recibís un presupuesto cerrado.",
-  },
-  {
     question: "¿De verdad el diagnóstico es gratis? ¿Cuál es el truco?",
     answer:
       "No hay truco. Preferimos ganarnos tu confianza antes de que gastes un peso. Vos ves qué encontramos y qué conviene, y decidís. El informe es tuyo aunque elijas a otro.",
@@ -1350,11 +1327,6 @@ const esFaqList: FaqItem[] = [
       "Nosotros mismos usamos IA todos los días para acelerar el desarrollo. La diferencia es que la IA sola genera código frágil: sin arquitectura, control de permisos y seguridad, a los pocos meses se cae, duplica datos o expone información sensible de tus clientes y tu facturación. Con nosotros tenés la velocidad de la IA con la garantía de dos ingenieros que firman el resultado.",
   },
   {
-    question: "¿Cuánto demora?",
-    answer:
-      "Landings en 1 a 2 semanas. Sistemas a medida en 3 a 6 semanas, con avances visibles desde los primeros días.",
-  },
-  {
     question: "¿Cómo sé que van a cumplir el plazo si son una empresa nueva?",
     answer:
       "No dependés de nuestra palabra: la fecha de lanzamiento y las entregas semanales quedan en el contrato antes de arrancar. Hasta hoy nunca incumplimos un plazo.",
@@ -1362,12 +1334,12 @@ const esFaqList: FaqItem[] = [
   {
     question: "¿Y si el sistema no se adapta a cómo trabajo?",
     answer:
-      "Por eso primero hacemos el prototipo: lo probás antes de firmar. Después del lanzamiento, el mantenimiento mensual incluye horas de desarrollo para los cambios.",
+      "Por eso primero hacemos el prototipo: lo probás con tu lógica real antes de firmar. Después del lanzamiento, los errores sobre lo entregado se corrigen sin cargo y cualquier cambio o módulo nuevo se acuerda por horas a demanda, sin abono obligatorio.",
   },
   {
     question: "¿Qué pasa después del lanzamiento?",
     answer:
-      "Seguimos disponibles. Si encontramos un error, te avisamos antes de que lo notes. Si lo encontrás vos, nos escribís y lo resolvemos sin cargo.",
+      "Seguimos disponibles. Si encontramos un error, te avisamos antes de que lo notes. Si lo encontrás vos, nos escribís y lo resolvemos sin cargo por contrato.",
   },
   {
     question: "¿El sitio incluye SEO?",
@@ -1377,12 +1349,7 @@ const esFaqList: FaqItem[] = [
   {
     question: "¿El código es mío?",
     answer:
-      "Sí, 100%. Podés contratar mantenimiento con nosotros o capacitamos a tu equipo para que sea autónomo.",
-  },
-  {
-    question: "¿Cómo es el pago?",
-    answer:
-      "Presupuesto cerrado. Un anticipo al iniciar y el saldo contra entrega validada en producción.",
+      "Sí, 100%. Te entregamos el repositorio y la documentación, y capacitamos a tu equipo si querés operarlo solo.",
   },
 ];
 
@@ -1473,7 +1440,7 @@ const esProblems: ProblemsContent = {
   closingText: "Cada problema tiene su solución y todas empiezan igual: con un diagnóstico gratis.",
   counterLabel: "MARCADAS {n}/4",
   ctaLabel: "Quiero mi diagnóstico gratis",
-  ctaHref: "/contacto/#formulario",
+  ctaHref: "#formulario",
 };
 
 // ==========================================
@@ -1481,15 +1448,15 @@ const esProblems: ProblemsContent = {
 // ==========================================
 
 const esFeaturedCase: FeaturedCaseContent = {
-  eyebrow: "// CASO REAL",
-  title: "UNA EMPRESA DE LIMPIEZA DE ROSARIO DEJÓ LAS PLANILLAS Y HOY AHORRA $2.8M ARS POR MES.",
+  eyebrow: "// IMPACTO EN PRODUCCIÓN",
+  title: "NÚMEROS REALES DE SISTEMAS QUE YA CORREN EN EMPRESAS.",
   description:
-    "Pidieron control de asistencia. Terminamos unificando asistencia, sueldos, impuestos y stock de más de 30 edificios en un solo sistema. Cero quejas por inasistencia.",
+    "Cada proyecto arranca con un diagnóstico medible y termina en producción con resultados verificables.",
   stats: [
-    "-$2.8M ARS/MES EN SUELDOS",
-    "0 QUEJAS POR INASISTENCIA",
-    "30+ EDIFICIOS EN VIVO",
-    "100% TRAZABLE",
+    "-$2.8M ARS/MES AHORRADOS EN UN SOLO ERP",
+    "6 SISTEMAS Y LANDINGS EN PRODUCCIÓN",
+    "48 HORAS PARA TU INFORME DE DIAGNÓSTICO",
+    "0 PLAZOS INCUMPLIDOS HASTA HOY",
   ],
   calcCtaLabel: "Calculá cuánto ahorraría tu empresa",
   // TODO: lead magnet calculator pending (ESTRATEGIA-COPY.md §8). Keep the placeholder href.
@@ -1507,42 +1474,35 @@ const esServicesHome: ServicesHomeContent = {
   intro: "Todo empieza con el diagnóstico. Después decidimos qué construir según lo que encontremos.",
   items: [
     {
-      index: "00",
-      title: "EMPEZÁ ACÁ: DIAGNÓSTICO DEFT",
-      line: "Entrevista de 1 hora, informe en 48 h y prototipo gratis.",
-      buttonLabel: "Agendá la entrevista",
-      buttonHref: "/contacto/#formulario",
-    },
-    {
       index: "01",
       title: "SISTEMAS DE GESTIÓN (ERP)",
-      line: "Asistencia, sueldos, stock, facturación y remitos en un solo lugar. Entre USD 1.000 y 2.000 según alcance. Listo en 3 a 6 semanas.",
-      buttonLabel: "Ver un ERP funcionando",
-      buttonHref: "/proyectos/empresa-limpieza-rosario/",
+      line: "Asistencia, sueldos, stock, facturación y remitos en un solo panel a medida, o módulos encima de tu ERP actual.",
+      buttonLabel: "Ver cómo funciona un ERP",
+      buttonHref: "/servicios/sistemas-gestion-erp/",
       slug: "sistemas-gestion-erp",
     },
     {
       index: "02",
       title: "CRM Y VENTAS",
-      line: "Que no se pierda ninguna consulta ni ningún turno. Entre USD 1.000 y 2.000 según alcance.",
-      buttonLabel: "Ver un CRM funcionando",
-      buttonHref: "/proyectos/crm-concesionaria-rosario/",
+      line: "Que no se pierda ninguna consulta ni ningún turno: embudo, cotizador en minutos y portal B2B para clientes recurrentes.",
+      buttonLabel: "Ver cómo funciona un CRM",
+      buttonHref: "/servicios/sistemas-gestion-ventas/",
       slug: "sistemas-gestion-ventas",
     },
     {
       index: "03",
       title: "LANDING + SEO + META ADS",
-      line: "Web, SEO y anuncios para traer consultas todos los meses. Landing desde USD 200, lista en 1 a 2 semanas; SEO y ads en plan mensual.",
-      buttonLabel: "Traéme más consultas",
-      buttonHref: "/contacto/?problema=web#formulario",
+      line: "Web rápida con código propio, SEO técnico y anuncios pensados para bajar tu costo por consulta y traer clientes todos los meses.",
+      buttonLabel: "Ver detalle de landings",
+      buttonHref: "/servicios/landing-pages/",
       slug: "landing-pages",
     },
     {
       index: "04",
       title: "AUTOMATIZACIÓN CON IA",
-      line: "Que tu equipo deje de repetir tareas: WhatsApp, AFIP/ARCA, integraciones. Se cotiza en el diagnóstico.",
+      line: "Que tu equipo deje de copiar datos entre sistemas: conectamos tienda, ERP, CRM, WhatsApp y AFIP/ARCA con IA controlada.",
       buttonLabel: "Ver qué se puede automatizar",
-      buttonHref: "/proyectos/gestion-legal-estudio/",
+      buttonHref: "/servicios/automatizacion-ia/",
       slug: "automatizacion-ia",
     },
   ],
@@ -1587,10 +1547,10 @@ const esContactForm: ContactFormContent = {
   problemSelectedPrefix: "Marcaste:",
   submitLabel: "Pedir mi diagnóstico y prototipo gratis",
   microcopy:
-    "Te respondemos hoy • Sin compromiso • Solo usamos tus datos para contactarte.",
+    "Contacto inmediato por WhatsApp • Diagnóstico en 48 h reloj • Sin compromiso.",
   successTitlePrefix: "Listo,",
   successBody:
-    "Ya recibimos tus datos. Te escribimos hoy por WhatsApp para coordinar tu entrevista de 1 hora. Mientras tanto:",
+    "Ya recibimos tus datos. Te escribimos enseguida por WhatsApp para coordinar tu entrevista y entregar tu diagnóstico en 48 h reloj. Mientras tanto:",
   successCalcLabel: "Calculá cuánto te cuestan tus planillas hoy.",
   // TODO: lead magnet calculator pending (ESTRATEGIA-COPY.md §8).
   successCalcHref: "#",
@@ -1728,7 +1688,7 @@ const enHeroContent: HeroContent = {
     "0 MISSED DEADLINES",
   ],
   ctaLabel: "Get my diagnosis and free prototype",
-  ctaHref: "/en/contact/#formulario",
+  ctaHref: "#formulario",
   ctaSecondaryLabel: "See the real case (-$2.8M/mo)",
   ctaSecondaryHref: "/en/projects/empresa-limpieza-rosario/",
   microcopy: "1-hour interview • Report in 48 h • Free prototype before signing.",
@@ -2743,39 +2703,27 @@ const enProjects: ProjectItem[] = [
 const enManifesto: ManifestoItem[] = [
   {
     number: "01",
-    title: "THE MONEY LOVES SPEED (AND SO DOES YOUR BUSINESS)",
+    title: "MACRO SPEED, NOT FIRST-DRAFT SPEED",
     description:
-      "Every month you keep operating in spreadsheets costs you money and hours. We don't run 6-month projects: we ship systems to production in 3 to 6 weeks.",
+      "Spinning up an AI draft in an afternoon feels fast on day one, then stalls two months in with rework and failures. We optimize for macro speed: shipping to production in weeks with solid architecture, role permissions, and code you will not have to throw away.",
   },
   {
     number: "02",
-    title: "REAL SPEED DEMANDS QUALITY AND SECURITY",
+    title: "ZERO MIDDLEMEN, ZERO BUREAUCRACY",
     description:
-      "Fast but insecure AI-generated code slows you down two months in with rework. We build fast with role permissions and change history.",
+      "Slow software factories hide behind memos, endless meetings, and project managers playing telephone. Here you talk directly to the engineers writing the code, and we make decisions on working software, not 80-page specs.",
   },
   {
     number: "03",
-    title: "YOU SEE IT FIRST, THEN YOU SIGN",
+    title: "FEWER VARIABLES, BIGGER IMPACT",
     description:
-      "You see it running before you pay: a prototype with your business logic.",
+      "Instead of building 40 features nobody uses or redesigning blindly, we target the two or three levers that actually save hours, plug revenue leaks, or lift conversions. Simple and clear beats complex every time.",
   },
   {
     number: "04",
-    title: "VISIBLE WEEKLY DELIVERIES",
+    title: "CLARITY AND OUTCOMES OVER DECORATION",
     description:
-      "No disappearing until the final day. Every Friday you see the system advancing live, and we adjust course within 24 hours.",
-  },
-  {
-    number: "05",
-    title: "DELIVERY DATE AND GUARANTEE IN THE CONTRACT",
-    description:
-      "Closed price from day one and a signed launch date. If a bug appears after going to production, we fix it for free.",
-  },
-  {
-    number: "06",
-    title: "THE CODE AND YOUR DATA ARE 100% YOURS",
-    description:
-      "No eternal licenses, no vendor lock-in. We hand over the repository and documentation, and we train your team if you want to run it yourself.",
+      "A pretty interface that confuses people loses to a clear one that converts. Every screen must be understood in seconds, lower friction for your team or customers, and answer to real business numbers.",
   },
 ];
 
@@ -2823,7 +2771,7 @@ const enComparison: ComparisonContent = {
     },
   ],
   ctaLabel: "See my free prototype",
-  ctaHref: "/en/contact/#formulario",
+  ctaHref: "#formulario",
 };
 
 // EN home: 3-step diagnostic (§3.6).
@@ -2852,7 +2800,7 @@ const enHowWeWork: ProcessContent = {
     },
   ],
   ctaLabel: "Get my free diagnosis",
-  ctaHref: "/en/contact/#formulario",
+  ctaHref: "#formulario",
 };
 
 // EN /about: interactive guarantees & stage support fan.
@@ -2868,46 +2816,40 @@ const enStageFan: StageFanContent = {
   nextAriaLabel: "Next stages",
   stages: [
     {
-      badge: "STEP 01",
+      badge: "STAGE 01",
       title: "DIAGNOSIS",
       description:
-        "1-hour interview + 48 h report. We understand your business and tell you where money leaks.",
+        "1-hour interview and a 48 h report. We understand your operation and show you exactly where money leaks.",
     },
     {
-      badge: "STEP 02",
+      badge: "STAGE 02",
       title: "FREE PROTOTYPE",
       description:
-        "You see a working mockup with your data before signing. If you don't like it, you don't pay.",
+        "You see a working mockup with your business logic before signing. If it doesn't convince you, you pay nothing.",
     },
     {
-      badge: "GUARANTEE",
-      title: "CLOSED PRICE",
+      badge: "STAGE 03",
+      title: "PRICE AND DATE",
       description:
-        "Fixed budget from day one: an upfront deposit to start and the balance on validated production delivery.",
+        "Closed budget and launch date signed in the contract from day one: deposit to start and balance on validated delivery.",
     },
     {
-      badge: "STEP 03",
-      title: "DEVELOPMENT",
+      badge: "STAGE 04",
+      title: "WEEKLY PROGRESS",
       description:
-        "Weekly visible progress on a test environment. You weigh in while it gets built.",
+        "Every Friday you see the system running on a staging environment. You give feedback while it gets built.",
     },
     {
-      badge: "STEP 04",
+      badge: "STAGE 05",
       title: "LAUNCH",
       description:
-        "Production with documentation and training for your team, on the exact date written in the contract.",
+        "We go live on the contracted date with 100% of the repository in your hands, documentation, and team training.",
     },
     {
-      badge: "GUARANTEE",
-      title: "FREE BUG FIXES",
+      badge: "STAGE 06",
+      title: "WARRANTY & EVOLUTION",
       description:
-        "If a bug appears after launch, we fix it for free. Plus, the code is 100% yours.",
-    },
-    {
-      badge: "STEP 05",
-      title: "SUPPORT",
-      description:
-        "Monthly maintenance with development hours for whatever comes after launch.",
+        "Bugs on delivered scope are fixed free of charge by contract. When you want new features, we agree on hours on demand with no forced retainer.",
     },
   ],
 };
@@ -2931,25 +2873,15 @@ const enTeam: TeamMember[] = [
 
 const enFaqList: FaqItem[] = [
   {
-    question: "How much does it cost?",
-    answer:
-      "A landing page, from USD 200. A custom CRM or ERP, between USD 1,000 and 2,000 depending on scope. After the diagnosis you receive a closed quote.",
-  },
-  {
     question: "Is the diagnosis really free? What's the catch?",
     answer:
-      "There is no catch. We would rather earn your trust before you spend a peso. You see what we find and what fits, and you decide. The report is yours even if you choose someone else.",
+      "There is no catch. We would rather earn your trust before you spend a dollar. You see what we find and what fits, and you decide. The report is yours even if you choose someone else.",
   },
   {
     // EN mirror of the AI objection FAQ.
     question: "Why hire you when AI tools can build apps fast today?",
     answer:
       "We use AI every day to speed up development ourselves. The difference is that AI alone generates fragile code: without architecture, permission control and security, it crashes, duplicates data or exposes sensitive client and billing information within months. With us you get the speed of AI with the guarantee of two engineers who sign off on the result.",
-  },
-  {
-    question: "How long does it take?",
-    answer:
-      "Landing pages in 1 to 2 weeks. Custom systems in 3 to 6 weeks, with visible progress from the first days.",
   },
   {
     question: "How do I know you'll meet the deadline if you're a new company?",
@@ -2959,12 +2891,12 @@ const enFaqList: FaqItem[] = [
   {
     question: "What if the system doesn't fit how I work?",
     answer:
-      "That's why we build the prototype first: you test it before signing. After launch, monthly maintenance includes development hours for changes.",
+      "That's why we build the prototype first: you test it with your real logic before signing. After launch, bug fixes on delivered scope are covered free by contract and new features are agreed on demand, with no forced retainer.",
   },
   {
     question: "What happens after launch?",
     answer:
-      "We stay available. If we find a bug, we tell you before you notice it. If you find it, you write to us and we fix it at no charge.",
+      "We stay available. If we find a bug, we tell you before you notice it. If you find it, you write to us and we fix it at no charge by contract.",
   },
   {
     question: "Does the website include SEO?",
@@ -2974,12 +2906,7 @@ const enFaqList: FaqItem[] = [
   {
     question: "Is the code mine?",
     answer:
-      "Yes, 100%. You can contract maintenance with us or we train your team to be self-sufficient.",
-  },
-  {
-    question: "How does payment work?",
-    answer:
-      "Closed quote. An advance payment at kickoff and the balance against a validated production delivery.",
+      "Yes, 100%. We hand over the repository and documentation, and we train your team if you want to run it independently.",
   },
 ];
 
@@ -3066,7 +2993,7 @@ const enProblems: ProblemsContent = {
   closingText: "Every problem has a solution and they all start the same way: with a free diagnosis.",
   counterLabel: "{n}/4 CHECKED",
   ctaLabel: "Get my free diagnosis",
-  ctaHref: "/en/contact/#formulario",
+  ctaHref: "#formulario",
 };
 
 // ==========================================
@@ -3074,15 +3001,15 @@ const enProblems: ProblemsContent = {
 // ==========================================
 
 const enFeaturedCase: FeaturedCaseContent = {
-  eyebrow: "// A REAL CASE",
-  title: "A CLEANING COMPANY IN ROSARIO DROPPED ITS SPREADSHEETS AND NOW SAVES $2.8M ARS PER MONTH.",
+  eyebrow: "// PRODUCTION IMPACT",
+  title: "REAL NUMBERS FROM SYSTEMS ALREADY RUNNING IN COMPANIES.",
   description:
-    "They asked for attendance control. We ended up unifying attendance, payroll, taxes and stock for 30+ buildings in one system. Zero absence complaints.",
+    "Every project starts with a measurable diagnosis and ships to production with verifiable results.",
   stats: [
-    "-$2.8M ARS/MO IN PAYROLL",
-    "0 ABSENCE COMPLAINTS",
-    "30+ BUILDINGS LIVE",
-    "100% TRACEABLE",
+    "-$2.8M ARS/MO SAVED BY ONE ERP",
+    "6 SYSTEMS AND LANDINGS LIVE",
+    "48 HOURS TO YOUR DIAGNOSIS REPORT",
+    "0 MISSED DEADLINES TO DATE",
   ],
   calcCtaLabel: "Calculate what your company would save",
   // TODO: lead magnet calculator pending (ESTRATEGIA-COPY.md §8). Keep the placeholder href.
@@ -3100,42 +3027,35 @@ const enServicesHome: ServicesHomeContent = {
   intro: "Everything starts with the diagnosis. We decide what to build after the diagnosis.",
   items: [
     {
-      index: "00",
-      title: "START HERE: DEFT DIAGNOSIS",
-      line: "A 1-hour interview, a 48 h report and a free prototype.",
-      buttonLabel: "Book the interview",
-      buttonHref: "/en/contact/#formulario",
-    },
-    {
       index: "01",
       title: "MANAGEMENT SYSTEMS (ERP)",
-      line: "Attendance, payroll, stock, invoicing and delivery notes in one place. Between USD 1,000 and 2,000 depending on scope. Ready in 3 to 6 weeks.",
-      buttonLabel: "See an ERP working",
-      buttonHref: "/en/projects/empresa-limpieza-rosario/",
+      line: "Attendance, payroll, stock, invoicing, and delivery notes in one custom panel, or modules built on top of your current ERP.",
+      buttonLabel: "See how an ERP works",
+      buttonHref: "/en/services/erp-systems/",
       slug: "erp-systems",
     },
     {
       index: "02",
       title: "CRM & SALES",
-      line: "So no inquiry and no appointment gets lost. Between USD 1,000 and 2,000 depending on scope.",
-      buttonLabel: "See a CRM working",
-      buttonHref: "/en/projects/crm-concesionaria-rosario/",
+      line: "So no inquiry and no appointment gets lost: pipeline, fast quote engine, and B2B portal for repeat buyers.",
+      buttonLabel: "See how a CRM works",
+      buttonHref: "/en/services/sales-management-systems/",
       slug: "sales-management-systems",
     },
     {
       index: "03",
       title: "LANDING + SEO + META ADS",
-      line: "SEO and ads to bring in inquiries every month. Landing from USD 200, ready in 1 to 2 weeks; SEO and ads on a monthly plan.",
-      buttonLabel: "Bring me more inquiries",
-      buttonHref: "/en/contact/?problema=web#formulario",
+      line: "Fast site with your own code, technical SEO, and ads built to lower your cost per lead and bring inquiries every month.",
+      buttonLabel: "See landing details",
+      buttonHref: "/en/services/landing-pages/",
       slug: "landing-pages",
     },
     {
       index: "04",
       title: "AI AUTOMATION",
-      line: "So your team stops repeating tasks: WhatsApp, AFIP/ARCA, integrations. Quoted during the diagnosis.",
+      line: "So your team stops copying data between tools: storefront, ERP, CRM, WhatsApp, and invoicing connected with controlled AI.",
       buttonLabel: "See what can be automated",
-      buttonHref: "/en/projects/gestion-legal-estudio/",
+      buttonHref: "/en/services/ai-automation/",
       slug: "ai-automation",
     },
   ],
@@ -3178,10 +3098,10 @@ const enContactForm: ContactFormContent = {
   problemSelectedPrefix: "You checked:",
   submitLabel: "Get my diagnosis and free prototype",
   microcopy:
-    "We answer today • No commitment • We only use your data to contact you.",
+    "Immediate WhatsApp reply • Diagnosis in 48 hours • No commitment.",
   successTitlePrefix: "Done,",
   successBody:
-    "Got it. We message you today on WhatsApp to schedule your 1-hour interview. Meanwhile:",
+    "Got it. We message you right away on WhatsApp to schedule your interview and deliver your 48-hour diagnosis. Meanwhile:",
   successCalcLabel: "Calculate what your spreadsheets cost you today.",
   // TODO: lead magnet calculator pending (ESTRATEGIA-COPY.md §8).
   successCalcHref: "#",
