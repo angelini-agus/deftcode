@@ -34,7 +34,7 @@ interface Props {
 
 const { project, prev, next } = Astro.props;
 const assets = projectAssets[project.imageKey];
-const lightboxGalleries = buildLightboxGalleries([project], "es");
+const lightboxGalleries = await buildLightboxGalleries([project], "es");
 const seoTitle = `${project.metaTitle} // DEFTCODE®`;
 const seoDescription = project.metaDescription ?? project.description;
 const projectUrl = `https://deftcode.com.ar/proyectos/${project.slug}/`;
@@ -145,11 +145,14 @@ const breadcrumbs = [
             <Image
               src={assets.main}
               alt={assets.altEs}
+              widths={[480, 768, 1200, 1600]}
+              sizes="(max-width: 767px) 92vw, (max-width: 1279px) 90vw, 1280px"
               width={1600}
               height={1000}
               quality={90}
               class="img-reveal w-full h-auto object-cover"
               loading="eager"
+              decoding="async"
             />
           </div>
         )}
@@ -295,10 +298,14 @@ const breadcrumbs = [
                 <Image
                   src={imgItem.src}
                   alt={imgItem.altEs}
+                  widths={[480, 768, 1200, 1600]}
+                  sizes="(max-width: 767px) 92vw, 45vw"
                   width={1600}
                   height={1000}
                   quality={90}
                   class="img-reveal w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span
                   class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/70 border border-white/30 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"

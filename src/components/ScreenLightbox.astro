@@ -1,21 +1,10 @@
 ---
 import type { Lang } from "../lib/types";
-
-interface LightboxItem {
-  src: string;
-  w: number;
-  h: number;
-  caption: string;
-}
-
-interface LightboxGallery {
-  title: string;
-  items: LightboxItem[];
-}
+import type { LightboxGalleryPayload } from "../lib/project-images";
 
 interface Props {
   lang?: Lang;
-  galleries: Record<string, LightboxGallery>;
+  galleries: Record<string, LightboxGalleryPayload>;
 }
 
 const { lang = "es", galleries } = Astro.props;
@@ -89,14 +78,18 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
 <script>
   // Fullscreen horizontal gallery (Wispr-style): click a screenshot, the
   // lightbox takes the whole screen and you scroll the screens sideways.
-  // Images use the untouched original PNGs (1920px) for maximum quality.
+  // Images use responsive high-quality WebP variants (up to 1920px desktop,
+  // 1080px mobile) for crisp UI detail without shipping raw PNGs.
   const lightboxDataEl = document.getElementById("screen-lightbox-data");
   const root = document.getElementById("screen-lightbox");
 
   if (lightboxDataEl && root) {
     const galleries = JSON.parse(lightboxDataEl.textContent ?? "{}") as Record<
       string,
-      { title: string; items: { src: string; w: number; h: number; caption: string }[] }
+      {
+        title: string;
+        items: { src: string; srcMobile: string; wMobile: number; w: number; h: number; caption: string }[];
+      }
     >;
     const track = root.querySelector<HTMLDivElement>("[data-lb-track]");
     const counter = root.querySelector<HTMLElement>("[data-lb-counter]");
@@ -108,6 +101,7 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
     if (track && counter && titleEl && closeBtn && prevBtn && nextBtn) {
       let isOpen = false;
       let currentIndex = 0;
+      let slideWidth = 0;
       let lastTrigger: HTMLElement | null = null;
       const focusableControls: HTMLElement[] = [closeBtn, prevBtn, nextBtn];
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -115,11 +109,17 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
       const slideCount = () => track.children.length;
       const pad = (n: number) => String(n).padStart(2, "0");
 
-      const updateCounter = () => {
+      const measureSlideWidth = () => {
         const first = track.firstElementChild as HTMLElement | null;
-        const slideW = first ? first.getBoundingClientRect().width : 1;
+        slideWidth = first ? first.getBoundingClientRect().width : track.clientWidth || 1;
+      };
+
+      const updateCounter = (force = false) => {
+        const slideW = slideWidth || track.clientWidth || 1;
         const idx = slideW > 0 ? Math.round(track.scrollLeft / slideW) : 0;
-        currentIndex = Math.min(Math.max(idx, 0), Math.max(slideCount() - 1, 0));
+        const nextIndex = Math.min(Math.max(idx, 0), Math.max(slideCount() - 1, 0));
+        if (!force && nextIndex === currentIndex) return;
+        currentIndex = nextIndex;
         counter.textContent = `${pad(currentIndex + 1)} / ${pad(slideCount())}`;
       };
 
@@ -146,10 +146,13 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
               "snap-center shrink-0 w-full h-full flex flex-col items-center justify-center gap-4 p-4 pt-16 md:p-16 md:pt-20 m-0";
             const img = document.createElement("img");
             img.src = item.src;
+            img.srcset = `${item.srcMobile} ${item.wMobile}w, ${item.src} ${item.w}w`;
+            img.sizes = "100vw";
             img.width = item.w;
             img.height = item.h;
             img.alt = item.caption;
             img.loading = "lazy";
+            img.decoding = "async";
             img.className = "max-h-[74vh] w-auto max-w-full object-contain";
             const caption = document.createElement("figcaption");
             caption.className =
@@ -170,9 +173,10 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
 
         // Jump straight to the requested screen (no smooth flight on open).
         requestAnimationFrame(() => {
+          measureSlideWidth();
           const target = track.children[Math.min(index, slideCount() - 1)] as HTMLElement | undefined;
           if (target) track.scrollTo({ left: target.offsetLeft, behavior: "auto" });
-          updateCounter();
+          updateCounter(true);
           closeBtn.focus();
         });
       };
@@ -198,7 +202,14 @@ const dialogLabel = lang === "en" ? "Fullscreen screen gallery" : "Galería de p
       prevBtn.addEventListener("click", () => goTo(currentIndex - 1));
       nextBtn.addEventListener("click", () => goTo(currentIndex + 1));
 
-      track.addEventListener("scroll", updateCounter, { passive: true });
+      track.addEventListener("scroll", () => updateCounter(false), { passive: true });
+      window.addEventListener(
+        "resize",
+        () => {
+          if (isOpen) measureSlideWidth();
+        },
+        { passive: true },
+      );
 
       // Vertical wheel scrolls the gallery sideways (Wispr behavior).
       track.addEventListener(

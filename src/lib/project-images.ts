@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
 import type { ProjectItem } from "./types";
 
 // Limpieza
@@ -63,41 +64,79 @@ export interface ProjectAsset {
   gallery: GalleryItem[];
 }
 
-export interface LightboxGalleryPayload {
-  title: string;
-  items: {
-    src: string;
-    w: number;
-    h: number;
-    caption: string;
-  }[];
+export interface LightboxGalleryItem {
+  src: string;
+  srcMobile: string;
+  wMobile: number;
+  w: number;
+  h: number;
+  caption: string;
 }
 
-// Serializable galleries for the fullscreen lightbox. Items carry the
-// untouched original PNG URLs (1920px) — best possible quality — and the
-// caption already resolved per locale (the client script has no server
-// variables available).
-export const buildLightboxGalleries = (
+export interface LightboxGalleryPayload {
+  title: string;
+  items: LightboxGalleryItem[];
+}
+
+// Serializable galleries for the fullscreen lightbox. Emits two high-quality
+// WebP variants per screenshot (up to 1920px q=95 for desktop, up to 1080px
+// q=92 for mobile) so UI screenshots stay razor-sharp without shipping raw PNGs.
+export const buildLightboxGalleries = async (
   projects: Pick<ProjectItem, "title" | "imageKey">[],
   lang: "es" | "en" = "es",
-): Record<string, LightboxGalleryPayload> => {
+): Promise<Record<string, LightboxGalleryPayload>> => {
+  const entries = await Promise.all(
+    projects.map(async (project) => {
+      const asset = project.imageKey ? projectAssets[project.imageKey] : undefined;
+      if (!asset || !project.imageKey) return null;
+
+      const items = await Promise.all(
+        asset.gallery.map(async (item): Promise<LightboxGalleryItem> => {
+          const desktopWidth = Math.min(1920, item.src.width);
+          const mobileWidth = Math.min(1080, item.src.width);
+          const [desktopImg, mobileImg] = await Promise.all([
+            getImage({
+              src: item.src,
+              width: desktopWidth,
+              format: "webp",
+              quality: 95,
+            }),
+            getImage({
+              src: item.src,
+              width: mobileWidth,
+              format: "webp",
+              quality: 92,
+            }),
+          ]);
+
+          const w = Number(desktopImg.attributes.width) || desktopWidth;
+          const h =
+            Number(desktopImg.attributes.height) ||
+            Math.round((item.src.height * w) / item.src.width);
+          const wMobile = Number(mobileImg.attributes.width) || mobileWidth;
+
+          return {
+            src: desktopImg.src,
+            srcMobile: mobileImg.src,
+            wMobile,
+            w,
+            h,
+            caption:
+              (lang === "en" ? item.captionEn : item.captionEs) ??
+              item.captionEs ??
+              item.captionEn ??
+              project.title,
+          };
+        }),
+      );
+
+      return [project.imageKey, { title: project.title, items }] as const;
+    }),
+  );
+
   const payload: Record<string, LightboxGalleryPayload> = {};
-  for (const project of projects) {
-    const asset = project.imageKey ? projectAssets[project.imageKey] : undefined;
-    if (!asset || !project.imageKey) continue;
-    payload[project.imageKey] = {
-      title: project.title,
-      items: asset.gallery.map((item) => ({
-        src: item.src.src,
-        w: item.src.width,
-        h: item.src.height,
-        caption:
-          (lang === "en" ? item.captionEn : item.captionEs) ??
-          item.captionEs ??
-          item.captionEn ??
-          project.title,
-      })),
-    };
+  for (const entry of entries) {
+    if (entry) payload[entry[0]] = entry[1];
   }
   return payload;
 };

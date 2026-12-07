@@ -13,6 +13,7 @@ import ScreenLightbox from "../../components/ScreenLightbox.astro";
 const content = getContent("en");
 const page = content.pages.proyectos;
 const { projects } = content;
+const lightboxGalleries = await buildLightboxGalleries(projects, "en");
 ---
 
 <BaseLayout
@@ -39,7 +40,7 @@ const { projects } = content;
   <!-- Interactive Runway Deck (single showcase for all projects) -->
   <ProjectsStack lang="en" />
 
-  <ScreenLightbox lang="en" galleries={buildLightboxGalleries(projects, "en")} />
+  <ScreenLightbox lang="en" galleries={lightboxGalleries} />
 
   <!-- Black contrast block before the final orange CTA -->
   <ProjectsDeliverables lang="en" />

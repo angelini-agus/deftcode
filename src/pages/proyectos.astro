@@ -9,6 +9,8 @@ import ClientQuote from "../components/ClientQuote.astro";
 import { pages, projects } from "../lib/content";
 import { buildLightboxGalleries } from "../lib/project-images";
 import ScreenLightbox from "../components/ScreenLightbox.astro";
+
+const lightboxGalleries = await buildLightboxGalleries(projects, "es");
 ---
 
 <BaseLayout
@@ -35,7 +37,7 @@ import ScreenLightbox from "../components/ScreenLightbox.astro";
   <!-- Interactive Runway Deck (single showcase for all projects) -->
   <ProjectsStack lang="es" />
 
-  <ScreenLightbox lang="es" galleries={buildLightboxGalleries(projects, "es")} />
+  <ScreenLightbox lang="es" galleries={lightboxGalleries} />
 
   <!-- Black contrast block before the final orange CTA -->
   <ProjectsDeliverables lang="es" />
