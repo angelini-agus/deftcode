@@ -439,26 +439,33 @@ const splitHighlight = (text: string, phrase: string | undefined) => {
         if (nextName) label.textContent = nextName;
       });
 
-      if (stampEl) {
-        stampEl.classList.remove("is-kicking");
-        void stampEl.offsetWidth;
-        stampEl.classList.add("is-kicking");
-      }
+      // Batch all class removals and hidden updates first, then commit with a
+      // single reflow on the section container instead of forcing 9 individual
+      // layout reads inside the loops.
+      stampEl?.classList.remove("is-kicking");
 
+      const activeCells: HTMLElement[] = [];
       cells.forEach((cell) => {
         const isActive = Number(cell.dataset.duelCell) === nextIndex;
         cell.hidden = !isActive;
         cell.classList.remove("is-entering");
         if (isActive) {
-          void cell.offsetWidth;
-          cell.classList.add("is-entering");
+          activeCells.push(cell);
         }
       });
 
       marks.forEach((mark, idx) => {
         mark.classList.remove("is-replaying");
         mark.style.animationDelay = `${idx * 45}ms`;
-        void mark.offsetWidth;
+      });
+
+      void section.offsetWidth;
+
+      stampEl?.classList.add("is-kicking");
+      activeCells.forEach((cell) => {
+        cell.classList.add("is-entering");
+      });
+      marks.forEach((mark) => {
         mark.classList.add("is-replaying");
       });
     };

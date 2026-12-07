@@ -319,6 +319,7 @@ const structuredData = {
         var GLYPHS = "X0O#";
         var FLICKER_MS = 110;
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var isLiteMotion = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
         var hasIO = "IntersectionObserver" in window;
         var canvas = document.createElement("canvas");
         var ctx: CanvasRenderingContext2D | null = canvas.getContext("2d");
@@ -361,6 +362,9 @@ const structuredData = {
                 return (line.textContent || "").replace(/\s+/g, " ").trim();
               });
             titleLineTexts.set(h, lineStrings);
+          }
+          if (!staticMode && isLiteMotion) {
+            h.classList.add("title-lite");
           }
         });
         if (root.classList.contains("motion-fresh")) {
@@ -520,7 +524,7 @@ const structuredData = {
             return;
           }
 
-          if (isResize) {
+          if (isResize && !isLiteMotion) {
             // Only restore plain text on already-settled headings; offscreen
             // headings have not been split yet and mid-decode headings keep
             // their em-scaled spans.
@@ -632,25 +636,39 @@ const structuredData = {
 
           // Release the heading container instantaneously (without triggering
           // .reveal's 400ms container transition) so only the letters animate.
+          // Initial span opacity(0)/scale(0.25) commits naturally on paint
+          // without forcing a synchronous offsetWidth reflow during scroll.
           h.style.transition = "none";
           h.classList.add("is-revealed");
           if (root.classList.contains("motion-fresh")) h.style.opacity = "1";
 
-          // Single reflow to commit initial opacity(0)/scale(0.25) and
-          // instant container visibility before enabling letter transitions.
-          void h.offsetWidth;
-          h.style.transition = "";
-
-          for (var t = 0; t < spans.length; t++) {
-            if (spans[t].final !== " ") {
-              // Back-out on the transform = the hero's robotic punch
-              // (scale overshoots 1 and settles); opacity stays smooth.
-              spans[t].node.style.transition =
-                "opacity .28s cubic-bezier(.23,1,.32,1), transform .28s cubic-bezier(.34,1.56,.64,1)";
-            }
-          }
-
           return spans;
+        }
+
+        function armAndDecode(el: HTMLElement, spans: LetterSpan[] | null) {
+          if (!spans || spans.length === 0) {
+            el.style.transition = "";
+            el.dataset.settled = "1";
+            return;
+          }
+          // Wait for the initial opacity(0)/scale(0.25) state to commit before
+          // arming letter transitions and launching decode, avoiding any forced
+          // synchronous reflow while ensuring every letter (including index 0)
+          // smoothly animates with its back-out punch.
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              el.style.transition = "";
+              for (var t = 0; t < spans.length; t++) {
+                if (spans[t].final !== " ") {
+                  // Back-out on the transform = the hero's robotic punch
+                  // (scale overshoots 1 and settles); opacity stays smooth.
+                  spans[t].node.style.transition =
+                    "opacity .28s cubic-bezier(.23,1,.32,1), transform .28s cubic-bezier(.34,1.56,.64,1)";
+                }
+              }
+              decode(el, spans);
+            });
+          });
         }
 
         // --- 5. Decode (hero pacing): single shared rAF loop across active
@@ -741,16 +759,27 @@ const structuredData = {
         // Effective opacity through ancestors (the project deck fades its
         // folders per scroll segment and the process fan hides inactive
         // panels): a heading only decodes once it is actually seen.
+        var GATED_ANCESTOR_SELECTOR =
+          "[data-flip-card], [data-fan-card], .stage-fan__fan, [hidden], [data-duel-cell]";
+
         function effectiveVisibility(el: HTMLElement): number {
-          // Walk ANCESTORS only: the element's own opacity is the
-          // reveal's hidden state (0 by design) and must not veto itself.
+          // Fast path: elements outside dynamic opacity/hidden containers are
+          // immediately visible once intersecting — skip the ancestor walk.
+          var gated = el.parentElement
+            ? (el.parentElement.closest(GATED_ANCESTOR_SELECTOR) as HTMLElement | null)
+            : null;
+          if (!gated) return 1;
+          if (gated.hasAttribute("hidden")) return 0;
+
+          // Walk ANCESTORS from the gated container upward: the element's own
+          // opacity is the reveal's hidden state (0 by design) and must not veto itself.
           var o = 1;
-          var n: HTMLElement | null = el.parentElement;
+          var n: HTMLElement | null = gated;
           while (n && n !== document.documentElement) {
             var cs = getComputedStyle(n);
             if (cs.display === "none" || cs.visibility === "hidden") return 0;
             o *= parseFloat(cs.opacity) || 0;
-            if (o === 0) return 0;
+            if (o < 0.5) return o;
             n = n.parentElement;
           }
           return o;
@@ -769,18 +798,26 @@ const structuredData = {
           var titleIO = new IntersectionObserver(
             function (entries) {
               entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
+                var passedAbove = isLiteMotion && entry.boundingClientRect.bottom < 0;
+                if (!entry.isIntersecting && !passedAbove) return;
                 titleIO.unobserve(entry.target);
                 var h = entry.target as HTMLElement;
                 if (h.dataset.decoded) return;
                 h.dataset.decoded = "1";
                 whenActuallyVisible(h, function (el) {
+                  if (isLiteMotion) {
+                    // Mobile / coarse-pointer lite reveal: pure GPU-composited
+                    // opacity + translate3d via .title-lite.is-revealed.
+                    el.classList.add("is-revealed");
+                    el.dataset.settled = "1";
+                    return;
+                  }
                   var spans = prepTitle(el);
-                  decode(el, spans);
+                  armAndDecode(el, spans);
                 });
               });
             },
-            { threshold: 0.2 },
+            { threshold: isLiteMotion ? 0.05 : 0.2 },
           );
           titles.forEach(function (h) {
             titleIO.observe(h);
@@ -910,7 +947,11 @@ const structuredData = {
           boot();
         }
         var fitT: ReturnType<typeof setTimeout> | undefined;
+        var lastFitWidth = window.innerWidth;
         window.addEventListener("resize", function () {
+          var nextW = window.innerWidth;
+          if (nextW === lastFitWidth) return;
+          lastFitWidth = nextW;
           clearTimeout(fitT);
           fitT = setTimeout(function () {
             fitTitles(true);

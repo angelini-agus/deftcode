@@ -63,7 +63,7 @@ const socialAria: Record<string, string> =
         navLinks.map((link) => (
           <a
             href={link.href}
-            class="font-mono-meta text-[12px] uppercase font-bold text-white px-3.5 py-1 rounded-full transition-all duration-200 hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            class="font-mono-meta text-[12px] uppercase font-bold text-white px-3.5 py-1 rounded-full transition-colors duration-200 hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {link.label}
           </a>
@@ -88,7 +88,7 @@ const socialAria: Record<string, string> =
         ) : (
           <a
             href={esTargetHref}
-            class="px-2.5 py-1 rounded-full transition-all text-white/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+            class="px-2.5 py-1 rounded-full transition-colors text-white/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
             aria-label="Versión en Español"
           >
             ES
@@ -104,7 +104,7 @@ const socialAria: Record<string, string> =
         ) : (
           <a
             href={enTargetHref}
-            class="px-2.5 py-1 rounded-full transition-all text-white/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+            class="px-2.5 py-1 rounded-full transition-colors text-white/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
             aria-label="English version"
           >
             EN
@@ -120,7 +120,7 @@ const socialAria: Record<string, string> =
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="bg-black text-white p-1.5 rounded-full border-2 border-black shadow-md transition-all duration-200 hover:bg-white hover:border-white hover:text-black hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            class="bg-black text-white p-1.5 rounded-full border-2 border-black shadow-md transition-[color,background-color,border-color,transform] duration-200 hover:bg-white hover:border-white hover:text-black hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             aria-label={socialAria[s.platform]}
           >
             {s.platform === "instagram" ? (
@@ -177,7 +177,7 @@ const socialAria: Record<string, string> =
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="bg-brand-orange text-black p-1.5 rounded-full border-2 border-black transition-all duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            class="bg-brand-orange text-black p-1.5 rounded-full border-2 border-black transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             aria-label={socialAria[s.platform]}
           >
             {s.platform === "instagram" ? (
@@ -200,25 +200,44 @@ const socialAria: Record<string, string> =
 
 <style>
   /* Scrolled state: the glass is a PILL wrapping the whole navbar
-     (brand + menu + CTA), not a full-width rectangle. Above the fold
-     the shell is invisible: transparent, no padding, no border — only
-     the pill surfaces on scroll, morphing smoothly. */
+     (brand + menu + CTA), not a full-width rectangle. Rendered on a
+     pseudo-element so the frosted pill surfaces smoothly on scroll
+     without animating padding or shifting inner layout. */
   .nav-shell {
+    position: relative;
+    z-index: 0;
+  }
+  .nav-shell::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -0.65rem;
     border: 1px solid transparent;
     border-radius: 9999px;
+    background-color: transparent;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0);
+    pointer-events: none;
+    z-index: -1;
     transition:
       background-color 300ms ease,
       border-color 300ms ease,
-      box-shadow 300ms ease,
-      padding 300ms ease;
+      box-shadow 300ms ease;
   }
-  .site-nav.navbar-scrolled .nav-shell {
+  @media (min-width: 768px) {
+    .nav-shell::before {
+      inset: -0.55rem -1.25rem;
+    }
+  }
+  .site-nav.navbar-scrolled .nav-shell::before {
     background-color: rgba(0, 0, 0, 0.55);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
     border-color: rgba(255, 255, 255, 0.1);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-    padding: 0.55rem 1.25rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-shell::before {
+      transition: none;
+    }
   }
 </style>
 
@@ -275,27 +294,63 @@ const socialAria: Record<string, string> =
   };
 
   if (nav) {
-    const updateNavState = () => {
+    let lastScrolled: boolean | null = null;
+    let navRaf = 0;
+
+    const applyNavState = (forceContrast = false) => {
       const scrolled = window.scrollY > 80;
-      nav.classList.toggle("navbar-scrolled", scrolled);
+      const stateChanged = scrolled !== lastScrolled;
+      if (!stateChanged && !forceContrast) return;
+
+      if (stateChanged) {
+        lastScrolled = scrolled;
+        nav.classList.toggle("navbar-scrolled", scrolled);
+      }
+
       if (logo) {
         if (scrolled) {
-          // The bar is frosted dark glass: brand always reads white on it.
-          logo.classList.remove("text-black");
-          logo.classList.add("text-white");
-        } else {
+          if (stateChanged) {
+            // The bar is frosted dark glass: brand always reads white on it.
+            logo.classList.remove("text-black");
+            logo.classList.add("text-white");
+          }
+        } else if (stateChanged || forceContrast) {
           updateLogoContrast();
         }
       }
     };
 
-    window.addEventListener("scroll", updateNavState, { passive: true });
-    window.addEventListener("resize", updateNavState, { passive: true });
-    window.addEventListener("deft:intro:hero", updateNavState, { once: true });
-    updateNavState();
+    const onScroll = () => {
+      if (navRaf) return;
+      navRaf = requestAnimationFrame(() => {
+        navRaf = 0;
+        applyNavState(false);
+      });
+    };
+
+    const onResizeOrIntro = () => {
+      if (navRaf) {
+        cancelAnimationFrame(navRaf);
+        navRaf = 0;
+      }
+      applyNavState(true);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResizeOrIntro, { passive: true });
+    window.addEventListener("deft:intro:hero", onResizeOrIntro, { once: true });
+    applyNavState(true);
   } else if (logo) {
-    window.addEventListener("scroll", updateLogoContrast, { passive: true });
-    window.addEventListener("resize", updateLogoContrast, { passive: true });
+    let contrastRaf = 0;
+    const scheduleContrast = () => {
+      if (contrastRaf) return;
+      contrastRaf = requestAnimationFrame(() => {
+        contrastRaf = 0;
+        updateLogoContrast();
+      });
+    };
+    window.addEventListener("scroll", scheduleContrast, { passive: true });
+    window.addEventListener("resize", scheduleContrast, { passive: true });
     updateLogoContrast();
   }
 </script>

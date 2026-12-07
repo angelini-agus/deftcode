@@ -10,7 +10,7 @@ const { lang = "es" } = Astro.props;
 const { problems } = getContent(lang);
 ---
 
-<section id="que-pasa" class="relative bg-black text-white">
+<section id="que-pasa" class="cv-auto relative bg-black text-white">
   <div class="max-w-7xl mx-auto px-4 md:px-12 py-16 md:py-20">
     <div class="border-b border-white/20 pb-8">
       <span class="reveal font-mono-meta text-xs uppercase text-brand-orange font-bold tracking-widest block mb-2">
@@ -83,7 +83,7 @@ const { problems } = getContent(lang);
       ></span>
       <a
         href={problems.ctaHref}
-        class="sm:ml-auto shrink-0 group inline-flex items-center gap-3 bg-brand-orange text-black font-mono-meta text-xs font-bold uppercase px-5 py-3 rounded-full border-2 border-black hover:scale-105 transition-transform duration-200 will-change-transform motion-reduce:transition-none motion-reduce:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        class="sm:ml-auto shrink-0 group inline-flex items-center gap-3 bg-brand-orange text-black font-mono-meta text-xs font-bold uppercase px-5 py-3 rounded-full border-2 border-black hover:scale-105 transition-transform duration-200 motion-reduce:transition-none motion-reduce:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
         <span>{problems.ctaLabel}</span>
         <svg

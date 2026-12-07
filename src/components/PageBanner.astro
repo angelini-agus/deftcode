@@ -74,7 +74,7 @@ const resolvedMicrocopy = microcopy !== undefined ? microcopy : heroContent.micr
             <div data-hero-cta class="flex flex-col items-center gap-2.5 mt-8 md:mt-10">
               <a
                 href={ctaHref}
-                class="group inline-flex items-center gap-3 bg-black text-white font-mono-meta text-xs sm:text-sm font-bold uppercase tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-full border-2 border-black shadow-[0_10px_26px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                class="group inline-flex items-center gap-3 bg-black text-white font-mono-meta text-xs sm:text-sm font-bold uppercase tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-full border-2 border-black shadow-[0_10px_26px_rgba(0,0,0,0.35)] transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span>{ctaLabel}</span>
                 <svg
@@ -152,7 +152,7 @@ const resolvedMicrocopy = microcopy !== undefined ? microcopy : heroContent.micr
             <div class="page-banner__cta">
               <a
                 href={ctaHref}
-                class={`group reveal inline-flex items-center gap-3 font-mono-meta text-xs sm:text-sm font-bold uppercase px-6 py-4 rounded-full border-2 border-black transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 ${
+                class={`group reveal inline-flex items-center gap-3 font-mono-meta text-xs sm:text-sm font-bold uppercase px-6 py-4 rounded-full border-2 border-black transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 ${
                   dark
                     ? "bg-brand-orange text-black focus-visible:ring-brand-orange"
                     : "bg-black text-white shadow-[0_10px_28px_rgba(0,0,0,0.35)] focus-visible:ring-black"
@@ -328,32 +328,81 @@ const resolvedMicrocopy = microcopy !== undefined ? microcopy : heroContent.micr
   html.intro-run [data-page-banner-hero] {
     overflow-x: clip;
   }
+
+  @media (max-width: 767px), (pointer: coarse) {
+    html.intro-run [data-page-banner-hero] [data-hero-h1],
+    html.intro-run [data-page-banner-hero] [data-hero-sub],
+    html.intro-run [data-page-banner-hero] [data-hero-label],
+    html.intro-run [data-page-banner-hero] [data-hero-cta] {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+  }
 </style>
 
 <script>
-  import gsap from "gsap";
-
   const bannerSection = document.querySelector<HTMLElement>("[data-page-banner-hero]");
 
   if (bannerSection) {
     // --- Intro entrance mirroring Hero.astro (phase 4, 2.1s–3.3s) ---
     const introRoot = document.documentElement;
+    const isLiteMotion = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
     const finalTexts = new Map<HTMLElement, string>();
-    for (const el of Array.from(bannerSection.querySelectorAll<HTMLElement>("[data-hero-scramble]"))) {
-      const original = (el.textContent ?? "").replace(/\s+/g, " ").trim();
-      if (original) {
-        finalTexts.set(el, original);
-        el.textContent = original;
+    if (!isLiteMotion) {
+      for (const el of Array.from(bannerSection.querySelectorAll<HTMLElement>("[data-hero-scramble]"))) {
+        const original = (el.textContent ?? "").replace(/\s+/g, " ").trim();
+        if (original) {
+          finalTexts.set(el, original);
+          el.textContent = original;
+        }
       }
     }
 
     let bannerIntroStarted = false;
 
-    const startBannerIntro = () => {
+    const startBannerIntro = async () => {
       if (bannerIntroStarted) return;
       if (!introRoot.classList.contains("intro-run")) return;
       bannerIntroStarted = true;
       introRoot.dataset.introStarted = "1";
+
+      const h1 = bannerSection.querySelector<HTMLElement>("[data-hero-h1]");
+      const sub = bannerSection.querySelector<HTMLElement>("[data-hero-sub]");
+      const label = bannerSection.querySelector<HTMLElement>("[data-hero-label]");
+      const cta = bannerSection.querySelector<HTMLElement>("[data-hero-cta]");
+
+      if (isLiteMotion) {
+        // Mobile / coarse-pointer lite entrance: native Web Animations API
+        // (zero GSAP download), pure GPU-composited opacity + translateY reveal.
+        const easeOut = "cubic-bezier(0.215, 0.61, 0.355, 1)";
+        const riseFrames: Keyframe[] = [
+          { opacity: 0, transform: "translate3d(0, 16px, 0)" },
+          { opacity: 1, transform: "translate3d(0, 0, 0)" },
+        ];
+        const anims: Animation[] = [];
+        const addRise = (el: HTMLElement | null, duration: number, delay: number) => {
+          if (!el || typeof el.animate !== "function") return;
+          anims.push(el.animate(riseFrames, { duration, delay, easing: easeOut, fill: "forwards" }));
+        };
+
+        addRise(label, 320, 0);
+        addRise(h1, 360, 0);
+        addRise(sub, 360, 60);
+        addRise(cta, 340, 120);
+
+        await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+        introRoot.classList.remove("intro-run");
+        for (const a of anims) a.cancel();
+        return;
+      }
+
+      let gsap: (typeof import("gsap"))["default"];
+      try {
+        ({ default: gsap } = await import("gsap"));
+      } catch {
+        introRoot.classList.remove("intro-run");
+        return;
+      }
 
       let cleanupScramble = () => {};
 
@@ -364,11 +413,6 @@ const resolvedMicrocopy = microcopy !== undefined ? microcopy : heroContent.micr
           introRoot.classList.remove("intro-run");
         },
       });
-
-      const h1 = bannerSection.querySelector<HTMLElement>("[data-hero-h1]");
-      const sub = bannerSection.querySelector<HTMLElement>("[data-hero-sub]");
-      const label = bannerSection.querySelector<HTMLElement>("[data-hero-label]");
-      const cta = bannerSection.querySelector<HTMLElement>("[data-hero-cta]");
 
       const GLYPHS = "X0O#";
 

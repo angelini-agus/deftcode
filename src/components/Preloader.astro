@@ -102,6 +102,14 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
     transform: scale(1.04);
     filter: blur(6px);
   }
+  @media (max-width: 767px), (pointer: coarse) {
+    .preloader-word {
+      will-change: opacity, transform;
+    }
+    [data-preloader-word-orange] {
+      filter: none;
+    }
+  }
   /* Phase 2 initial states: curtain parked below the viewport; its inner
      copy counter-translated so the black word is screen-anchored. These
      CSS transforms are only the pre-paint fallback — the module re-declares
@@ -140,11 +148,10 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
 </style>
 
 <script>
-  import gsap from "gsap";
-
   const overlay = document.querySelector<HTMLElement>("[data-preloader]");
   const html = document.documentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isLiteMotion = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
   // The head inline script flags skips before paint; belt and braces here.
   const skipped = !overlay || html.classList.contains("preload-skip");
 
@@ -155,7 +162,10 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
     document.querySelector<HTMLElement>(".site-nav .nav-shell > div:last-child"),
   ].filter((el): el is HTMLElement => Boolean(el));
 
-  let tl: ReturnType<typeof gsap.timeline> | null = null;
+  let desktopTl: { kill: () => void } | null = null;
+  const liteAnimations: Animation[] = [];
+  const liteNavAnimations: Animation[] = [];
+  const liteTimers: number[] = [];
   let finished = false;
 
   const releaseScrollLock = () => {
@@ -164,11 +174,16 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
 
   const removeOverlay = () => overlay?.remove();
 
-  // Nav entrance done: drop its gate and the inline styles so CSS-driven
+  // Nav entrance done: drop its gate and inline/WAAPI states so CSS-driven
   // details (e.g. the logo's hover dim) keep working afterwards.
   const revealNav = () => {
     html.classList.remove("intro-nav");
-    gsap.set(navGroups, { clearProps: "opacity,transform" });
+    for (const anim of liteNavAnimations) anim.cancel();
+    liteNavAnimations.length = 0;
+    for (const el of navGroups) {
+      el.style.opacity = "";
+      el.style.transform = "";
+    }
   };
 
   // Intro handoff at t=1.8s: the hero entrance is signalled and the scroll
@@ -191,8 +206,12 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
     if (finished) return;
     finished = true;
     window.removeEventListener("pageshow", onPageShow);
-    tl?.kill();
-    tl = null;
+    desktopTl?.kill();
+    desktopTl = null;
+    for (const id of liteTimers) window.clearTimeout(id);
+    liteTimers.length = 0;
+    for (const anim of liteAnimations) anim.cancel();
+    liteAnimations.length = 0;
     removeOverlay();
     releaseScrollLock();
     revealNav();
@@ -220,62 +239,182 @@ const srLabel = lang === "en" ? "DEFTCODE® is loading" : "DEFTCODE® está carg
   } else if (overlay) {
     html.style.overflow = "hidden";
     window.addEventListener("pageshow", onPageShow);
-    window.setTimeout(teardown, 6000); // hard failsafe: never trap the user
+    const failsafeId = window.setTimeout(teardown, 6000); // hard failsafe: never trap the user
+    liteTimers.push(failsafeId);
 
     const orangeWord = overlay.querySelector<HTMLElement>("[data-preloader-word-orange]");
     const blackWord = overlay.querySelector<HTMLElement>("[data-preloader-word-black]");
     const curtain = overlay.querySelector<HTMLElement>("[data-preloader-curtain]");
     const curtainInner = overlay.querySelector<HTMLElement>("[data-preloader-curtain-inner]");
 
-    const build = () => {
-      if (finished || !overlay?.isConnected) return;
+    const fontsReady: Promise<unknown> = document.fonts?.ready ?? Promise.resolve();
 
-      tl = gsap.timeline();
+    if (isLiteMotion) {
+      // Mobile / coarse-pointer preloader: native Web Animations API only
+      // (zero GSAP download), preserving the exact phase timing and handoff.
+      const runLite = () => {
+        if (finished || !overlay?.isConnected) return;
+        if (typeof overlay.animate !== "function") {
+          teardown();
+          return;
+        }
 
-      // Phase 1 (0–0.69s): the orange word emerges from the black base.
-      if (orangeWord) {
-        tl.to(orangeWord, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.69, ease: "power2.out" }, 0);
-      }
+        const schedule = (fn: () => void, ms: number) => {
+          const id = window.setTimeout(() => {
+            if (!finished) fn();
+          }, ms);
+          liteTimers.push(id);
+        };
 
-      // Phase 2 (0.69–1.46s): the orange curtain rises; the clipped black
-      // word copy inverts the word color in real time. Both tweens share
-      // duration + ease + start so the counter-translation stays in exact
-      // lockstep (screen-anchored black word).
-      // Initial offsets are set HERE with gsap.set, not in CSS: GSAP
-      // parses a CSS translateY(100%) into a pixel `y` component (900px)
-      // and keeps it — tweening yPercent alone would ride ON TOP of that
-      // frozen 900px offset (1800→900: still off-screen the whole time).
-      // y:0 clears the inherited pixel component, yPercent re-parks it.
-      if (curtain && curtainInner) {
-        gsap.set(curtain, { y: 0, yPercent: 100 });
-        gsap.set(curtainInner, { y: 0, yPercent: -100 });
-        tl.to(curtain, { yPercent: 0, duration: 0.77, ease: "power3.inOut" }, 0.69);
-        tl.to(curtainInner, { yPercent: 0, duration: 0.77, ease: "power3.inOut" }, 0.69);
-      }
+        // Phase 1 (0–0.69s): orange word emerges from darkness (no GPU blur on mobile).
+        if (orangeWord) {
+          liteAnimations.push(
+            orangeWord.animate(
+              [
+                { opacity: 0, transform: "scale(1.04)" },
+                { opacity: 1, transform: "scale(1)" },
+              ],
+              {
+                duration: 690,
+                easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+                fill: "forwards",
+              },
+            ),
+          );
+        }
 
-      // Phase 3 (1.46–1.8s): both copies fade out; the curtain already
-      // covers the viewport, so the overlay is dropped at ~1.77s with no
-      // visual jump — the page behind is the orange hero.
-      const words = [orangeWord, blackWord].filter((el): el is HTMLElement => Boolean(el));
-      if (words.length > 0) {
-        tl.to(words, { opacity: 0, duration: 0.26, ease: "power2.in" }, 1.46);
-      }
-      tl.call(removeOverlay, undefined, 1.77);
+        // Phase 2 (0.69–1.46s): orange curtain rises with lockstep counter-translated black word.
+        if (curtain && curtainInner) {
+          const curtainOpts: KeyframeAnimationOptions = {
+            delay: 690,
+            duration: 770,
+            easing: "cubic-bezier(0.645, 0.045, 0.355, 1)",
+            fill: "forwards",
+          };
+          liteAnimations.push(
+            curtain.animate(
+              [{ transform: "translateY(100%)" }, { transform: "translateY(0%)" }],
+              curtainOpts,
+            ),
+            curtainInner.animate(
+              [{ transform: "translateY(-100%)" }, { transform: "translateY(0%)" }],
+              curtainOpts,
+            ),
+          );
+        }
 
-      // Phase 4a (1.8s–~2.52s): navbar slides down, staggered logo → pill →
-      // right cluster. The hero elements answer the handoff event below.
-      if (navGroups.length > 0) {
-        tl.to(navGroups, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.08 }, 1.8);
-      }
-      tl.call(revealNav, undefined, 2.52);
-      tl.call(handoff, undefined, 1.8);
-    };
+        // Phase 3 (1.46–1.8s): both word copies fade out; overlay drops at 1.77s.
+        const words = [orangeWord, blackWord].filter((el): el is HTMLElement => Boolean(el));
+        for (const word of words) {
+          liteAnimations.push(
+            word.animate([{ opacity: 1 }, { opacity: 0 }], {
+              delay: 1460,
+              duration: 260,
+              easing: "cubic-bezier(0.55, 0.085, 0.68, 0.53)",
+              fill: "forwards",
+            }),
+          );
+        }
+        schedule(removeOverlay, 1770);
 
-    // Fonts first: measurements are real and there is no FOUT.
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(build);
+        // Phase 4a (1.8s–2.52s): handoff + staggered navbar drop.
+        schedule(handoff, 1800);
+        navGroups.forEach((navEl, i) => {
+          const anim = navEl.animate(
+            [
+              { opacity: 0, transform: "translateY(-25px)" },
+              { opacity: 1, transform: "translateY(0px)" },
+            ],
+            {
+              delay: 1800 + i * 80,
+              duration: 550,
+              easing: "cubic-bezier(0.215, 0.61, 0.355, 1)",
+              fill: "forwards",
+            },
+          );
+          liteAnimations.push(anim);
+          liteNavAnimations.push(anim);
+        });
+        schedule(() => {
+          revealNav();
+          window.removeEventListener("pageshow", onPageShow);
+          window.clearTimeout(failsafeId);
+          finished = true;
+        }, 2520);
+      };
+
+      fontsReady.then(runLite);
     } else {
-      build();
+      // Desktop: dynamically import GSAP in parallel with document.fonts.ready
+      // so the exact desktop timeline (including blur) starts with zero extra delay.
+      const runDesktop = async () => {
+        try {
+          const [, { default: gsap }] = await Promise.all([fontsReady, import("gsap")]);
+          if (finished || !overlay?.isConnected) return;
+
+          const tl = gsap.timeline();
+          desktopTl = tl;
+
+          // Phase 1 (0–0.69s): the orange word emerges from the black base.
+          if (orangeWord) {
+            tl.to(
+              orangeWord,
+              { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.69, ease: "power2.out" },
+              0,
+            );
+          }
+
+          // Phase 2 (0.69–1.46s): the orange curtain rises; the clipped black
+          // word copy inverts the word color in real time. Both tweens share
+          // duration + ease + start so the counter-translation stays in exact
+          // lockstep (screen-anchored black word).
+          // Initial offsets are set HERE with gsap.set, not in CSS: GSAP
+          // parses a CSS translateY(100%) into a pixel `y` component (900px)
+          // and keeps it — tweening yPercent alone would ride ON TOP of that
+          // frozen 900px offset (1800→900: still off-screen the whole time).
+          // y:0 clears the inherited pixel component, yPercent re-parks it.
+          if (curtain && curtainInner) {
+            gsap.set(curtain, { y: 0, yPercent: 100 });
+            gsap.set(curtainInner, { y: 0, yPercent: -100 });
+            tl.to(curtain, { yPercent: 0, duration: 0.77, ease: "power3.inOut" }, 0.69);
+            tl.to(curtainInner, { yPercent: 0, duration: 0.77, ease: "power3.inOut" }, 0.69);
+          }
+
+          // Phase 3 (1.46–1.8s): both copies fade out; the curtain already
+          // covers the viewport, so the overlay is dropped at ~1.77s with no
+          // visual jump — the page behind is the orange hero.
+          const words = [orangeWord, blackWord].filter((el): el is HTMLElement => Boolean(el));
+          if (words.length > 0) {
+            tl.to(words, { opacity: 0, duration: 0.26, ease: "power2.in" }, 1.46);
+          }
+          tl.call(removeOverlay, undefined, 1.77);
+
+          // Phase 4a (1.8s–~2.52s): navbar slides down, staggered logo → pill →
+          // right cluster. The hero elements answer the handoff event below.
+          if (navGroups.length > 0) {
+            tl.to(
+              navGroups,
+              { y: 0, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.08 },
+              1.8,
+            );
+          }
+          tl.call(
+            () => {
+              revealNav();
+              window.removeEventListener("pageshow", onPageShow);
+              window.clearTimeout(failsafeId);
+              finished = true;
+            },
+            undefined,
+            2.52,
+          );
+          tl.call(handoff, undefined, 1.8);
+        } catch {
+          teardown();
+        }
+      };
+
+      void runDesktop();
     }
   }
 </script>

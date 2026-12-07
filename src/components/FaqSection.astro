@@ -17,7 +17,7 @@ const faqTitle = lang === "en" ? "FREQUENTLY ASKED QUESTIONS" : "PREGUNTAS FRECU
      before the FAQ by this component (home, /contacto and EN mirrors).
      Unresolved figures stay as [COMPLETAR] literals per the placeholder
      discipline. -->
-<section id="precios" class="relative bg-brand-orange text-black py-20 px-4 md:px-12">
+<section id="precios" class="cv-auto relative bg-brand-orange text-black py-20 px-4 md:px-12">
   <div class="max-w-7xl mx-auto">
     <div class="border-b-2 border-black pb-8 mb-12">
       <h2 data-fit-title class="reveal font-display text-4xl sm:text-5xl text-black uppercase tracking-[-0.04em] leading-[0.9]">
@@ -60,7 +60,7 @@ const faqTitle = lang === "en" ? "FREQUENTLY ASKED QUESTIONS" : "PREGUNTAS FRECU
   </div>
 </section>
 
-<section id="faq" class="relative bg-black text-white py-20 px-4 md:px-12">
+<section id="faq" class="cv-auto relative bg-black text-white py-20 px-4 md:px-12">
   <div class="max-w-7xl mx-auto">
     <div class="border-b border-white/20 pb-8 mb-12">
       <div>
@@ -82,7 +82,7 @@ const faqTitle = lang === "en" ? "FREQUENTLY ASKED QUESTIONS" : "PREGUNTAS FRECU
                 </span>
                 {item.question}
               </span>
-              <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-brand-orange group-open:rotate-45 group-open:bg-brand-orange group-open:text-black transition-all duration-200 shrink-0" aria-hidden="true">
+              <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-brand-orange group-open:rotate-45 group-open:bg-brand-orange group-open:text-black transition-[color,background-color,transform] duration-200 shrink-0" aria-hidden="true">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                   <path stroke-linecap="square" stroke-linejoin="miter" d="M12 4v16m8-8H4"></path>
                 </svg>

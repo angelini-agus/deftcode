@@ -127,11 +127,14 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
                         <Image
                           src={projectAssets[item.imageKey].main}
                           alt={lang === "en" ? projectAssets[item.imageKey].altEn : projectAssets[item.imageKey].altEs}
+                          widths={[480, 768, 1024, 1280]}
+                          sizes="(max-width: 767px) 92vw, (max-width: 1279px) 85vw, 1040px"
                           width={1280}
                           height={800}
                           quality={90}
                           class="img-reveal w-full h-44 sm:h-52 md:h-60 object-cover object-top group-hover:brightness-105 group-hover:scale-[1.02] transition-transform duration-300"
                           loading="lazy"
+                          decoding="async"
                         />
                         <span
                           class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/70 border border-white/30 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
@@ -174,8 +177,7 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
     top: 0;
     left: 0;
     transform-origin: center top;
-    transform: translateY(var(--folder-y, 0px)) scale(var(--folder-scale, 1));
-    will-change: transform;
+    transform: translate3d(0, 0, 0) scale(1);
     backface-visibility: hidden;
   }
 
@@ -211,36 +213,86 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
     let entryOffset = window.innerHeight * 0.7;
     let geometry = flipGeometry(total, step, entryOffset, 0.5);
 
+    // Cached runway metrics so scroll handler does zero layout reads.
+    let runwayTop = 0;
+    let runwayHeight = 1;
+    let stickyHeight = window.innerHeight;
+    let lastResizeWidth = window.innerWidth;
+
     const springConfig = defaultSpringConfig();
     let springValue = 0;
     let springVelocity = 0;
-    let targetProgress = 0;
+    let targetProgress = -1;
     let rafId: number | null = null;
     let lastFrameAt: number | null = null;
-    let reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let sectionNearViewport = true;
+    const reduceMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduceMotion = reduceMotionMQ.matches;
+
+    // Track per-card hidden state so invisible cards skip redundant style writes.
+    const cardVisible = new Array<boolean>(total).fill(true);
 
     const measure = () => {
       const firstCard = folders[0];
       const cardHeight = firstCard ? firstCard.getBoundingClientRect().height : 400;
-      step = Math.max(28, Math.min(48, window.innerHeight * 0.05));
+      stickyHeight = window.innerHeight;
+      step = Math.max(28, Math.min(48, stickyHeight * 0.05));
       // Cards only need to travel enough to clear the stage, not a whole
       // extra viewport: a shorter rise keeps the deck visually attached to
       // the heading while the scroll-driven flip starts much earlier.
       entryOffset = Math.max(240, cardHeight * 0.55);
       geometry = flipGeometry(total, step, entryOffset, 0.5);
+
+      const rect = runway.getBoundingClientRect();
+      // Start the flip while the heading is still well inside the viewport.
+      // The 45vh lead plus a shorter rise distance put the first card right
+      // under the title instead of after a long empty orange stretch.
+      const stickyOffset = window.innerWidth >= 768 ? 80 : 64;
+      const lead = stickyHeight * 0.45;
+      runwayTop = rect.top + window.scrollY - stickyOffset - lead;
+      runwayHeight = rect.height;
+    };
+
+    const syncWillChange = () => {
+      for (let i = 0; i < total; i++) {
+        folders[i].style.willChange =
+          sectionNearViewport && cardVisible[i] && !reduceMotion ? "transform" : "auto";
+      }
     };
 
     const syncDom = (progress: number) => {
-      folders.forEach((folder, index) => {
+      for (let index = 0; index < total; index++) {
+        const folder = folders[index];
         const state = flipCardState(progress, index, geometry, reduceMotion);
-        folder.style.setProperty("--folder-y", `${state.y.toFixed(2)}px`);
-        folder.style.setProperty("--folder-scale", `${state.scale.toFixed(4)}`);
+        const isVisible = state.opacity > 0.005;
+
+        if (!isVisible) {
+          if (cardVisible[index]) {
+            cardVisible[index] = false;
+            folder.style.visibility = "hidden";
+            folder.style.opacity = "0";
+            folder.style.pointerEvents = "none";
+            folder.style.willChange = "auto";
+            folder.style.transform = `translate3d(0, ${state.y.toFixed(2)}px, 0) scale(${state.scale.toFixed(4)})`;
+          }
+          continue;
+        }
+
+        if (!cardVisible[index]) {
+          cardVisible[index] = true;
+          folder.style.visibility = "visible";
+          if (sectionNearViewport && !reduceMotion) {
+            folder.style.willChange = "transform";
+          }
+        }
+
+        folder.style.transform = `translate3d(0, ${state.y.toFixed(2)}px, 0) scale(${state.scale.toFixed(4)})`;
         folder.style.opacity = `${state.opacity.toFixed(3)}`;
         // Waiting cards are transparent but still painted above the front
         // card (increasing z-index) — without this they silently swallow
         // clicks on its "VER CASO COMPLETO" link.
         folder.style.pointerEvents = state.opacity > 0.01 ? "auto" : "none";
-      });
+      }
     };
 
     const tick = (now: number) => {
@@ -272,29 +324,93 @@ const viewCaseLabel = lang === "en" ? "EXPLORE FULL CASE STUDY" : "VER CASO COMP
     };
 
     const onScroll = () => {
-      const rect = runway.getBoundingClientRect();
-      const scrollY = window.scrollY;
-      // Start the flip while the heading is still well inside the viewport.
-      // The 45vh lead plus a shorter rise distance put the first card right
-      // under the title instead of after a long empty orange stretch.
-      const stickyOffset = window.innerWidth >= 768 ? 80 : 64;
-      const lead = window.innerHeight * 0.45;
-      const runwayTop = rect.top + scrollY - stickyOffset - lead;
-      const runwayHeight = rect.height;
-      const stickyHeight = window.innerHeight;
+      const nextTarget = flipProgress(window.scrollY, runwayTop, runwayHeight, stickyHeight);
+      if (nextTarget === targetProgress && rafId === null) return;
+      targetProgress = nextTarget;
 
-      targetProgress = flipProgress(scrollY, runwayTop, runwayHeight, stickyHeight);
+      if (reduceMotion) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        springValue = targetProgress;
+        springVelocity = 0;
+        syncDom(targetProgress);
+        return;
+      }
+
       requestTick();
     };
+
+    if ("IntersectionObserver" in window) {
+      const sectionIO = new IntersectionObserver(
+        (entries) => {
+          const isNear = entries.some((entry) => entry.isIntersecting);
+          const entered = isNear && !sectionNearViewport;
+          sectionNearViewport = isNear;
+          if (entered) {
+            // Re-sync cached runway top once right before the deck enters view
+            // in case above-the-fold images or fonts shifted document height.
+            measure();
+            onScroll();
+          }
+          syncWillChange();
+        },
+        { rootMargin: "200px 0px" },
+      );
+      sectionIO.observe(section);
+    }
+
+    reduceMotionMQ.addEventListener("change", () => {
+      reduceMotion = reduceMotionMQ.matches;
+      syncWillChange();
+      if (reduceMotion) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        springValue = Math.max(0, targetProgress);
+        springVelocity = 0;
+        syncDom(springValue);
+      }
+    });
 
     measure();
     onScroll();
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => {
+    document.fonts?.ready.then(() => {
       measure();
       onScroll();
-    }, { passive: true });
+    });
+    window.addEventListener(
+      "load",
+      () => {
+        measure();
+        onScroll();
+      },
+      { once: true },
+    );
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    let resizeRaf = 0;
+    window.addEventListener(
+      "resize",
+      () => {
+        // Ignore mobile address-bar height-only resize jitter unless width changes.
+        const nextWidth = window.innerWidth;
+        if (nextWidth === lastResizeWidth && Math.abs(window.innerHeight - stickyHeight) < 120) {
+          return;
+        }
+        lastResizeWidth = nextWidth;
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(() => {
+          resizeRaf = 0;
+          measure();
+          onScroll();
+        });
+      },
+      { passive: true },
+    );
   };
 
   if (document.readyState === "loading") {

@@ -54,18 +54,46 @@ const { marqueeItems } = getContent(lang);
   <div class="w-full h-24 bg-black -mt-12"></div>
 </section>
 <script>
-  // Marquee: hover slows the belt to 25% of its speed instead of freezing it.
-  // Driven by JS for the lerp; the CSS keyframes remain the no-JS fallback.
+  // Marquee: on fine-pointer hover devices, JS drives a smooth hover slowdown
+  // to 25% speed. On coarse-pointer / no-hover devices, pure CSS @keyframes
+  // run off the main thread on the GPU compositor and pause when off-screen.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const noHover = window.matchMedia("(pointer: coarse), (hover: none)").matches;
 
   function initMarquee(container: HTMLElement) {
     if (container.dataset.marqueeJs === "1") return;
     container.dataset.marqueeJs = "1";
 
-    type Track = { el: HTMLElement; dir: 1 | -1; period: number; x: number };
-    const items: Track[] = Array.from(
+    const trackEls = Array.from(
       container.querySelectorAll<HTMLElement>(".animate-marquee, .animate-marquee-reverse"),
-    ).map((el: HTMLElement): Track => {
+    );
+
+    if (noHover) {
+      let isVisible = false;
+      const syncPlayState = () => {
+        const paused = !isVisible || reduceMotion.matches;
+        for (const el of trackEls) {
+          el.classList.toggle("is-paused", paused);
+        }
+      };
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          isVisible = entries.some((e) => e.isIntersecting);
+          syncPlayState();
+        });
+        observer.observe(container);
+      } else {
+        isVisible = true;
+        syncPlayState();
+      }
+
+      reduceMotion.addEventListener("change", syncPlayState);
+      return;
+    }
+
+    type Track = { el: HTMLElement; dir: 1 | -1; period: number; x: number };
+    const items: Track[] = trackEls.map((el: HTMLElement): Track => {
       const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
       // Markup repeats each row 4 times, so one pattern = 1/4 of the strip.
       const period = el.scrollWidth / 4 || 1;

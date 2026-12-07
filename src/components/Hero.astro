@@ -51,7 +51,7 @@ const scrollTracking = lang === "en" ? "0.24em" : "0.19em";
     <div data-hero-cta class="flex flex-col items-center gap-2.5 mt-8 md:mt-10">
       <a
         href={heroContent.ctaHref}
-        class="group inline-flex items-center gap-3 bg-black text-white font-mono-meta text-xs sm:text-sm font-bold uppercase tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-full border-2 border-black shadow-[0_10px_26px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        class="group inline-flex items-center gap-3 bg-black text-white font-mono-meta text-xs sm:text-sm font-bold uppercase tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-full border-2 border-black shadow-[0_10px_26px_rgba(0,0,0,0.35)] transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
         <span>{heroContent.ctaLabel}</span>
         <svg
@@ -123,7 +123,7 @@ const scrollTracking = lang === "en" ? "0.24em" : "0.19em";
           >
             <svg
               data-hero-arrow
-              class="w-5 h-5 will-change-transform origin-center"
+              class="w-5 h-5 origin-center"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -255,11 +255,26 @@ const scrollTracking = lang === "en" ? "0.24em" : "0.19em";
   html.intro-run #top {
     overflow-x: clip;
   }
+
+  /* Mobile / coarse-pointer lite intro: clean vertical GPU-composited rise. */
+  @media (max-width: 767px), (pointer: coarse) {
+    html.intro-run [data-hero-h1],
+    html.intro-run [data-hero-sub],
+    html.intro-run [data-hero-label],
+    html.intro-run [data-hero-origen],
+    html.intro-run [data-hero-role],
+    html.intro-run [data-hero-cta] {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+    html.intro-run [data-hero-arrow-link] {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+  }
 </style>
 
 <script>
-  import gsap from "gsap";
-
   let heroArrowInit = false;
   const initHeroArrowRotation = () => {
     if (heroArrowInit) return;
@@ -285,9 +300,21 @@ const scrollTracking = lang === "en" ? "0.24em" : "0.19em";
 
     if (reduceMotion) return;
 
+    // Pause the infinite circular SVG rotation whenever the badge leaves the viewport.
+    const spinSvg = link?.querySelector<SVGElement>(".animate-spin-slow");
+    if (spinSvg && "IntersectionObserver" in window) {
+      const spinIO = new IntersectionObserver((entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        spinSvg.classList.toggle("is-paused", !visible);
+      });
+      spinIO.observe(link ?? spinSvg);
+    }
+
     let targetRotation = 0;
     let currentRotation = 0;
     let rafId: number | null = null;
+    let maxScroll = Math.max(350, window.innerHeight * 0.8);
+    let lastProgress = -1;
 
     const tick = () => {
       // Smooth lerp: glides tranqui without abrupt jumps
@@ -314,16 +341,22 @@ const scrollTracking = lang === "en" ? "0.24em" : "0.19em";
     const onScroll = () => {
       const scrollY = window.scrollY;
       // Gradual, elegant scroll runway across the hero section
-      const maxScroll = Math.max(350, window.innerHeight * 0.8);
       const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+      if (progress === lastProgress) return;
+      lastProgress = progress;
 
       // Opposite direction: rotates towards the right (clockwise) to +180deg until pointing up
       targetRotation = progress * 180;
       requestTick();
     };
 
+    const onResize = () => {
+      maxScroll = Math.max(350, window.innerHeight * 0.8);
+      onScroll();
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     onScroll();
   };
 
@@ -369,10 +402,23 @@ const scrollTracking = lang === "en" ? "0.24em" : "0.19em";
   // During the intro decode the h1 text is transient scramble garbage:
   // fitting waits until the final string is restored (see onComplete).
   let introScrambling = false;
+  let lastHeroWidth = window.innerWidth;
+  let heroResizeRaf = 0;
   const onHeroLayout = () => {
     if (introScrambling) return;
     fitHeroH1();
     alignHeroLabel();
+  };
+  const onHeroResize = () => {
+    // Mobile browser address bar show/hide changes innerHeight only; ignore height-only resizes.
+    const nextWidth = window.innerWidth;
+    if (nextWidth === lastHeroWidth) return;
+    lastHeroWidth = nextWidth;
+    if (heroResizeRaf) return;
+    heroResizeRaf = requestAnimationFrame(() => {
+      heroResizeRaf = 0;
+      onHeroLayout();
+    });
   };
 
   if (heroSection && heroLabel && heroH1) {
@@ -380,7 +426,7 @@ const scrollTracking = lang === "en" ? "0.24em" : "0.19em";
       fitHeroH1();
       alignHeroLabel();
     });
-    window.addEventListener("resize", onHeroLayout, { passive: true });
+    window.addEventListener("resize", onHeroResize, { passive: true });
     onHeroLayout();
   }
 
@@ -390,23 +436,85 @@ const scrollTracking = lang === "en" ? "0.24em" : "0.19em";
   // one-line fit (fitHeroH1, whitespace-nowrap) keeps holding. Normalizing
   // the captured strings is render-neutral: HTML collapses whitespace.
   const introRoot = document.documentElement;
+  const isLiteMotion = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
   const finalTexts = new Map<HTMLElement, string>();
-  for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-hero-scramble]"))) {
-    const original = (el.textContent ?? "").replace(/\s+/g, " ").trim();
-    if (original) {
-      finalTexts.set(el, original);
-      el.textContent = original;
+  if (!isLiteMotion) {
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-hero-scramble]"))) {
+      const original = (el.textContent ?? "").replace(/\s+/g, " ").trim();
+      if (original) {
+        finalTexts.set(el, original);
+        el.textContent = original;
+      }
     }
   }
 
   let heroIntroStarted = false;
 
-  const startHeroIntro = () => {
+  const startHeroIntro = async () => {
     if (heroIntroStarted) return;
     // The inline 4s failsafe may already have revealed everything.
     if (!introRoot.classList.contains("intro-run")) return;
     heroIntroStarted = true;
     introRoot.dataset.introStarted = "1";
+
+    const h1 = document.querySelector<HTMLElement>("[data-hero-h1]");
+    const sub = document.querySelector<HTMLElement>("[data-hero-sub]");
+    const label = document.querySelector<HTMLElement>("[data-hero-label]");
+    const origen = document.querySelector<HTMLElement>("[data-hero-origen]");
+    const role = document.querySelector<HTMLElement>("[data-hero-role]");
+    const divider = document.querySelector<HTMLElement>(".hero-divider");
+    const circle = document.querySelector<HTMLElement>("[data-hero-arrow-link]");
+    const cta = document.querySelector<HTMLElement>("[data-hero-cta]");
+
+    if (isLiteMotion) {
+      // Mobile / coarse-pointer lite entrance: native Web Animations API
+      // (zero GSAP download), pure GPU-composited opacity + translateY reveal.
+      const easeOut = "cubic-bezier(0.215, 0.61, 0.355, 1)";
+      const riseFrames: Keyframe[] = [
+        { opacity: 0, transform: "translate3d(0, 16px, 0)" },
+        { opacity: 1, transform: "translate3d(0, 0, 0)" },
+      ];
+      const anims: Animation[] = [];
+      const addRise = (el: HTMLElement | null, duration: number, delay: number) => {
+        if (!el || typeof el.animate !== "function") return;
+        anims.push(el.animate(riseFrames, { duration, delay, easing: easeOut, fill: "forwards" }));
+      };
+
+      addRise(h1, 360, 0);
+      addRise(sub, 360, 50);
+      addRise(label, 320, 20);
+      addRise(cta, 340, 100);
+      if (divider && typeof divider.animate === "function") {
+        anims.push(
+          divider.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
+            duration: 360,
+            delay: 100,
+            easing: easeOut,
+            fill: "forwards",
+          }),
+        );
+      }
+      addRise(origen, 320, 120);
+      addRise(circle, 360, 140);
+      addRise(role, 320, 140);
+
+      await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+      introRoot.classList.remove("intro-run");
+      for (const a of anims) a.cancel();
+      fitHeroH1();
+      alignHeroLabel();
+      return;
+    }
+
+    let gsap: (typeof import("gsap"))["default"];
+    try {
+      ({ default: gsap } = await import("gsap"));
+    } catch {
+      introRoot.classList.remove("intro-run");
+      fitHeroH1();
+      alignHeroLabel();
+      return;
+    }
 
     let cleanupScramble = () => {};
 
@@ -421,14 +529,6 @@ const scrollTracking = lang === "en" ? "0.24em" : "0.19em";
       },
     });
 
-    const h1 = document.querySelector<HTMLElement>("[data-hero-h1]");
-    const sub = document.querySelector<HTMLElement>("[data-hero-sub]");
-    const label = document.querySelector<HTMLElement>("[data-hero-label]");
-    const origen = document.querySelector<HTMLElement>("[data-hero-origen]");
-    const role = document.querySelector<HTMLElement>("[data-hero-role]");
-    const divider = document.querySelector<HTMLElement>(".hero-divider");
-    const circle = document.querySelector<HTMLElement>("[data-hero-arrow-link]");
-    const cta = document.querySelector<HTMLElement>("[data-hero-cta]");
     const origenLines = origen
       ? Array.from(origen.querySelectorAll<HTMLElement>("[data-hero-scramble]"))
       : [];
