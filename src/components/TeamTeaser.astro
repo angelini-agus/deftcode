@@ -1,6 +1,10 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import { getContent } from "../lib/content";
 import type { Lang } from "../lib/types";
+import agustinPhoto from "../assets/team/agustin.jpg";
+import francoPhoto from "../assets/team/franco.jpg";
 
 interface Props {
   lang?: Lang;
@@ -9,6 +13,11 @@ interface Props {
 const { lang = "es" } = Astro.props;
 const { team } = getContent(lang);
 
+const teamPhotos: Record<string, ImageMetadata> = {
+  agustin: agustinPhoto,
+  franco: francoPhoto,
+};
+
 const eyebrow = lang === "en" ? "// WHO BUILDS" : "// QUIÉN CONSTRUYE";
 const title =
   lang === "en" ? "TALK DIRECTLY TO WHO BUILDS." : "HABLÁS DIRECTO CON QUIEN CONSTRUYE.";
@@ -16,7 +25,7 @@ const teamLabel = lang === "en" ? "MEET THE TEAM" : "CONOCÉ AL EQUIPO";
 const teamHref = lang === "en" ? "/en/about/" : "/nosotros/";
 ---
 
-<section id="equipo-teaser" class="relative bg-black text-white py-16 md:py-20 px-4 md:px-12">
+<section id="equipo-teaser" class="cv-auto relative bg-black text-white py-16 md:py-20 px-4 md:px-12">
   <div class="max-w-7xl mx-auto">
     <div class="border-b border-white/20 pb-8">
       <span class="reveal font-mono-meta text-xs uppercase text-brand-orange font-bold tracking-widest block mb-2">
@@ -30,26 +39,55 @@ const teamHref = lang === "en" ? "/en/about/" : "/nosotros/";
     <!-- Compact member cards -->
     <div class="grid gap-4 sm:grid-cols-2 mt-10 md:mt-12" data-stagger="90">
       {
-        team.map((member) => (
-          <div class="reveal border-2 border-white/20 p-6 bg-white/[0.02] flex flex-col justify-between gap-3">
-            <div>
-              <h3 class="font-display text-xl text-white uppercase tracking-tight m-0">{member.name}</h3>
-              <p class="font-mono-meta text-xs text-brand-orange font-bold uppercase mt-1 m-0">{member.role}</p>
+        team.map((member) => {
+          const photo = member.photoKey ? teamPhotos[member.photoKey] : undefined;
+          return (
+            <div class="reveal h-full">
+              <div class="group team-teaser-card h-full border-2 border-white/20 hover:border-brand-orange transition-colors p-6 bg-white/[0.02] flex flex-col justify-between gap-4">
+                <div class="flex items-center gap-4 sm:gap-5">
+                  {photo && (
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full border-2 border-white/20 group-hover:border-brand-orange transition-colors bg-black overflow-hidden">
+                      <Image
+                        src={photo}
+                        alt={
+                          lang === "en"
+                            ? `${member.name} — ${member.role} at DEFTCODE®`
+                            : `${member.name} — ${member.role} en DEFTCODE®`
+                        }
+                        widths={[192, 320, 480]}
+                        sizes="(min-width: 640px) 96px, 80px"
+                        quality={92}
+                        class="team-teaser-photo w-full h-full object-cover object-center"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  )}
+                  <div class="min-w-0">
+                    <h3 class="font-display text-xl sm:text-2xl text-white uppercase tracking-tight leading-tight m-0">
+                      {member.name}
+                    </h3>
+                    <p class="font-mono-meta text-xs text-brand-orange font-bold uppercase mt-1 m-0">
+                      {member.role}
+                    </p>
+                  </div>
+                </div>
+                {member.focus && (
+                  <p class="font-sans text-sm text-white/75 leading-relaxed border-t border-white/15 pt-3 m-0">
+                    {member.focus}
+                  </p>
+                )}
+              </div>
             </div>
-            {member.focus && (
-              <p class="font-sans text-sm text-white/75 leading-relaxed border-t border-white/15 pt-3 m-0">
-                {member.focus}
-              </p>
-            )}
-          </div>
-        ))
+          );
+        })
       }
     </div>
 
     <!-- Closing band to the team page -->
     <a
       href={teamHref}
-      class="mt-8 w-full flex items-center justify-center gap-3 bg-white text-black px-6 py-4 rounded-full border-2 border-black hover:scale-[1.02] shadow-lg transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      class="mt-8 w-full flex items-center justify-center gap-3 bg-white text-black px-6 py-4 rounded-full border-2 border-black hover:scale-[1.02] shadow-lg transition-transform group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
     >
       <span class="font-mono-meta text-xs sm:text-sm font-bold uppercase tracking-wider text-black">
         {teamLabel}
@@ -67,3 +105,43 @@ const teamHref = lang === "en" ? "/en/about/" : "/nosotros/";
     </a>
   </div>
 </section>
+
+<style>
+  /* Desktop/pointer-only editorial hover: portraits stay full-color and
+     filter-free on touch devices, while desktop gets B&W -> color + zoom + lift. */
+  @media (hover: hover) and (pointer: fine) {
+    .team-teaser-card {
+      transition:
+        border-color 220ms ease,
+        transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .team-teaser-card:hover {
+      transform: translate3d(0, -4px, 0);
+    }
+
+    .team-teaser-photo {
+      filter: saturate(0.45) brightness(0.85);
+      transition:
+        transform 380ms cubic-bezier(0.23, 1, 0.32, 1),
+        filter 320ms ease;
+    }
+
+    .team-teaser-card:hover .team-teaser-photo {
+      filter: saturate(1) brightness(1);
+      transform: scale(1.06);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .team-teaser-card,
+    .team-teaser-photo {
+      transition: none;
+    }
+
+    .team-teaser-card:hover,
+    .team-teaser-card:hover .team-teaser-photo {
+      transform: none;
+    }
+  }
+</style>
